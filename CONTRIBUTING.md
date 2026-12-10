@@ -13,7 +13,7 @@ This repo is **private**. Please don't share builds, screenshots or plans outsid
   - `art/textures/` source textures (PSD/Aseprite/etc. are fine here)
   - `art/animations/` exported animation files
 - Final in-game files (textures, models, animation JSON) go under
-  `src/main/resources/assets/my_girlfriends_mods/`. A coder can help wire them in.
+  `src/main/resources/assets/my_girlfriends_mod/`. A coder can help wire them in.
 - Gun and weapon animations will most likely use an animation library such as GeckoLib
   (we'll confirm Minecraft 26.4 support before starting). In Blockbench that means the
   GeckoLib plugin and "GeckoLib Animated Model" project type. Ask before you start a big model
