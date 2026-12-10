@@ -16,7 +16,7 @@ into a modpack and run on a multiplayer server.
 | Java | JDK 25 (Adoptium, Windows x64 MSI) |
 | IDE / art | IntelliJ IDEA (+ Minecraft Development plugin), Blockbench |
 | Template options | Java (not Kotlin), Data Generation on, Split client/common sources on |
-| Mod name / ID | My Girlfriend's Mods / `my_girlfriends_mods` |
+| Mod name / ID | My Girlfriend's Mod / `my_girlfriends_mod` |
 | Package | `com.justys.mygirlfriendsmods`, main class `MyGirlfriendsMods.java` |
 | gradle.properties | `mod_version=0.0.1`, `maven_group=com.justys.mygirlfriendsmods`, `archives_base_name=my_girlfriends_mods` |
 | Version control | Private GitHub repo `My_Girlfriends_Mods` (surprise-friendly) |
