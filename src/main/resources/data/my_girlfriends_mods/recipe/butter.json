@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mods:mixing_bowl",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "count": 2,
+    "id": "my_girlfriends_mods:butter"
+  }
+}
