@@ -4,6 +4,8 @@ A personal Fabric mod for Minecraft Java 26.4. Design notes are in [DESIGN.md](D
 
 **New to the team? Start with [CONTRIBUTING.md](CONTRIBUTING.md).**
 
+**Got an idea? Add it to [IDEAS.md](IDEAS.md).**
+
 ## Run it
 1. Install JDK 25 (Eclipse Adoptium, Windows x64 MSI).
 2. Open this folder in IntelliJ IDEA (File → Open). Set Project SDK and Gradle JVM to 25.

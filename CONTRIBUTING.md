@@ -20,6 +20,10 @@ This repo is **private**. Please don't share builds, screenshots or plans outsid
   so we use the right format.
 - Keep the Minecraft look: 16×16 pixel textures per block, chunky shapes, limited palettes.
 
+## Ideas
+Have an idea for the mod? Add it to [IDEAS.md](IDEAS.md) under **New ideas**. You can edit it
+right on the GitHub website (pencil icon) and commit straight to `main`.
+
 ## How we work with Git
 - `main` should always launch. Don't push broken code straight to `main`.
 - Make a branch per feature: `feature/flintlock-pistol`, `art/oven-model`, `fix/oven-crash`.
