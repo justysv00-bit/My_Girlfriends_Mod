@@ -1,21 +1,21 @@
 {
 	"schemaVersion": 1,
-	"id": "my_girlfriends_mods",
+	"id": "my_girlfriends_mod",
 	"version": "${version}",
-	"name": "My Girlfriend's Mods",
+	"name": "My Girlfriend's Mod",
 	"description": "A personalized fantasy, romance and baking expansion for Minecraft.",
 	"authors": [
 		"Justys"
 	],
 	"license": "All-Rights-Reserved",
-	"icon": "assets/my_girlfriends_mods/icon.png",
+	"icon": "assets/my_girlfriends_mod/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.justys.mygirlfriendsmods.MyGirlfriendsMods"
+			"com.justys.mygirlfriendsmod.MyGirlfriendsMod"
 		],
 		"client": [
-			"com.justys.mygirlfriendsmods.client.MyGirlfriendsModsClient"
+			"com.justys.mygirlfriendsmod.client.MyGirlfriendsModClient"
 		]
 	},
 	"depends": {
