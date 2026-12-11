@@ -24,6 +24,25 @@ B B B
 ```
 Works like a smoker for now: put Cupcake Batter on top and fuel underneath. Hoppers work too.
 
+**Icebox** (shaped, crafting table). `P` = any planks, `I` = iron ingot
+```
+P I P
+P . P
+P P P
+```
+27-slot food storage. **Right-click it with ice** to keep it cold (it turns frosty):
+
+| Ice | Cold time (normal biome) |
+|---|---|
+| Snow Block | 5 min |
+| Ice | 20 min (1 Minecraft day) |
+| Packed Ice | 3 h (9 days) |
+| Blue Ice | 27 h (81 days) |
+
+Ice lasts half as long in hot biomes (desert, badlands, savanna), a quarter as long in the Nether,
+and twice as long in snowy biomes. Opening the icebox shows how much ice time is left.
+In 0.3.0, food kept in a cold icebox spoils 4× slower.
+
 ## Ingredients (shapeless: any arrangement)
 | Result | Ingredients |
 |---|---|

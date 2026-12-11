@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "my_girlfriends_mod:block/icebox_front_cold",
+    "side": "my_girlfriends_mod:block/icebox_side_cold",
+    "top": "my_girlfriends_mod:block/icebox_top"
+  }
+}

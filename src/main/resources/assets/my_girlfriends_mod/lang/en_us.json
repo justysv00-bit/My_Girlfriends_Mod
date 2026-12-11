@@ -8,5 +8,10 @@
   "item.my_girlfriends_mod.rolling_pin": "Rolling Pin",
   "item.my_girlfriends_mod.vanilla_cupcake": "Vanilla Cupcake",
   "block.my_girlfriends_mod.oven": "Oven",
-  "container.my_girlfriends_mod.oven": "Oven"
+  "container.my_girlfriends_mod.oven": "Oven",
+  "block.my_girlfriends_mod.icebox": "Icebox",
+  "container.my_girlfriends_mod.icebox": "Icebox",
+  "message.my_girlfriends_mod.icebox.no_ice": "No ice! Right-click with Ice, Packed Ice or Blue Ice to keep food cold.",
+  "message.my_girlfriends_mod.icebox.minutes": "❄ Ice: %s min left",
+  "message.my_girlfriends_mod.icebox.hours": "❄ Ice: %s h %s min left"
 }

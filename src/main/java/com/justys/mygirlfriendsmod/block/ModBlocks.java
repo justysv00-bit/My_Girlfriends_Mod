@@ -30,6 +30,12 @@ public final class ModBlocks {
 					.requiresCorrectToolForDrops()
 					.lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 13 : 0));
 
+	/** A wooden food chest that keeps food cold while it has ice in it. */
+	public static final Block ICEBOX = register("icebox", IceboxBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.WOOD)
+					.strength(2.5f));
+
 	// ---------- Registration helper ----------
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,

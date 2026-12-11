@@ -16,6 +16,9 @@ public final class ModBlockEntities {
 	public static final BlockEntityType<OvenBlockEntity> OVEN =
 			register("oven", OvenBlockEntity::new, ModBlocks.OVEN);
 
+	public static final BlockEntityType<IceboxBlockEntity> ICEBOX =
+			register("icebox", IceboxBlockEntity::new, ModBlocks.ICEBOX);
+
 	private static <T extends BlockEntity> BlockEntityType<T> register(String name,
 			FabricBlockEntityTypeBuilder.Factory<? extends T> factory, Block... blocks) {
 		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, MyGirlfriendsMod.id(name),
