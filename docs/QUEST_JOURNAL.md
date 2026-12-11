@@ -4,7 +4,7 @@ Design for the **quest journal** and the **quest data format** behind it. Belong
 
 Written 11 Dec 2026. Status: **design only**, no code yet. All open questions answered by Justys (section 9). Mod ID `my_girlfriends_mod`, package `com.justys.mygirlfriendsmod`.
 
-Related docs: [SUPERNATURAL_ROMANCE.md](SUPERNATURAL_ROMANCE.md) (ten quest lines, relationship stages, Memory Book), [BAKING_AND_COOKING.md](BAKING_AND_COOKING.md), and the kingdoms & settlements design (roles, settlements, and the separate reputation screen in its section 8b; not in the repo yet).
+Related docs: [SUPERNATURAL_ROMANCE.md](SUPERNATURAL_ROMANCE.md) (ten quest lines, relationship stages, Memory Book), [BAKING_AND_COOKING.md](BAKING_AND_COOKING.md), and [KINGDOMS_AND_SETTLEMENTS.md](KINGDOMS_AND_SETTLEMENTS.md) (roles, settlements, and the separate reputation screen in its section 8b).
 
 ---
 
@@ -124,7 +124,7 @@ Everyone who has given, or is part of, a quest: name, role (baker, lord, alpha, 
 Settlements and quest locations the player has discovered, grouped by kingdom/faction: name, type (village, town, capital, vampire city, pack den, Neutral Haven), faction, the player's **reputation** there (tier word + colour, with a button that opens the reputation screen on that place), rough direction and distance, and quests available or active there. Discovery happens by entering a settlement or being told about it in dialogue. Places answers "where is it?"; the reputation screen answers "how do they feel about me?".
 
 ### 3.6b Reputation is a separate screen
-**Decided by Justys (11 Dec 2026):** reputation is **not** a journal tab. It has its own screen, opened with its own keybind, and is specified in full in section 8b of the kingdoms & settlements design. The journal only links to it:
+**Decided by Justys (11 Dec 2026):** reputation is **not** a journal tab. It has its own screen, opened with its own keybind, and is specified in full in section 8b of [KINGDOMS_AND_SETTLEMENTS.md](KINGDOMS_AND_SETTLEMENTS.md). The journal only links to it:
 
 - The **Places** tab shows each place's tier word and colour, plus a button that opens the reputation screen on that place.
 - Quest detail pages show reputation rewards in the tier colours. A quest whose `requires` names a reputation tier or title shows "Needs: Friendly with Ashford", which also opens the reputation screen on that entry.

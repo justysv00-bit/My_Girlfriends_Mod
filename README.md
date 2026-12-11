@@ -12,6 +12,8 @@ A personal Fabric mod for Minecraft Java 26.4. Design notes are in [DESIGN.md](D
 
 **Quest journal design:** see [docs/QUEST_JOURNAL.md](docs/QUEST_JOURNAL.md).
 
+**Kingdoms, towns & villages design:** see [docs/KINGDOMS_AND_SETTLEMENTS.md](docs/KINGDOMS_AND_SETTLEMENTS.md).
+
 ## Run it
 1. Install JDK 25 (Eclipse Adoptium, Windows x64 MSI).
 2. Open this folder in IntelliJ IDEA (File → Open). Set Project SDK and Gradle JVM to 25.
