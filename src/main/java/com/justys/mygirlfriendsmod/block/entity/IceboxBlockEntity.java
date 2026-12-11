@@ -98,7 +98,7 @@ public class IceboxBlockEntity extends BaseContainerBlockEntity {
 		} else {
 			message = Component.translatable("message.my_girlfriends_mod.icebox.minutes", Math.max(1, ticks / 1200));
 		}
-		player.displayClientMessage(message, true);
+		player.sendOverlayMessage(message);
 	}
 
 	// ---------- Container plumbing ----------
