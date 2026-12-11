@@ -1,4 +1,4 @@
-# Working on My Girlfriend's Mods
+# Working on My Girlfriend's Mod
 
 This repo is **private**. Please don't share builds, screenshots or plans outside the team (it's a gift).
 

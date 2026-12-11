@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "vanilla_cupcake",
+  "ingredient": "my_girlfriends_mod:cupcake_batter",
+  "result": {
+    "id": "my_girlfriends_mod:vanilla_cupcake"
+  }
+}

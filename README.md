@@ -1,4 +1,4 @@
-# My Girlfriend's Mods (MGM)
+# My Girlfriend's Mod (MGM)
 
 A personal Fabric mod for Minecraft Java 26.4. Design notes are in [DESIGN.md](DESIGN.md).
 
@@ -12,7 +12,7 @@ A personal Fabric mod for Minecraft Java 26.4. Design notes are in [DESIGN.md](D
 1. Install JDK 25 (Eclipse Adoptium, Windows x64 MSI).
 2. Open this folder in IntelliJ IDEA (File → Open). Set Project SDK and Gradle JVM to 25.
 3. Run `.\gradlew.bat runClient` (or the Gradle task fabric → runClient).
-4. Look for `My Girlfriend's Mods is loading!` in the console.
+4. Look for `My Girlfriend's Mod is loading!` in the console.
 
 Build a jar with `.\gradlew.bat build` → `build/libs/`.
 Test on a server with `.\gradlew.bat runServer`.

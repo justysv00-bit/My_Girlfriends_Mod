@@ -1,4 +1,4 @@
-# My Girlfriend's Mods (MGM) — Design summary
+# My Girlfriend's Mod (MGM) — Design summary
 
 Condensed from Justys's ChatGPT planning chat ("Emilie's Minecraft Mod"), read on 10 Dec 2026.
 Status: **design only. No code, project or GitHub repo exists yet.**
@@ -17,10 +17,10 @@ into a modpack and run on a multiplayer server.
 | IDE / art | IntelliJ IDEA (+ Minecraft Development plugin), Blockbench |
 | Template options | Java (not Kotlin), Data Generation on, Split client/common sources on |
 | Mod name / ID | My Girlfriend's Mod / `my_girlfriends_mod` |
-| Package | `com.justys.mygirlfriendsmods`, main class `MyGirlfriendsMods.java` |
-| gradle.properties | `mod_version=0.0.1`, `maven_group=com.justys.mygirlfriendsmods`, `archives_base_name=my_girlfriends_mods` |
-| Version control | Private GitHub repo `My_Girlfriends_Mods` (surprise-friendly) |
-| Suggested folder | `C:\MinecraftModding\My_Girlfriends_Mods\` |
+| Package | `com.justys.mygirlfriendsmod`, main class `MyGirlfriendsMod.java` |
+| gradle.properties | `mod_version=0.0.1`, `maven_group=com.justys.mygirlfriendsmod`, `archives_base_name=my_girlfriends_mod` |
+| Version control | Private GitHub repo `My_Girlfriends_Mod` (surprise-friendly) |
+| Suggested folder | `C:\MinecraftModding\My_Girlfriends_Mod\` |
 
 ## Her original wishlist (the confirmed core)
 - Guns
