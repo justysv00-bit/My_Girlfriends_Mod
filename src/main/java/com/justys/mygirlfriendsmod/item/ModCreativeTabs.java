@@ -24,6 +24,9 @@ public final class ModCreativeTabs {
 				// Listed in the order they appear in the tab.
 				output.accept(ModBlocks.OVEN);
 				output.accept(ModBlocks.ICEBOX);
+				output.accept(ModBlocks.CUPBOARD);
+				output.accept(ModBlocks.COUNTER);
+				output.accept(ModBlocks.CUTTING_BOARD);
 				output.accept(ModItems.MIXING_BOWL);
 				output.accept(ModItems.ROLLING_PIN);
 				output.accept(ModItems.FLOUR);

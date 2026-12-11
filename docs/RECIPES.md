@@ -43,6 +43,27 @@ Ice lasts half as long in hot biomes (desert, badlands, savanna), a quarter as l
 and twice as long in snowy biomes. Opening the icebox shows how much ice time is left.
 In 0.3.0, food kept in a cold icebox spoils 4× slower.
 
+**Cupboard** (shaped). `P` = any planks, `C` = chest
+```
+P P P
+P C P
+P P P
+```
+27-slot kitchen storage. In 0.3.0, bread and pastry last twice as long in here.
+
+**Kitchen Counter** ×3 (shaped). `S` = smooth stone, `P` = any planks
+```
+S S S
+P P P
+P P P
+```
+
+**Cutting Board** (shaped). `S` = any wooden slab
+```
+S S
+```
+Decoration for now. Chopping and cutting recipes come in 0.3.0.
+
 ## Ingredients (shapeless: any arrangement)
 | Result | Ingredients |
 |---|---|

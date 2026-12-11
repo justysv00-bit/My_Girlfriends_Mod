@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "my_girlfriends_mod:block/cupboard"
+    },
+    "facing=east": {
+      "model": "my_girlfriends_mod:block/cupboard",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "my_girlfriends_mod:block/cupboard",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "my_girlfriends_mod:block/cupboard",
+      "y": 270
+    }
+  }
+}

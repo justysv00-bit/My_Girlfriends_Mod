@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "minecraft:smooth_stone"
+  },
+  "pattern": [
+    "SSS",
+    "PPP",
+    "PPP"
+  ],
+  "result": {
+    "count": 3,
+    "id": "my_girlfriends_mod:counter"
+  }
+}

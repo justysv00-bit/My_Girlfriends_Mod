@@ -13,5 +13,9 @@
   "container.my_girlfriends_mod.icebox": "Icebox",
   "message.my_girlfriends_mod.icebox.no_ice": "No ice! Right-click with Ice, Packed Ice or Blue Ice to keep food cold.",
   "message.my_girlfriends_mod.icebox.minutes": "❄ Ice: %s min left",
-  "message.my_girlfriends_mod.icebox.hours": "❄ Ice: %s h %s min left"
+  "message.my_girlfriends_mod.icebox.hours": "❄ Ice: %s h %s min left",
+  "block.my_girlfriends_mod.cupboard": "Cupboard",
+  "container.my_girlfriends_mod.cupboard": "Cupboard",
+  "block.my_girlfriends_mod.counter": "Kitchen Counter",
+  "block.my_girlfriends_mod.cutting_board": "Cutting Board"
 }

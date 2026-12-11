@@ -36,6 +36,25 @@ public final class ModBlocks {
 					.mapColor(MapColor.WOOD)
 					.strength(2.5f));
 
+	/** 27-slot kitchen storage. Bread and pastry keep longer in here (0.3.0). */
+	public static final Block CUPBOARD = register("cupboard", CupboardBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.WOOD)
+					.strength(2.5f));
+
+	/** Kitchen counter with a stone top. Dough proofs and cakes cool on counters (0.3.0). */
+	public static final Block COUNTER = register("counter", FacingBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.WOOD)
+					.strength(2.5f));
+
+	/** Thin board for chopping and cutting (recipes in 0.3.0). noOcclusion: it doesn't hide the block below. */
+	public static final Block CUTTING_BOARD = register("cutting_board", CuttingBoardBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.WOOD)
+					.strength(0.5f)
+					.noOcclusion());
+
 	// ---------- Registration helper ----------
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
