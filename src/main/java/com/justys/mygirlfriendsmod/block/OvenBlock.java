@@ -2,7 +2,6 @@ package com.justys.mygirlfriendsmod.block;
 
 import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
 import com.justys.mygirlfriendsmod.block.entity.OvenBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
@@ -21,15 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * We only say which block entity to use and how to open its screen.
  */
 public class OvenBlock extends AbstractFurnaceBlock {
-	public static final MapCodec<OvenBlock> CODEC = simpleCodec(OvenBlock::new);
-
 	public OvenBlock(Properties properties) {
 		super(properties);
-	}
-
-	@Override
-	public MapCodec<OvenBlock> codec() {
-		return CODEC;
 	}
 
 	/** Each placed oven gets its own block entity, which stores its items, fuel and bake progress. */
