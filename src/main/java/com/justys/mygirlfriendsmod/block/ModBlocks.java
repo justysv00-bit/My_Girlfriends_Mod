@@ -42,8 +42,8 @@ public final class ModBlocks {
 					.mapColor(MapColor.WOOD)
 					.strength(2.5f));
 
-	/** Kitchen counter with a stone top. Dough proofs and cakes cool on counters (0.3.0). */
-	public static final Block COUNTER = register("counter", FacingBlock::new,
+	/** Kitchen counter with a stone top. Same on every side so rows of counters join up seamlessly. */
+	public static final Block COUNTER = register("counter", Block::new,
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.WOOD)
 					.strength(2.5f));

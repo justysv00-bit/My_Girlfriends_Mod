@@ -1,8 +1,12 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "front": "my_girlfriends_mod:block/counter_front",
-    "side": "my_girlfriends_mod:block/counter_side",
-    "top": "my_girlfriends_mod:block/counter_top"
+    "particle": "my_girlfriends_mod:block/counter_side",
+    "north": "my_girlfriends_mod:block/counter_side",
+    "south": "my_girlfriends_mod:block/counter_side",
+    "east": "my_girlfriends_mod:block/counter_side",
+    "west": "my_girlfriends_mod:block/counter_side",
+    "up": "my_girlfriends_mod:block/counter_top",
+    "down": "minecraft:block/oak_planks"
   }
 }
