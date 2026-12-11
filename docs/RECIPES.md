@@ -1,4 +1,4 @@
-# Recipes (0.1.0 Baking ingredients)
+# Recipes
 
 `P` = any wooden planks, `S` = stick. Kitchen tools are **not used up**: they stay in the grid and
 lose 1 durability per craft (64 uses each). Buckets come back empty.
@@ -15,6 +15,15 @@ P P P
 S P S
 ```
 
+## Kitchen blocks (0.2.0)
+**Oven** (shaped, crafting table). `I` = iron ingot, `S` = smoker, `B` = brick (the item)
+```
+I I I
+I S I
+B B B
+```
+Works like a smoker for now: put Cupcake Batter on top and fuel underneath. Hoppers work too.
+
 ## Ingredients (shapeless: any arrangement)
 | Result | Ingredients |
 |---|---|
@@ -28,10 +37,11 @@ Any egg works (white, brown or blue).
 ## Baking
 | Result | How | Time |
 |---|---|---|
+| Vanilla Cupcake | Bake Cupcake Batter in the **Oven** | 5 s |
 | Vanilla Cupcake | Cook Cupcake Batter in a **Smoker** | 5 s |
 | Vanilla Cupcake | Cook Cupcake Batter in a **Furnace** | 10 s |
 
-The smoker/furnace is a placeholder until the oven arrives in 0.2.0.
+The oven bakes as fast as a smoker. In 0.3.0 it gets its own baking recipes, temperature and doneness.
 Vanilla Cupcake restores 5 hunger (same as bread) with a little more saturation.
 
 ## From wheat to cupcakes (shopping list for 4 cupcakes)

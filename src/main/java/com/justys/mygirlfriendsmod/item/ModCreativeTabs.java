@@ -1,6 +1,7 @@
 package com.justys.mygirlfriendsmod.item;
 
 import com.justys.mygirlfriendsmod.MyGirlfriendsMod;
+import com.justys.mygirlfriendsmod.block.ModBlocks;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,6 +22,7 @@ public final class ModCreativeTabs {
 			.title(Component.translatable("itemGroup.my_girlfriends_mod.main"))
 			.displayItems((params, output) -> {
 				// Listed in the order they appear in the tab.
+				output.accept(ModBlocks.OVEN);
 				output.accept(ModItems.MIXING_BOWL);
 				output.accept(ModItems.ROLLING_PIN);
 				output.accept(ModItems.FLOUR);
