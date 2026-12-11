@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.memory_book.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.memory_book.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "courting"
+    },
+    "not_flags": [
+      "has_memory_book"
+    ]
+  },
+  "start": "make",
+  "stages": {
+    "make": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.memory_book.make"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "book",
+          "type": "craft",
+          "item": "my_girlfriends_mod:memory_book",
+          "count": 1,
+          "shared": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.memory_book.make.book"
+          }
+        },
+        {
+          "id": "page",
+          "type": "interact",
+          "interaction": "write_page",
+          "split": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.memory_book.make.page"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "flag",
+      "flag": "has_memory_book"
+    },
+    {
+      "type": "memory",
+      "key": "memory_book_started"
+    }
+  ],
+  "tags": [
+    "player_romance",
+    "memory_book"
+  ]
+}

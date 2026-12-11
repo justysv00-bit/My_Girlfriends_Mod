@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.quarrel.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.quarrel.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "quarrel_cause"
+  },
+  "repeatable": {
+    "cooldown_days": 10
+  },
+  "start": "quarrel",
+  "stages": {
+    "quarrel": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.quarrel.quarrel"
+      },
+      "objectives": [
+        {
+          "id": "first",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "listen",
+              "next": "make_up",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.quarrel.quarrel.first.listen"
+              }
+            },
+            {
+              "id": "apologise",
+              "next": "make_up",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.quarrel.quarrel.first.apologise"
+              }
+            },
+            {
+              "id": "explain",
+              "next": "make_up",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.quarrel.quarrel.first.explain"
+              }
+            },
+            {
+              "id": "storm_off",
+              "next": "cool_down",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.quarrel.quarrel.first.storm_off"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.quarrel.quarrel.first"
+          }
+        }
+      ]
+    },
+    "cool_down": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.quarrel.cool_down"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "wait",
+          "type": "survive",
+          "seconds": 1200,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.quarrel.cool_down.wait"
+          }
+        },
+        {
+          "id": "return",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.quarrel.cool_down.return"
+          }
+        }
+      ],
+      "next": "make_up"
+    },
+    "make_up": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.quarrel.make_up"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "gift",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:loved_gifts",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.quarrel.make_up.gift"
+          }
+        },
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "favourite_place",
+            "fallback": {
+              "near": "giver",
+              "radius": 100
+            }
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.quarrel.make_up.place"
+          }
+        },
+        {
+          "id": "talk",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.quarrel.make_up.talk"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 12
+    },
+    {
+      "type": "memory",
+      "key": "made_up"
+    }
+  ],
+  "tags": [
+    "event",
+    "quarrel"
+  ]
+}

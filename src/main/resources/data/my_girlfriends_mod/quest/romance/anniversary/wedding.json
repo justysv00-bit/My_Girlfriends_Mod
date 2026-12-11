@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.anniversary.wedding.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.anniversary.wedding.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "flags": [
+      "married"
+    ]
+  },
+  "repeatable": {
+    "anniversary": "wedding",
+    "window_days": 3,
+    "reminder_days_before": 1
+  },
+  "start": "day",
+  "stages": {
+    "day": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.anniversary.wedding.day"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "wedding"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.anniversary.wedding.day.place"
+          }
+        },
+        {
+          "id": "gift",
+          "type": "interact",
+          "interaction": "give_gift",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.anniversary.wedding.day.gift"
+          }
+        },
+        {
+          "id": "keepsake",
+          "type": "has_item",
+          "item": "#my_girlfriends_mod:anniversary_keepsakes",
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.anniversary.wedding.day.keepsake"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 5
+    },
+    {
+      "type": "memory",
+      "key": "anniversary_wedding",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "anniversary"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.close_it.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.close_it.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "flags": [
+      "open_relationship"
+    ]
+  },
+  "start": "talk",
+  "stages": {
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.close_it.talk"
+      },
+      "objectives": [
+        {
+          "id": "vote",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "stay",
+              "next": "end_closed",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.close_it.talk.vote.stay"
+              }
+            },
+            {
+              "id": "part",
+              "next": "end_part",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.close_it.talk.vote.part"
+              }
+            }
+          ],
+          "voter": "other_player",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.close_it.talk.vote"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_closed": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.close_it.ending.end_closed"
+      },
+      "rewards": [
+        {
+          "type": "clear_flag",
+          "flag": "open_relationship",
+          "with": "partner"
+        }
+      ]
+    },
+    "end_part": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.close_it.ending.end_part"
+      },
+      "rewards": [
+        {
+          "type": "relationship_end",
+          "with": "partner",
+          "mode": "ended_kindly"
+        },
+        {
+          "type": "item",
+          "item": "my_girlfriends_mod:memory_book_copy",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "tags": [
+    "open",
+    "player_romance"
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "trigger": "court_rumour_about_player"
+  },
+  "start": "rumour",
+  "stages": {
+    "rumour": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.rumour"
+      },
+      "objectives": [
+        {
+          "id": "who",
+          "type": "talk_to",
+          "npc": {
+            "role": "courtier",
+            "settlement": "giver_faction_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.rumour.who"
+          }
+        }
+      ],
+      "next": "kindness"
+    },
+    "kindness": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.kindness"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "gifts",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:small_gifts",
+          "count": 5,
+          "npc": {
+            "role": "courtier",
+            "distinct": 5
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.kindness.gifts"
+          }
+        },
+        {
+          "id": "help",
+          "type": "custom",
+          "hook": "help_rival",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.kindness.help"
+          }
+        },
+        {
+          "id": "party",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:desserts",
+          "count": 5,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.kindness.party"
+          }
+        }
+      ],
+      "next": "turn"
+    },
+    "turn": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.turn"
+      },
+      "objectives": [
+        {
+          "id": "now",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "oblivious",
+              "next": "end_oblivious",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.turn.now.oblivious"
+              }
+            },
+            {
+              "id": "notice",
+              "next": "end_notice",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.turn.now.notice"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.turn.now"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_oblivious": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.ending.end_oblivious"
+      },
+      "rewards": [
+        {
+          "type": "reputation",
+          "faction": "giver_faction",
+          "amount": 20
+        },
+        {
+          "type": "affection_group",
+          "group": "courtiers_helped",
+          "amount": 8
+        }
+      ]
+    },
+    "end_notice": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.the_villain_of_the_story.ending.end_notice"
+      },
+      "rewards": [
+        {
+          "type": "reputation",
+          "faction": "giver_faction",
+          "amount": 15
+        },
+        {
+          "type": "make_romanceable",
+          "npc": "chosen_courtier",
+          "stage": "curious"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "trope",
+    "rival"
+  ]
+}

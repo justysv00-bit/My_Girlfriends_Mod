@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.rage_moment.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.rage_moment.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "werewolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "rage_above_80_near_player"
+  },
+  "repeatable": {
+    "cooldown_days": 14
+  },
+  "start": "moment",
+  "stages": {
+    "moment": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.rage_moment.moment"
+      },
+      "objectives": [
+        {
+          "id": "react",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "talk",
+              "next": "end_talk",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.rage_moment.moment.react.talk"
+              }
+            },
+            {
+              "id": "hands",
+              "next": "end_hands",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.rage_moment.moment.react.hands"
+              }
+            },
+            {
+              "id": "run",
+              "next": "end_run",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.rage_moment.moment.react.run"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.rage_moment.moment.react"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_talk": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.rage_moment.ending.end_talk"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "meter",
+          "meter": "rage",
+          "with": "giver",
+          "amount": -60
+        },
+        {
+          "type": "memory",
+          "key": "breathe"
+        }
+      ]
+    },
+    "end_hands": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.rage_moment.ending.end_hands"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "meter",
+          "meter": "rage",
+          "with": "giver",
+          "amount": -80
+        },
+        {
+          "type": "memory",
+          "key": "breathe"
+        }
+      ]
+    },
+    "end_run": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.rage_moment.ending.end_run"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "meter",
+          "meter": "rage",
+          "with": "giver",
+          "amount": -100
+        },
+        {
+          "type": "memory",
+          "key": "breathe"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "werewolf_partner"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.glow_garden.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.glow_garden.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": "vampire"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.glow_garden.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "garden",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "glow_garden"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.glow_garden.date.garden"
+          }
+        },
+        {
+          "id": "walk",
+          "type": "interact",
+          "interaction": "walk_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.glow_garden.date.walk"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "glow_garden",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date",
+    "vampire_partner"
+  ]
+}

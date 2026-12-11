@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.lone_wolf_1.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.lone_wolf_1.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "lone_wolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "confidant"
+    }
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.lone_wolf_1.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "listen",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.lone_wolf_1.beat.listen"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.lone_wolf_1.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.lone_wolf_1.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "why_alone"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_1",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "werewolf_partner",
+    "lone_wolf"
+  ]
+}

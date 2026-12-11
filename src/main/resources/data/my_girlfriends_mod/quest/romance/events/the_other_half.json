@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.the_other_half.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.the_other_half.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "player": {
+      "can_take_partner": true
+    },
+    "trigger": "found_half_token"
+  },
+  "start": "found",
+  "stages": {
+    "found": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.the_other_half.found"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "token",
+          "type": "has_item",
+          "item": "my_girlfriends_mod:half_carved_heart",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_other_half.found.token"
+          }
+        },
+        {
+          "id": "carver",
+          "type": "talk_to",
+          "npc": {
+            "role": "tinker",
+            "settlement": "nearest_any"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_other_half.found.carver"
+          }
+        }
+      ],
+      "next": "search"
+    },
+    "search": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.the_other_half.search"
+      },
+      "objectives": [
+        {
+          "id": "compare",
+          "type": "custom",
+          "hook": "match_token",
+          "candidates": 3,
+          "filter": "same_faction_as_partners",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_other_half.search.compare"
+          }
+        }
+      ],
+      "next": "match"
+    },
+    "match": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.the_other_half.match"
+      },
+      "objectives": [
+        {
+          "id": "now",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "keep",
+              "next": "end_spark",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.the_other_half.match.now.keep"
+              }
+            },
+            {
+              "id": "give",
+              "next": "end_whole",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.the_other_half.match.now.give"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_other_half.match.now"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_spark": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.the_other_half.ending.end_spark"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 15
+        },
+        {
+          "type": "flag",
+          "flag": "fated"
+        },
+        {
+          "type": "memory",
+          "key": "the_other_half",
+          "location": "here"
+        }
+      ]
+    },
+    "end_whole": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.the_other_half.ending.end_whole"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 12
+        },
+        {
+          "type": "item",
+          "item": "my_girlfriends_mod:whole_carved_heart",
+          "count": 1
+        },
+        {
+          "type": "memory",
+          "key": "the_other_half",
+          "location": "here"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "trope",
+    "fated_meeting"
+  ]
+}

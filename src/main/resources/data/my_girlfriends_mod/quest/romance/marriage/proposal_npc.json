@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.marriage.proposal_npc.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.marriage.proposal_npc.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "not_flags": [
+      "engaged",
+      "married"
+    ],
+    "config": [
+      "romance.marriage"
+    ],
+    "player": {
+      "can_marry": true
+    },
+    "trigger": "partner_proposes"
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.marriage.proposal_npc.ask"
+      },
+      "objectives": [
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_yes",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.proposal_npc.ask.answer.yes"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.proposal_npc.ask.answer.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.proposal_npc.ask.answer"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.proposal_npc.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "engaged"
+        },
+        {
+          "type": "memory",
+          "key": "proposal",
+          "location": "here"
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/marriage/plan_the_wedding"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.proposal_npc.ending.end_not_yet"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "marriage",
+    "consent"
+  ]
+}

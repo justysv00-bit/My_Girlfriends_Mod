@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.lone_wolf_2.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.lone_wolf_2.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "lone_wolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/lone_wolf_1"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.lone_wolf_2.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "eat",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.lone_wolf_2.beat.eat"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.lone_wolf_2.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.lone_wolf_2.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "a_second_bowl"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_2",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "werewolf_partner",
+    "lone_wolf"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.anniversary.the_day_we_met.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.anniversary.the_day_we_met.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "repeatable": {
+    "anniversary": "first_meeting",
+    "window_days": 3,
+    "reminder_days_before": 1
+  },
+  "start": "day",
+  "stages": {
+    "day": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.anniversary.the_day_we_met.day"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "first_meeting"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.anniversary.the_day_we_met.day.place"
+          }
+        },
+        {
+          "id": "gift",
+          "type": "interact",
+          "interaction": "give_gift",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.anniversary.the_day_we_met.day.gift"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 5
+    },
+    {
+      "type": "memory",
+      "key": "anniversary_of_meeting",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "anniversary"
+  ]
+}

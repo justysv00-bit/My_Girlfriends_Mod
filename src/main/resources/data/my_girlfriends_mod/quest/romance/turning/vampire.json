@@ -1,0 +1,159 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.turning.vampire.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.turning.vampire.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "vampire"
+    },
+    "flags": [
+      "turning_approved"
+    ],
+    "player": {
+      "species": [
+        "human"
+      ]
+    }
+  },
+  "start": "crypt",
+  "stages": {
+    "crypt": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.vampire.crypt"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "crypt",
+          "type": "go_to",
+          "location": {
+            "settlement": "vampire_capital",
+            "district": "crypts"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.vampire.crypt.crypt"
+          }
+        },
+        {
+          "id": "final",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "go",
+              "next": "fast",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.vampire.crypt.final.go"
+              }
+            },
+            {
+              "id": "stop",
+              "next": "end_stopped",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.vampire.crypt.final.stop"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.vampire.crypt.final"
+          }
+        }
+      ]
+    },
+    "fast": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.vampire.fast"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "fast",
+          "type": "survive",
+          "seconds": 3600,
+          "rule": "no_food",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.vampire.fast.fast"
+          }
+        },
+        {
+          "id": "company",
+          "type": "interact",
+          "interaction": "sit_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.vampire.fast.company"
+          }
+        }
+      ],
+      "next": "wake"
+    },
+    "wake": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.vampire.wake"
+      },
+      "objectives": [
+        {
+          "id": "wake",
+          "type": "custom",
+          "hook": "transform_complete",
+          "species": "vampire",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.vampire.wake.wake"
+          }
+        }
+      ],
+      "next": "end_turned"
+    }
+  },
+  "endings": {
+    "end_turned": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.turning.vampire.ending.end_turned"
+      },
+      "rewards": [
+        {
+          "type": "transform",
+          "species": "vampire",
+          "sire": "giver"
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/turning/fledgling_nights"
+        },
+        {
+          "type": "memory",
+          "key": "the_long_night"
+        }
+      ]
+    },
+    "end_stopped": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.turning.vampire.ending.end_stopped"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        }
+      ]
+    }
+  },
+  "tags": [
+    "turning",
+    "vampire_partner",
+    "consent"
+  ]
+}

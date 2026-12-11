@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.open_up.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.open_up.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "player_setting": "romance.allow_multiple",
+    "config": [
+      "romance.multiple_relationships"
+    ],
+    "partner": {
+      "kind": "player"
+    },
+    "relationship": {
+      "with": "partner",
+      "min_stage": "courting"
+    },
+    "not_flags": [
+      "open_relationship"
+    ]
+  },
+  "start": "talk",
+  "stages": {
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.open_up.talk"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "together",
+          "type": "together",
+          "radius": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.open_up.talk.together"
+          }
+        },
+        {
+          "id": "vote",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_open",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.open_up.talk.vote.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.open_up.talk.vote.no"
+              }
+            }
+          ],
+          "vote": "unanimous_yes_else_first_no",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.open_up.talk.vote"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_open": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.open_up.ending.end_open"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "open_relationship",
+          "with": "partner"
+        }
+      ]
+    },
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.open_up.ending.end_no"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "open",
+    "player_romance",
+    "consent"
+  ]
+}

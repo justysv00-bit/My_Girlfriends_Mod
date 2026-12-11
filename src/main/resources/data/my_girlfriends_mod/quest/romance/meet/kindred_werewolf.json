@@ -1,0 +1,175 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "player": {
+      "species": [
+        "werewolf"
+      ]
+    },
+    "giver": {
+      "species": "werewolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "stranger",
+      "max_stage": "curious"
+    }
+  },
+  "start": "scent",
+  "stages": {
+    "scent": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.scent"
+      },
+      "objectives": [
+        {
+          "id": "greet",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.scent.greet"
+          }
+        }
+      ],
+      "next": "race"
+    },
+    "race": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.race"
+      },
+      "objectives": [
+        {
+          "id": "race",
+          "type": "custom",
+          "hook": "romance_race",
+          "target": "giver",
+          "location": {
+            "near": "giver",
+            "radius": 200,
+            "spawn": "my_girlfriends_mod:race/ridge_marker"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.race.race"
+          }
+        }
+      ],
+      "next": "ridge"
+    },
+    "ridge": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.ridge"
+      },
+      "objectives": [
+        {
+          "id": "howl",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "howl_together",
+              "next": "end_howl",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.ridge.howl.howl_together"
+              }
+            },
+            {
+              "id": "laugh",
+              "next": "end_tease",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.ridge.howl.laugh"
+              }
+            },
+            {
+              "id": "quiet",
+              "next": "end_quiet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.ridge.howl.quiet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.ridge.howl"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_howl": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.ending.end_howl"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 12
+        },
+        {
+          "type": "memory",
+          "key": "first_howl"
+        }
+      ]
+    },
+    "end_tease": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.ending.end_tease"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "flag",
+          "flag": "banter"
+        },
+        {
+          "type": "memory",
+          "key": "ridge_race"
+        }
+      ]
+    },
+    "end_quiet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_werewolf.ending.end_quiet"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "ridge_moon"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "curious"
+    }
+  ],
+  "tags": [
+    "meet",
+    "werewolf_player",
+    "werewolf_partner",
+    "same_faction"
+  ]
+}

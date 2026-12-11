@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.loyal_protector_2.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.loyal_protector_2.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "loyal_protector"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/loyal_protector_1"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.loyal_protector_2.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "trap",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 300,
+            "spawn": "my_girlfriends_mod:encounter/hunter_snare"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.loyal_protector_2.beat.trap"
+          }
+        },
+        {
+          "id": "free",
+          "type": "interact",
+          "interaction": "free_from_trap",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.loyal_protector_2.beat.free"
+          }
+        },
+        {
+          "id": "talk",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.loyal_protector_2.beat.talk"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.loyal_protector_2.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.loyal_protector_2.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "let_me_protect_you"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_2",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "werewolf_partner",
+    "loyal_protector"
+  ]
+}

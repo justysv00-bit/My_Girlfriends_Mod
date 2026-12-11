@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.turning.two_natures.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.turning.two_natures.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "giver": {
+      "faction_relation": "cross"
+    },
+    "player": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    }
+  },
+  "start": "problem",
+  "stages": {
+    "problem": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.two_natures.problem"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.two_natures.problem.talk"
+          }
+        },
+        {
+          "id": "compromise",
+          "type": "custom",
+          "hook": "choose_home",
+          "options": [
+            "neutral_haven",
+            "border",
+            "new_build"
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.two_natures.problem.compromise"
+          }
+        }
+      ],
+      "next": "both"
+    },
+    "both": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.two_natures.both"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "court",
+          "type": "go_to",
+          "location": {
+            "settlement": "vampire_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.two_natures.both.court"
+          }
+        },
+        {
+          "id": "moonhold",
+          "type": "go_to",
+          "location": {
+            "settlement": "werewolf_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.two_natures.both.moonhold"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "title",
+      "title": "Star-Crossed"
+    },
+    {
+      "type": "unlock",
+      "unlock": "two_natures_ability"
+    },
+    {
+      "type": "memory",
+      "key": "two_natures"
+    }
+  ],
+  "tags": [
+    "turning",
+    "cross_faction"
+  ]
+}

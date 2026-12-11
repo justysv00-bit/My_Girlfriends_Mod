@@ -1,0 +1,164 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "flags": [
+      "engaged"
+    ]
+  },
+  "start": "prepare",
+  "stages": {
+    "prepare": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.prepare"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "arch",
+          "type": "craft",
+          "item": "my_girlfriends_mod:wedding_arch",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.prepare.arch"
+          }
+        },
+        {
+          "id": "cake",
+          "type": "bake",
+          "item": "my_girlfriends_mod:wedding_cake",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.prepare.cake"
+          }
+        },
+        {
+          "id": "invite",
+          "type": "talk_to",
+          "npc": {
+            "relation": "player_friends"
+          },
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.prepare.invite"
+          }
+        },
+        {
+          "id": "seer",
+          "type": "talk_to",
+          "npc": {
+            "role": "seer",
+            "settlement": "werewolf_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.prepare.seer"
+          }
+        }
+      ],
+      "next": "ceremony"
+    },
+    "ceremony": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.ceremony"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "circle",
+          "type": "go_to",
+          "location": {
+            "settlement": "werewolf_capital",
+            "district": "moon_circle"
+          },
+          "time": {
+            "moon": "full",
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.ceremony.circle"
+          }
+        },
+        {
+          "id": "vows",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "i_do",
+              "next": "end_married",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.ceremony.vows.i_do"
+              }
+            },
+            {
+              "id": "wait",
+              "next": "end_postponed",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.ceremony.vows.wait"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.ceremony.vows"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_married": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.ending.end_married"
+      },
+      "rewards": [
+        {
+          "type": "marriage",
+          "with": "giver",
+          "venue": "moon_circle"
+        },
+        {
+          "type": "clear_flag",
+          "flag": "engaged"
+        },
+        {
+          "type": "flag",
+          "flag": "married"
+        },
+        {
+          "type": "title",
+          "title": "Wed"
+        },
+        {
+          "type": "memory",
+          "key": "wedding",
+          "location": "here"
+        },
+        {
+          "type": "item",
+          "item": "my_girlfriends_mod:wedding_ring",
+          "count": 1
+        }
+      ]
+    },
+    "end_postponed": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.wedding_moon_circle.ending.end_postponed"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "marriage",
+    "wedding"
+  ]
+}

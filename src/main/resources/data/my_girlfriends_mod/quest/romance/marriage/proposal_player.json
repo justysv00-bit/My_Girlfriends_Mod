@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.marriage.proposal_player.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.marriage.proposal_player.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "not_flags": [
+      "engaged",
+      "married"
+    ],
+    "player": {
+      "can_marry": true
+    },
+    "config": [
+      "romance.marriage"
+    ]
+  },
+  "start": "ring",
+  "stages": {
+    "ring": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.marriage.proposal_player.ring"
+      },
+      "objectives": [
+        {
+          "id": "ring",
+          "type": "craft",
+          "item": "#my_girlfriends_mod:engagement_rings",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.proposal_player.ring.ring"
+          }
+        }
+      ],
+      "next": "where"
+    },
+    "where": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.marriage.proposal_player.where"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "any"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.proposal_player.where.place"
+          }
+        },
+        {
+          "id": "ask",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "kneel",
+              "next": "end_yes",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.proposal_player.where.ask.kneel"
+              }
+            },
+            {
+              "id": "lose_nerve",
+              "next": "end_later",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.proposal_player.where.ask.lose_nerve"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.proposal_player.where.ask"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.proposal_player.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "engaged"
+        },
+        {
+          "type": "memory",
+          "key": "proposal",
+          "location": "here"
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/marriage/plan_the_wedding"
+        }
+      ]
+    },
+    "end_later": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.proposal_player.ending.end_later"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "marriage"
+  ]
+}

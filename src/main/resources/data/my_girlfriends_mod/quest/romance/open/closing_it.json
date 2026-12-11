@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.open.closing_it.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.open.closing_it.summary"
+  },
+  "giver": {
+    "npc": "each_other_partner"
+  },
+  "requires": {
+    "trigger": "closing_open_relationship"
+  },
+  "start": "talk",
+  "stages": {
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.closing_it.talk"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "private",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 50
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.closing_it.talk.private"
+          }
+        },
+        {
+          "id": "talk",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.closing_it.talk.talk"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_end",
+      "with": "giver",
+      "mode": "ended_kindly"
+    },
+    {
+      "type": "flag",
+      "flag": "ex_partner"
+    },
+    {
+      "type": "flag",
+      "flag": "heartbreak"
+    },
+    {
+      "type": "start_quest",
+      "quest": "my_girlfriends_mod:romance/recovery/mending_fences"
+    }
+  ],
+  "tags": [
+    "open",
+    "breakup"
+  ]
+}

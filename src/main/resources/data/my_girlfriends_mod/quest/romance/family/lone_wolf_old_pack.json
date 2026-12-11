@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "lone_wolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved",
+      "max_stage": "beloved"
+    }
+  },
+  "start": "go_back",
+  "stages": {
+    "go_back": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.go_back"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "den",
+          "type": "discover",
+          "location": {
+            "structure": "#my_girlfriends_mod:pack_dens",
+            "of": "giver_old_pack"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.go_back.den"
+          }
+        },
+        {
+          "id": "alpha",
+          "type": "talk_to",
+          "npc": {
+            "role": "alpha",
+            "of": "giver_old_pack"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.go_back.alpha"
+          }
+        }
+      ],
+      "next": "choose"
+    },
+    "choose": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.choose"
+      },
+      "objectives": [
+        {
+          "id": "decide",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "rejoin",
+              "next": "end_rejoin",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.choose.decide.rejoin"
+              }
+            },
+            {
+              "id": "new",
+              "next": "end_new",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.choose.decide.new"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.choose.decide"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_rejoin": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.ending.end_rejoin"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "devoted"
+        },
+        {
+          "type": "memory",
+          "key": "met_the_family"
+        },
+        {
+          "type": "reputation",
+          "faction": "werewolf",
+          "amount": 10
+        }
+      ]
+    },
+    "end_new": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.family.lone_wolf_old_pack.ending.end_new"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "devoted"
+        },
+        {
+          "type": "memory",
+          "key": "met_the_family"
+        },
+        {
+          "type": "title",
+          "title": "Pack of Two"
+        },
+        {
+          "type": "unlock",
+          "unlock": "player_pack"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "family",
+    "werewolf_partner"
+  ]
+}

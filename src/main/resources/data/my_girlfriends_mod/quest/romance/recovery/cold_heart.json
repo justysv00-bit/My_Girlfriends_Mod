@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.recovery.cold_heart.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.recovery.cold_heart.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "vampire"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "humanity_below_10"
+  },
+  "start": "cold",
+  "stages": {
+    "cold": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.cold_heart.cold"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.cold_heart.cold.talk"
+          }
+        },
+        {
+          "id": "book",
+          "type": "has_item",
+          "item": "my_girlfriends_mod:memory_book",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.cold_heart.cold.book"
+          }
+        }
+      ],
+      "next": "keepsakes"
+    },
+    "keepsakes": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.cold_heart.keepsakes"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "keepsakes",
+          "type": "collect",
+          "item": "#my_girlfriends_mod:memory_keepsakes",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.cold_heart.keepsakes.keepsakes"
+          }
+        },
+        {
+          "id": "retell",
+          "type": "custom",
+          "hook": "memory_retelling",
+          "target": "giver",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.cold_heart.keepsakes.retell"
+          }
+        }
+      ],
+      "next": "confession"
+    },
+    "confession": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.cold_heart.confession"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "first_date"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.cold_heart.confession.place"
+          }
+        },
+        {
+          "id": "words",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "love",
+              "next": "end_back",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.cold_heart.confession.words.love"
+              }
+            },
+            {
+              "id": "remember",
+              "next": "end_back",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.cold_heart.confession.words.remember"
+              }
+            },
+            {
+              "id": "hold",
+              "next": "end_back",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.cold_heart.confession.words.hold"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.cold_heart.confession.words"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_back": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.cold_heart.ending.end_back"
+      },
+      "rewards": [
+        {
+          "type": "meter",
+          "meter": "humanity",
+          "with": "giver",
+          "amount": 60
+        },
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 15
+        },
+        {
+          "type": "memory",
+          "key": "cold_heart_thawed",
+          "location": "here"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "recovery",
+    "vampire_partner"
+  ]
+}

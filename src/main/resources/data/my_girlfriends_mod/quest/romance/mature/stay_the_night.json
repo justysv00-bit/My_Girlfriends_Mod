@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.stay_the_night.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.stay_the_night.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "not_memory": [
+      "first_night"
+    ]
+  },
+  "start": "evening",
+  "stages": {
+    "evening": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.stay_the_night.evening"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "kiss",
+          "type": "interact",
+          "interaction": "kiss",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.stay_the_night.evening.kiss"
+          }
+        },
+        {
+          "id": "ask",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "door",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.stay_the_night.evening.ask.yes"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.stay_the_night.evening.ask.not_yet"
+              }
+            },
+            {
+              "id": "they_ask",
+              "next": "their_answer",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.stay_the_night.evening.ask.they_ask"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.stay_the_night.evening.ask"
+          }
+        }
+      ]
+    },
+    "their_answer": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.stay_the_night.their_answer"
+      },
+      "objectives": [
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "door",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.stay_the_night.their_answer.answer.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.stay_the_night.their_answer.answer.no"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.stay_the_night.their_answer.answer"
+          }
+        }
+      ]
+    },
+    "door": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.stay_the_night.door"
+      },
+      "objectives": [
+        {
+          "id": "fade",
+          "type": "custom",
+          "hook": "fade_to_black",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.stay_the_night.door.fade"
+          }
+        }
+      ],
+      "next": "morning"
+    },
+    "morning": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.stay_the_night.morning"
+      },
+      "objectives": [
+        {
+          "id": "breakfast",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.stay_the_night.morning.breakfast"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.stay_the_night.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 3
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "first_night"
+    },
+    {
+      "type": "unlock",
+      "unlock": "shared_bed_morning_scenes"
+    }
+  ],
+  "tags": [
+    "mature",
+    "intimacy",
+    "consent"
+  ]
+}

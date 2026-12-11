@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_3.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_3.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "restrained_aristocrat"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/restrained_aristocrat_2"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_3.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "grave",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 800,
+            "spawn": "my_girlfriends_mod:ruin/family_graves"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_3.beat.grave"
+          }
+        },
+        {
+          "id": "roses",
+          "type": "collect",
+          "item": "my_girlfriends_mod:red_rose",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_3.beat.roses"
+          }
+        },
+        {
+          "id": "plant",
+          "type": "interact",
+          "interaction": "plant_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_3.beat.plant"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_3.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_3.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "roses_for_the_living"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_3",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "vampire_partner",
+    "restrained_aristocrat"
+  ]
+}

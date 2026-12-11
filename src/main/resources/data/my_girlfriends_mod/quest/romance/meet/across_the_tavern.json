@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "player": {
+      "species": [
+        "human"
+      ]
+    },
+    "giver": {
+      "species": "human"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "stranger",
+      "max_stage": "curious"
+    }
+  },
+  "start": "seat",
+  "stages": {
+    "seat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.seat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "tavern",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "tavern"
+          },
+          "time": {
+            "window": "dusk"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.seat.tavern"
+          }
+        },
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.seat.ask"
+          }
+        }
+      ],
+      "next": "talk"
+    },
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.talk"
+      },
+      "objectives": [
+        {
+          "id": "end",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "again",
+              "next": "end_again",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.talk.end.again"
+              }
+            },
+            {
+              "id": "walk",
+              "next": "end_walk",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.talk.end.walk"
+              }
+            },
+            {
+              "id": "joke",
+              "next": "end_joke",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.talk.end.joke"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.talk.end"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_again": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.ending.end_again"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "memory",
+          "key": "first_meeting",
+          "location": "here"
+        }
+      ]
+    },
+    "end_walk": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.ending.end_walk"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "first_meeting",
+          "location": "here"
+        }
+      ]
+    },
+    "end_joke": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.across_the_tavern.ending.end_joke"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "flag",
+          "flag": "banter"
+        },
+        {
+          "type": "memory",
+          "key": "first_meeting",
+          "location": "here"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "curious"
+    }
+  ],
+  "tags": [
+    "meet",
+    "human_partner",
+    "human_player"
+  ]
+}

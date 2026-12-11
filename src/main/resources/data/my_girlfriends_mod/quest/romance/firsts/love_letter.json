@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.firsts.love_letter.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.firsts.love_letter.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "not_memory": [
+      "first_love_letter"
+    ]
+  },
+  "start": "letter",
+  "stages": {
+    "letter": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.firsts.love_letter.letter"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "read",
+          "type": "has_item",
+          "item": "my_girlfriends_mod:love_letter_from_partner",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.love_letter.letter.read"
+          }
+        },
+        {
+          "id": "reply",
+          "type": "craft",
+          "item": "my_girlfriends_mod:love_letter",
+          "count": 1,
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.love_letter.letter.reply"
+          }
+        },
+        {
+          "id": "send",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:love_letter",
+          "count": 1,
+          "npc": "giver",
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.love_letter.letter.send"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "first_love_letter"
+    }
+  ],
+  "tags": [
+    "first"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.summary"
+  },
+  "giver": {
+    "npc": "faction_heir"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "friend"
+    },
+    "player": {
+      "rep_min": {
+        "faction": "giver_faction",
+        "tier": "friendly"
+      }
+    }
+  },
+  "start": "offer",
+  "stages": {
+    "offer": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.offer"
+      },
+      "objectives": [
+        {
+          "id": "accept",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "retinue",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.offer.accept.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.offer.accept.no"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.offer.accept"
+          }
+        }
+      ]
+    },
+    "retinue": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.retinue"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "duel",
+          "type": "custom",
+          "hook": "romance_duel",
+          "rules": "fair_three_hits",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.retinue.duel"
+          }
+        },
+        {
+          "id": "each",
+          "type": "talk_to",
+          "npc": {
+            "role": "retainer",
+            "of": "giver"
+          },
+          "count": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.retinue.each"
+          }
+        },
+        {
+          "id": "feast",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": {
+            "role": "retainer",
+            "of": "giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.retinue.feast"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.kingdom.sworn_to_a_house.ending.end_no"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 3
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "title",
+      "title": "Sworn to a House"
+    },
+    {
+      "type": "reputation",
+      "faction": "giver_faction",
+      "amount": 15
+    },
+    {
+      "type": "unlock",
+      "unlock": "household_retainers"
+    },
+    {
+      "type": "memory",
+      "key": "sworn_to_a_house"
+    }
+  ],
+  "tags": [
+    "trope",
+    "nobility"
+  ]
+}

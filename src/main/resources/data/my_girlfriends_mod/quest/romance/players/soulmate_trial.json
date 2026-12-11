@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.soulmate_trial.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.soulmate_trial.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "devoted",
+      "max_stage": "devoted"
+    }
+  },
+  "start": "keepsakes",
+  "stages": {
+    "keepsakes": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.soulmate_trial.keepsakes"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "keepsake",
+          "type": "craft",
+          "item": "#my_girlfriends_mod:bonded_keepsakes",
+          "count": 1,
+          "split": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.soulmate_trial.keepsakes.keepsake"
+          }
+        },
+        {
+          "id": "hide",
+          "type": "custom",
+          "hook": "hide_keepsake",
+          "split": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.soulmate_trial.keepsakes.hide"
+          }
+        }
+      ],
+      "next": "seek"
+    },
+    "seek": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.soulmate_trial.seek"
+      },
+      "objectives": [
+        {
+          "id": "find",
+          "type": "custom",
+          "hook": "find_keepsake",
+          "split": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.soulmate_trial.seek.find"
+          }
+        }
+      ],
+      "next": "vows"
+    },
+    "vows": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.soulmate_trial.vows"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "together",
+          "type": "together",
+          "radius": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.soulmate_trial.vows.together"
+          }
+        },
+        {
+          "id": "vote",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_yes",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.soulmate_trial.vows.vote.yes"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.soulmate_trial.vows.vote.not_yet"
+              }
+            }
+          ],
+          "vote": "unanimous_yes_else_first_no",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.soulmate_trial.vows.vote"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.soulmate_trial.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "partner",
+          "stage": "soulmate"
+        },
+        {
+          "type": "unlock",
+          "unlock": "soulmate_coop_abilities"
+        },
+        {
+          "type": "memory",
+          "key": "soulmate_vow",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.soulmate_trial.ending.end_not_yet"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "player_romance",
+    "soulmate",
+    "consent"
+  ]
+}

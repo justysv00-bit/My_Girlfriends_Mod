@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "werewolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    }
+  },
+  "start": "contract",
+  "stages": {
+    "contract": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.contract"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "board",
+          "type": "talk_to",
+          "npc": {
+            "board": "hunters"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.contract.board"
+          }
+        },
+        {
+          "id": "partner",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.contract.partner"
+          }
+        }
+      ],
+      "next": "track"
+    },
+    "track": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.track"
+      },
+      "objectives": [
+        {
+          "id": "lair",
+          "type": "go_to",
+          "location": {
+            "near": "nearest_village",
+            "radius": 600,
+            "spawn": "my_girlfriends_mod:encounter/fallen_lair"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.track.lair"
+          }
+        }
+      ],
+      "next": "decide"
+    },
+    "decide": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.decide"
+      },
+      "objectives": [
+        {
+          "id": "fate",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "hunters",
+              "next": "end_hunters",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.decide.fate.hunters"
+              }
+            },
+            {
+              "id": "save",
+              "next": "save",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.decide.fate.save"
+              }
+            },
+            {
+              "id": "mercy",
+              "next": "end_mercy",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.decide.fate.mercy"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.decide.fate"
+          }
+        }
+      ]
+    },
+    "save": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.save"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "herbs",
+          "type": "collect",
+          "item": "#my_girlfriends_mod:rare_herbs",
+          "count": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.save.herbs"
+          }
+        },
+        {
+          "id": "cure",
+          "type": "craft",
+          "item": "my_girlfriends_mod:remedy_of_return",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.save.cure"
+          }
+        },
+        {
+          "id": "subdue",
+          "type": "custom",
+          "hook": "subdue",
+          "entity": "my_girlfriends_mod:rogue_werewolf",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.save.subdue"
+          }
+        },
+        {
+          "id": "give",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:remedy_of_return",
+          "count": 1,
+          "npc": {
+            "spawned": "fallen"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.save.give"
+          }
+        }
+      ],
+      "next": "end_saved"
+    }
+  },
+  "endings": {
+    "end_hunters": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.ending.end_hunters"
+      },
+      "rewards": [
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": 15
+        },
+        {
+          "type": "meter",
+          "meter": "rage",
+          "with": "giver",
+          "amount": -10
+        }
+      ]
+    },
+    "end_saved": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.ending.end_saved"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 15
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": -5
+        },
+        {
+          "type": "memory",
+          "key": "saved_the_fallen"
+        },
+        {
+          "type": "xp",
+          "amount": 200
+        }
+      ]
+    },
+    "end_mercy": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.hunt_for_the_fallen_werewolf.ending.end_mercy"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "mercy"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "werewolf_partner",
+    "hunters"
+  ]
+}

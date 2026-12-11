@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.pack_song.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.pack_song.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "werewolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "not_flags": [
+      "pack_song"
+    ]
+  },
+  "start": "hear",
+  "stages": {
+    "hear": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.pack_song.hear"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.pack_song.hear.ask"
+          }
+        },
+        {
+          "id": "den",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "den"
+          },
+          "time": {
+            "window": "dusk"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.pack_song.hear.den"
+          }
+        }
+      ],
+      "next": "welcome"
+    },
+    "welcome": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.pack_song.welcome"
+      },
+      "objectives": [
+        {
+          "id": "howl",
+          "type": "interact",
+          "interaction": "howl",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.pack_song.welcome.howl"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "unlock",
+      "unlock": "pack_song"
+    },
+    {
+      "type": "flag",
+      "flag": "pack_song"
+    },
+    {
+      "type": "reputation",
+      "faction": "werewolf",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "pack_song"
+    }
+  ],
+  "tags": [
+    "event",
+    "werewolf_partner"
+  ]
+}

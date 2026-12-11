@@ -1,0 +1,214 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.courting.ask_to_court.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.courting.ask_to_court.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "player": {
+      "can_take_partner": true
+    },
+    "giver": {
+      "available": true,
+      "same_faction_as_partners": true
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "confidant",
+      "max_stage": "confidant"
+    },
+    "not_flags": [
+      "bitter_rival",
+      "heartbreak"
+    ],
+    "any_of": [
+      {
+        "not_flags": [
+          "rivalry_known"
+        ]
+      },
+      {
+        "flags": [
+          "may_court"
+        ]
+      }
+    ]
+  },
+  "start": "prepare",
+  "stages": {
+    "prepare": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courting.ask_to_court.prepare"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "gift",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:loved_gifts",
+          "count": 1,
+          "npc": "giver",
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courting.ask_to_court.prepare.gift"
+          }
+        },
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "favourite_place",
+            "fallback": {
+              "near": "giver",
+              "radius": 200
+            }
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courting.ask_to_court.prepare.place"
+          }
+        }
+      ],
+      "next": "ask"
+    },
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courting.ask_to_court.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "ask",
+              "next": "answer",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courting.ask_to_court.ask.ask.ask"
+              }
+            },
+            {
+              "id": "never_mind",
+              "next": "end_later",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courting.ask_to_court.ask.ask.never_mind"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courting.ask_to_court.ask.ask"
+          }
+        }
+      ]
+    },
+    "answer": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courting.ask_to_court.answer"
+      },
+      "objectives": [
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_yes",
+              "if": {
+                "not_giver_trait": "not_good_enough"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courting.ask_to_court.answer.answer.yes"
+              }
+            },
+            {
+              "id": "unsure",
+              "next": "end_not_good_enough",
+              "if": {
+                "giver_trait": "not_good_enough",
+                "not_flags": [
+                  "asked_once"
+                ]
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courting.ask_to_court.answer.answer.unsure"
+              }
+            },
+            {
+              "id": "yes_again",
+              "next": "end_yes",
+              "if": {
+                "giver_trait": "not_good_enough",
+                "flags": [
+                  "asked_once"
+                ]
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courting.ask_to_court.answer.answer.yes_again"
+              }
+            }
+          ],
+          "resolved_by": "game",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courting.ask_to_court.answer.answer"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courting.ask_to_court.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "courting"
+        },
+        {
+          "type": "memory",
+          "key": "asked_to_court"
+        },
+        {
+          "type": "item",
+          "item": "my_girlfriends_mod:memory_book",
+          "count": 1
+        }
+      ]
+    },
+    "end_not_good_enough": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courting.ask_to_court.ending.end_not_good_enough"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "asked_once"
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/courting/you_are_enough"
+        }
+      ]
+    },
+    "end_later": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courting.ask_to_court.ending.end_later"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "courting",
+    "consent"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "partner": {
+      "kind": "player"
+    },
+    "relationship": {
+      "with": "partner",
+      "min_stage": "beloved"
+    },
+    "both_players": {
+      "setting": "romance.mature"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.ask"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "together",
+          "type": "together",
+          "radius": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.ask.together"
+          }
+        },
+        {
+          "id": "vote",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "fade",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.ask.vote.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.ask.vote.no"
+              }
+            }
+          ],
+          "vote": "unanimous_yes_else_first_no",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.ask.vote"
+          }
+        }
+      ]
+    },
+    "fade": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.fade"
+      },
+      "objectives": [
+        {
+          "id": "fade",
+          "type": "custom",
+          "hook": "fade_to_black",
+          "target": "partner",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.fade.fade"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.players_stay_the_night.ending.end_no"
+      },
+      "rewards": []
+    }
+  },
+  "rewards": [
+    {
+      "type": "memory",
+      "key": "first_night"
+    }
+  ],
+  "tags": [
+    "mature",
+    "player_romance",
+    "intimacy",
+    "consent"
+  ]
+}

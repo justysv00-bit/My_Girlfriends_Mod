@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.turning.the_offer.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.turning.the_offer.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "player": {
+      "species": [
+        "human"
+      ]
+    },
+    "config": [
+      "romance.transformation"
+    ],
+    "giver": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    }
+  },
+  "start": "talk",
+  "stages": {
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.the_offer.talk"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.the_offer.talk.talk"
+          }
+        },
+        {
+          "id": "choose",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "turn",
+              "next": "confirm",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.the_offer.talk.choose.turn"
+              }
+            },
+            {
+              "id": "human",
+              "next": "end_human",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.the_offer.talk.choose.human"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.the_offer.talk.choose.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.the_offer.talk.choose"
+          }
+        }
+      ]
+    },
+    "confirm": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.the_offer.confirm"
+      },
+      "objectives": [
+        {
+          "id": "sure",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_turn",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.the_offer.confirm.sure.yes"
+              }
+            },
+            {
+              "id": "wait",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.the_offer.confirm.sure.wait"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.the_offer.confirm.sure"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_turn": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.turning.the_offer.ending.end_turn"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/turning/royal_approval"
+        }
+      ]
+    },
+    "end_human": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.turning.the_offer.ending.end_human"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/turning/mortal_heart"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.turning.the_offer.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "turning_offered"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "turning",
+    "consent",
+    "human_player"
+  ]
+}

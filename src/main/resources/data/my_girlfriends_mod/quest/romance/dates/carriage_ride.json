@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.carriage_ride.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.carriage_ride.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": "vampire"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.carriage_ride.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "ride",
+          "type": "interact",
+          "interaction": "carriage_ride",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.carriage_ride.date.ride"
+          }
+        },
+        {
+          "id": "estate",
+          "type": "go_to",
+          "location": {
+            "structure": "#my_girlfriends_mod:vampire_estates",
+            "nearest": true
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.carriage_ride.date.estate"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "carriage_ride",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date",
+    "vampire_partner"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "restrained_aristocrat"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting",
+      "max_stage": "courting"
+    },
+    "not_betrayed_days": 7
+  },
+  "start": "invite",
+  "stages": {
+    "invite": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.invite"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "mask",
+          "type": "craft",
+          "item": "#my_girlfriends_mod:masks",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.invite.mask"
+          }
+        },
+        {
+          "id": "court",
+          "type": "go_to",
+          "location": {
+            "settlement": "vampire_capital",
+            "district": "ballroom"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.invite.court"
+          }
+        }
+      ],
+      "next": "judgement"
+    },
+    "judgement": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.judgement"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "etiquette",
+          "type": "custom",
+          "hook": "court_etiquette",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.judgement.etiquette"
+          }
+        },
+        {
+          "id": "dance",
+          "type": "interact",
+          "interaction": "slow_dance",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.judgement.dance"
+          }
+        }
+      ],
+      "next": "balcony"
+    },
+    "balcony": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.balcony"
+      },
+      "objectives": [
+        {
+          "id": "balcony",
+          "type": "go_to",
+          "location": {
+            "settlement": "vampire_capital",
+            "district": "ballroom_balcony"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.balcony.balcony"
+          }
+        }
+      ],
+      "next": "moment"
+    },
+    "moment": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.moment"
+      },
+      "objectives": [
+        {
+          "id": "moment",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "kiss",
+              "next": "end_kiss",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.moment.moment.kiss"
+              }
+            },
+            {
+              "id": "embrace",
+              "next": "end_embrace",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.moment.moment.embrace"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.moment.moment.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.moment.moment"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_kiss": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.ending.end_kiss"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_kiss",
+          "location": "here"
+        },
+        {
+          "type": "flag",
+          "flag": "first_kiss_done"
+        }
+      ]
+    },
+    "end_embrace": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.ending.end_embrace"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_embrace",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.restrained_aristocrat.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "courtship_done"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "courtship",
+    "vampire_partner",
+    "restrained_aristocrat"
+  ]
+}

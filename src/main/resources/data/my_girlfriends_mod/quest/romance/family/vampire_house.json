@@ -1,0 +1,141 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.family.vampire_house.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.family.vampire_house.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "vampire",
+      "rank": [
+        "commoner",
+        "courtier",
+        "knight"
+      ]
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved",
+      "max_stage": "beloved"
+    }
+  },
+  "start": "summons",
+  "stages": {
+    "summons": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.vampire_house.summons"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "house",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "noble_houses"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.vampire_house.summons.house"
+          }
+        },
+        {
+          "id": "elder",
+          "type": "talk_to",
+          "npc": {
+            "role": "house_elder",
+            "of": "giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.vampire_house.summons.elder"
+          }
+        }
+      ],
+      "next": "trials"
+    },
+    "trials": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.vampire_house.trials"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "discretion",
+          "type": "custom",
+          "hook": "court_interrogation",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.vampire_house.trials.discretion"
+          }
+        },
+        {
+          "id": "grace",
+          "type": "interact",
+          "interaction": "formal_dance",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.vampire_house.trials.grace"
+          }
+        },
+        {
+          "id": "courage",
+          "type": "collect",
+          "item": "my_girlfriends_mod:house_relic",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.vampire_house.trials.courage"
+          }
+        }
+      ],
+      "next": "verdict"
+    },
+    "verdict": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.vampire_house.verdict"
+      },
+      "objectives": [
+        {
+          "id": "relic",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:house_relic",
+          "count": 1,
+          "npc": {
+            "role": "house_elder",
+            "of": "giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.vampire_house.verdict.relic"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "devoted"
+    },
+    {
+      "type": "memory",
+      "key": "met_the_family"
+    },
+    {
+      "type": "reputation",
+      "faction": "vampire",
+      "amount": 10
+    }
+  ],
+  "tags": [
+    "family",
+    "vampire_partner"
+  ]
+}

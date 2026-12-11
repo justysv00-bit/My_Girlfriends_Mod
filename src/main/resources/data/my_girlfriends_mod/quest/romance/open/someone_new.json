@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.open.someone_new.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.open.someone_new.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "player_setting": "romance.allow_multiple",
+    "config": [
+      "romance.multiple_relationships"
+    ],
+    "flags": [
+      "open_relationship"
+    ],
+    "trigger": "player_interested_in_someone",
+    "new_interest": {
+      "same_faction_as_partners": true
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "tell",
+  "stages": {
+    "tell": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.someone_new.tell"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "tell_each",
+          "type": "custom",
+          "hook": "tell_each_partner",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.someone_new.tell.tell_each"
+          }
+        },
+        {
+          "id": "reactions",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "happy",
+              "next": "end_blessed",
+              "if": {
+                "all_partners_style": [
+                  "open"
+                ]
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.someone_new.tell.reactions.happy"
+              }
+            },
+            {
+              "id": "nervous",
+              "next": "reassure",
+              "if": {
+                "any_partner_style": [
+                  "curious"
+                ]
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.someone_new.tell.reactions.nervous"
+              }
+            },
+            {
+              "id": "changed",
+              "next": "end_changed",
+              "if": {
+                "any_partner_flag": "open_doubts"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.someone_new.tell.reactions.changed"
+              }
+            }
+          ],
+          "resolved_by": "game",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.someone_new.tell.reactions"
+          }
+        }
+      ]
+    },
+    "reassure": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.someone_new.reassure"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "time",
+          "type": "interact",
+          "interaction": "walk_together",
+          "target": "nervous_partner",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.someone_new.reassure.time"
+          }
+        },
+        {
+          "id": "gift",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:loved_gifts",
+          "count": 1,
+          "npc": "nervous_partner",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.someone_new.reassure.gift"
+          }
+        }
+      ],
+      "next": "end_blessed"
+    }
+  },
+  "endings": {
+    "end_blessed": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.someone_new.ending.end_blessed"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "partners_informed"
+        }
+      ]
+    },
+    "end_changed": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.someone_new.ending.end_changed"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/open/a_change_of_heart"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "open",
+    "consent"
+  ]
+}

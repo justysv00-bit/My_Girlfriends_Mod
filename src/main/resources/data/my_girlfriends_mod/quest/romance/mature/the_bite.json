@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.the_bite.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.the_bite.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "giver": {
+      "species": "vampire"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.the_bite.ask"
+      },
+      "objectives": [
+        {
+          "id": "consent",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "bite",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.the_bite.ask.consent.yes"
+              }
+            },
+            {
+              "id": "wrist",
+              "next": "bite",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.the_bite.ask.consent.wrist"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.the_bite.ask.consent.no"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.the_bite.ask.consent"
+          }
+        }
+      ]
+    },
+    "bite": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.the_bite.bite"
+      },
+      "objectives": [
+        {
+          "id": "restraint",
+          "type": "custom",
+          "hook": "restraint_hold",
+          "target": "giver",
+          "min_restraint": 30,
+          "safeword": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.the_bite.bite.restraint"
+          }
+        }
+      ],
+      "next": "after"
+    },
+    "after": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.the_bite.after"
+      },
+      "objectives": [
+        {
+          "id": "hold",
+          "type": "interact",
+          "interaction": "embrace",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.the_bite.after.hold"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.the_bite.ending.end_no"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 12
+    },
+    {
+      "type": "badge",
+      "badge": "trusted_blood",
+      "with": "giver"
+    },
+    {
+      "type": "meter",
+      "meter": "restraint",
+      "with": "giver",
+      "amount": 20
+    },
+    {
+      "type": "memory",
+      "key": "the_bite"
+    }
+  ],
+  "tags": [
+    "mature",
+    "vampire_partner",
+    "intimacy",
+    "consent"
+  ]
+}

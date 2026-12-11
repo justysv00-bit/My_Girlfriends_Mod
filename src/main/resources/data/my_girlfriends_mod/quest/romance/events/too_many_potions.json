@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.too_many_potions.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.too_many_potions.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "hunter"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "partner_toxicity_high"
+  },
+  "repeatable": {
+    "cooldown_days": 30
+  },
+  "start": "sick",
+  "stages": {
+    "sick": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.too_many_potions.sick"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "herbs",
+          "type": "collect",
+          "item": "#my_girlfriends_mod:rare_herbs",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.too_many_potions.sick.herbs"
+          }
+        },
+        {
+          "id": "antidote",
+          "type": "craft",
+          "item": "my_girlfriends_mod:antidote",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.too_many_potions.sick.antidote"
+          }
+        },
+        {
+          "id": "give",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:antidote",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.too_many_potions.sick.give"
+          }
+        }
+      ],
+      "next": "vigil"
+    },
+    "vigil": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.too_many_potions.vigil"
+      },
+      "objectives": [
+        {
+          "id": "vigil",
+          "type": "survive",
+          "seconds": 900,
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.too_many_potions.vigil.vigil"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "too_many_potions"
+    }
+  ],
+  "tags": [
+    "event",
+    "human_partner",
+    "hunters"
+  ]
+}

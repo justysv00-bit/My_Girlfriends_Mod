@@ -1,0 +1,180 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.summary"
+  },
+  "giver": {
+    "role": "salon_owner",
+    "settlement": "vampire_capital"
+  },
+  "requires": {
+    "player": {
+      "visited_settlement": "vampire_capital"
+    }
+  },
+  "start": "crash",
+  "stages": {
+    "crash": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.crash"
+      },
+      "objectives": [
+        {
+          "id": "owner",
+          "type": "talk_to",
+          "npc": {
+            "role": "salon_owner"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.crash.owner"
+          }
+        }
+      ],
+      "next": "work"
+    },
+    "work": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.work"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "guests",
+          "type": "custom",
+          "hook": "host_guests",
+          "count": 10,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.work.guests"
+          }
+        },
+        {
+          "id": "tea",
+          "type": "interact",
+          "interaction": "serve_tea",
+          "count": 5,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.work.tea"
+          }
+        },
+        {
+          "id": "hosts",
+          "type": "talk_to",
+          "npc": {
+            "role": "salon_host"
+          },
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.work.hosts"
+          }
+        }
+      ],
+      "next": "gala"
+    },
+    "gala": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.gala"
+      },
+      "objectives": [
+        {
+          "id": "dance",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "one",
+              "next": "end_one",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.gala.dance.one"
+              }
+            },
+            {
+              "id": "all",
+              "next": "end_all",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.gala.dance.all"
+              }
+            },
+            {
+              "id": "owner",
+              "next": "end_owner",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.gala.dance.owner"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.gala.dance"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_one": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.ending.end_one"
+      },
+      "rewards": [
+        {
+          "type": "make_romanceable",
+          "npc": "chosen_host",
+          "stage": "curious"
+        },
+        {
+          "type": "reputation",
+          "faction": "vampire",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "the_velvet_salon"
+        }
+      ]
+    },
+    "end_all": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.ending.end_all"
+      },
+      "rewards": [
+        {
+          "type": "reputation",
+          "faction": "vampire",
+          "amount": 15
+        },
+        {
+          "type": "memory",
+          "key": "the_velvet_salon"
+        }
+      ]
+    },
+    "end_owner": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.kingdom.the_velvet_salon.ending.end_owner"
+      },
+      "rewards": [
+        {
+          "type": "reputation",
+          "faction": "vampire",
+          "amount": 20
+        },
+        {
+          "type": "title",
+          "title": "Darling of the Salon"
+        },
+        {
+          "type": "memory",
+          "key": "the_velvet_salon"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "trope",
+    "vampire_partner"
+  ]
+}

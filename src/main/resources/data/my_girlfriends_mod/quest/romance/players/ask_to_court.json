@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.ask_to_court.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.ask_to_court.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "confidant",
+      "max_stage": "confidant"
+    },
+    "both_players": {
+      "can_take_partner": true,
+      "same_faction_as_partners": true
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.ask_to_court.ask"
+      },
+      "objectives": [
+        {
+          "id": "vote",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_yes",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.ask_to_court.ask.vote.yes"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.ask_to_court.ask.vote.not_yet"
+              }
+            }
+          ],
+          "vote": "unanimous_yes_else_first_no",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.ask_to_court.ask.vote"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.ask_to_court.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "partner",
+          "stage": "courting"
+        },
+        {
+          "type": "item",
+          "item": "my_girlfriends_mod:memory_book",
+          "count": 1
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.ask_to_court.ending.end_not_yet"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "player_romance"
+  ]
+}

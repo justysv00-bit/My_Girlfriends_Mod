@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.court_heir_1.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.court_heir_1.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "court_heir"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "confidant"
+    }
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.court_heir_1.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "name",
+          "type": "interact",
+          "interaction": "compliment",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.court_heir_1.beat.name"
+          }
+        },
+        {
+          "id": "garden",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 300
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.court_heir_1.beat.garden"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.court_heir_1.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.court_heir_1.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "not_only_a_title"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_1",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "vampire_partner",
+    "court_heir"
+  ]
+}

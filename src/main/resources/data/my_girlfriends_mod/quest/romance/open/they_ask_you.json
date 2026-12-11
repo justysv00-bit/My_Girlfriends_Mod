@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.open.they_ask_you.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.open.they_ask_you.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "giver": {
+      "style": [
+        "open",
+        "curious"
+      ]
+    },
+    "not_flags": [
+      "open_relationship"
+    ],
+    "trigger": "partner_raises_openness"
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.they_ask_you.ask"
+      },
+      "objectives": [
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_open",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.they_ask_you.ask.answer.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.they_ask_you.ask.answer.no"
+              }
+            },
+            {
+              "id": "later",
+              "next": "end_later",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.they_ask_you.ask.answer.later"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.they_ask_you.ask.answer"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_open": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.they_ask_you.ending.end_open"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "open_relationship",
+          "with": "giver"
+        },
+        {
+          "type": "memory",
+          "key": "honest_talk"
+        }
+      ]
+    },
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.they_ask_you.ending.end_no"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        }
+      ]
+    },
+    "end_later": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.they_ask_you.ending.end_later"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "open",
+    "consent"
+  ]
+}

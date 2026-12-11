@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.quarrel.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.quarrel.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "courting"
+    },
+    "trigger": "couple_vote_split"
+  },
+  "repeatable": {
+    "cooldown_days": 1
+  },
+  "start": "talk",
+  "stages": {
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.quarrel.talk"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "partner",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.quarrel.talk.talk"
+          }
+        },
+        {
+          "id": "vote",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "agree",
+              "next": "end_agreed",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.quarrel.talk.vote.agree"
+              }
+            },
+            {
+              "id": "agree_to_differ",
+              "next": "end_differ",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.quarrel.talk.vote.agree_to_differ"
+              }
+            }
+          ],
+          "vote": "unanimous",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.quarrel.talk.vote"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_agreed": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.quarrel.ending.end_agreed"
+      },
+      "rewards": [
+        {
+          "type": "memory",
+          "key": "made_up"
+        }
+      ]
+    },
+    "end_differ": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.quarrel.ending.end_differ"
+      },
+      "rewards": [
+        {
+          "type": "memory",
+          "key": "made_up"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "player_romance",
+    "quarrel"
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "player": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    },
+    "giver": {
+      "archetype": "hunter"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "rival",
+      "max_stage": "stranger"
+    }
+  },
+  "start": "aimed",
+  "stages": {
+    "aimed": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.aimed"
+      },
+      "objectives": [
+        {
+          "id": "react",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "hands",
+              "next": "prove",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.aimed.react.hands"
+              }
+            },
+            {
+              "id": "talk",
+              "next": "prove",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.aimed.react.talk"
+              }
+            },
+            {
+              "id": "run",
+              "next": "end_ran",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.aimed.react.run"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.aimed.react"
+          }
+        }
+      ]
+    },
+    "prove": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.prove"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "lair",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 500,
+            "spawn": "my_girlfriends_mod:encounter/fallen_lair"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.prove.lair"
+          }
+        },
+        {
+          "id": "feral",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:ferals",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.prove.feral"
+          }
+        }
+      ],
+      "next": "after"
+    },
+    "after": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.after"
+      },
+      "objectives": [
+        {
+          "id": "reply",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "same",
+              "next": "end_respect",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.after.reply.same"
+              }
+            },
+            {
+              "id": "tease",
+              "next": "end_banter",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.after.reply.tease"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.after.reply"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_respect": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.ending.end_respect"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "stranger"
+        },
+        {
+          "type": "flag",
+          "flag": "respect"
+        },
+        {
+          "type": "memory",
+          "key": "first_meeting",
+          "location": "here"
+        }
+      ]
+    },
+    "end_banter": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.ending.end_banter"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "stranger"
+        },
+        {
+          "type": "flag",
+          "flag": "respect"
+        },
+        {
+          "type": "flag",
+          "flag": "banter"
+        },
+        {
+          "type": "memory",
+          "key": "first_meeting",
+          "location": "here"
+        }
+      ]
+    },
+    "end_ran": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.the_hunter_and_the_hunted.ending.end_ran"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "rivalry_known"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "meet",
+    "human_partner",
+    "hunters",
+    "cross_faction"
+  ]
+}

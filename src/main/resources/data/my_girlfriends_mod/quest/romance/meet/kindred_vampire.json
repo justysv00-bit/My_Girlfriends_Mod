@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "player": {
+      "species": [
+        "vampire"
+      ]
+    },
+    "giver": {
+      "species": "vampire"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "stranger",
+      "max_stage": "curious"
+    }
+  },
+  "start": "recognised",
+  "stages": {
+    "recognised": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.recognised"
+      },
+      "objectives": [
+        {
+          "id": "toast",
+          "type": "talk_to",
+          "npc": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.recognised.toast"
+          }
+        }
+      ],
+      "next": "night_market"
+    },
+    "night_market": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.night_market"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "market",
+          "type": "go_to",
+          "location": {
+            "settlement": "vampire_capital",
+            "district": "market_gallery"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.night_market.market"
+          }
+        },
+        {
+          "id": "walk",
+          "type": "interact",
+          "interaction": "walk_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.night_market.walk"
+          }
+        },
+        {
+          "id": "bottle",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:blood_wine_bottle",
+          "count": 1,
+          "npc": "giver",
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.night_market.bottle"
+          }
+        }
+      ],
+      "next": "question"
+    },
+    "question": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.question"
+      },
+      "objectives": [
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "honest",
+              "next": "end_honest",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.question.answer.honest"
+              }
+            },
+            {
+              "id": "charming",
+              "next": "end_charming",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.question.answer.charming"
+              }
+            },
+            {
+              "id": "ask_back",
+              "next": "end_asked",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.question.answer.ask_back"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.question.answer"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_honest": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.ending.end_honest"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 12
+        },
+        {
+          "type": "memory",
+          "key": "night_market"
+        }
+      ]
+    },
+    "end_charming": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.ending.end_charming"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "flag",
+          "flag": "banter"
+        },
+        {
+          "type": "memory",
+          "key": "night_market"
+        }
+      ]
+    },
+    "end_asked": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.kindred_vampire.ending.end_asked"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "flag",
+          "flag": "heard_their_story"
+        },
+        {
+          "type": "memory",
+          "key": "night_market"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "curious"
+    }
+  ],
+  "tags": [
+    "meet",
+    "vampire_player",
+    "vampire_partner",
+    "same_faction"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.summary"
+  },
+  "giver": {
+    "npc": "friend_from_other_faction"
+  },
+  "requires": {
+    "player": {
+      "recently_transformed": true
+    }
+  },
+  "start": "cold",
+  "stages": {
+    "cold": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.cold"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "door",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.cold.door"
+          }
+        },
+        {
+          "id": "gift",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:small_gifts",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.cold.gift"
+          }
+        }
+      ],
+      "next": "meet"
+    },
+    "meet": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.meet"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "haven",
+          "type": "go_to",
+          "location": {
+            "settlement": "neutral_haven"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.meet.haven"
+          }
+        },
+        {
+          "id": "words",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "same",
+              "next": "end_friends",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.meet.words.same"
+              }
+            },
+            {
+              "id": "proof",
+              "next": "end_friends",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.meet.words.proof"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.meet.words"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_friends": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.turning.old_friends_new_fangs.ending.end_friends"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "friend"
+        },
+        {
+          "type": "memory",
+          "key": "old_friends"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "turning",
+    "cross_faction"
+  ]
+}
