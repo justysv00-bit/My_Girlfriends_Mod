@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.home.moving_in.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.home.moving_in.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "not_flags": [
+      "living_together"
+    ]
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.home.moving_in.ask"
+      },
+      "objectives": [
+        {
+          "id": "where",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "mine",
+              "next": "move",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.home.moving_in.ask.where.mine"
+              }
+            },
+            {
+              "id": "theirs",
+              "next": "move",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.home.moving_in.ask.where.theirs"
+              }
+            },
+            {
+              "id": "new",
+              "next": "build",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.home.moving_in.ask.where.new"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.home.moving_in.ask.where"
+          }
+        }
+      ]
+    },
+    "build": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.home.moving_in.build"
+      },
+      "objectives": [
+        {
+          "id": "build",
+          "type": "custom",
+          "hook": "build_together",
+          "blueprint": "any_home",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.home.moving_in.build.build"
+          }
+        }
+      ],
+      "next": "move"
+    },
+    "move": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.home.moving_in.move"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "chest",
+          "type": "interact",
+          "interaction": "place_shared_chest",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.home.moving_in.move.chest"
+          }
+        },
+        {
+          "id": "key",
+          "type": "interact",
+          "interaction": "give_gift",
+          "target": "giver",
+          "item": "my_girlfriends_mod:house_key",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.home.moving_in.move.key"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "flag",
+      "flag": "living_together"
+    },
+    {
+      "type": "unlock",
+      "unlock": "shared_home"
+    },
+    {
+      "type": "memory",
+      "key": "moved_in",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "home"
+  ]
+}

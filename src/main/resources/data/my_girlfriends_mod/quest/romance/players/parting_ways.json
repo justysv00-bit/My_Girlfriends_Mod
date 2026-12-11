@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.parting_ways.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.parting_ways.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "courting"
+    }
+  },
+  "start": "talk",
+  "stages": {
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.parting_ways.talk"
+      },
+      "objectives": [
+        {
+          "id": "how",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "mutual",
+              "next": "end_friends",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.parting_ways.talk.how.mutual"
+              }
+            },
+            {
+              "id": "one_sided",
+              "next": "end_ended",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.parting_ways.talk.how.one_sided"
+              }
+            }
+          ],
+          "vote": "any_player_may_choose_one_sided",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.parting_ways.talk.how"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_friends": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.parting_ways.ending.end_friends"
+      },
+      "rewards": [
+        {
+          "type": "relationship_end",
+          "with": "partner",
+          "mode": "ended_kindly"
+        },
+        {
+          "type": "item",
+          "item": "my_girlfriends_mod:memory_book_copy",
+          "count": 1
+        }
+      ]
+    },
+    "end_ended": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.parting_ways.ending.end_ended"
+      },
+      "rewards": [
+        {
+          "type": "relationship_end",
+          "with": "partner",
+          "mode": "ended"
+        },
+        {
+          "type": "flag",
+          "flag": "heartbroken_player"
+        },
+        {
+          "type": "item",
+          "item": "my_girlfriends_mod:memory_book_copy",
+          "count": 1
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/recovery/bake_yourself_better"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "player_romance",
+    "breakup"
+  ]
+}

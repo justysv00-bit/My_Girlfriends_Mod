@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.recovery.spoken_for.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.recovery.spoken_for.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "available": false
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "friend"
+    },
+    "player": {
+      "can_take_partner": true
+    }
+  },
+  "start": "taken",
+  "stages": {
+    "taken": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.spoken_for.taken"
+      },
+      "objectives": [
+        {
+          "id": "hear",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.spoken_for.taken.hear"
+          }
+        }
+      ],
+      "next": "matchmaker"
+    },
+    "matchmaker": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.spoken_for.matchmaker"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "keeper",
+          "type": "talk_to",
+          "npc": {
+            "role": "tavern_keeper",
+            "settlement": "nearest_any"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.spoken_for.matchmaker.keeper"
+          }
+        },
+        {
+          "id": "meet",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_introduced",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.spoken_for.matchmaker.meet.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_later",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.spoken_for.matchmaker.meet.no"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.spoken_for.matchmaker.meet"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_introduced": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.spoken_for.ending.end_introduced"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/recovery/an_introduction"
+        }
+      ]
+    },
+    "end_later": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.spoken_for.ending.end_later"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "recovery",
+    "multiplayer",
+    "exclusive"
+  ]
+}

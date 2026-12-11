@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "flags": [
+      "open_relationship"
+    ],
+    "trigger": "partner_open_doubts"
+  },
+  "start": "talk",
+  "stages": {
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.talk"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "listen",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.talk.listen"
+          }
+        },
+        {
+          "id": "you",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "close",
+              "next": "end_close",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.talk.you.close"
+              }
+            },
+            {
+              "id": "part",
+              "next": "end_part",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.talk.you.part"
+              }
+            },
+            {
+              "id": "time",
+              "next": "end_time",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.talk.you.time"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.talk.you"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_close": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.ending.end_close"
+      },
+      "rewards": [
+        {
+          "type": "clear_flag",
+          "flag": "open_relationship",
+          "with": "giver"
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/open/closing_it"
+        }
+      ]
+    },
+    "end_part": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.ending.end_part"
+      },
+      "rewards": [
+        {
+          "type": "relationship_end",
+          "with": "giver",
+          "mode": "ended_kindly"
+        },
+        {
+          "type": "flag",
+          "flag": "ex_partner"
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/recovery/mending_fences"
+        }
+      ]
+    },
+    "end_time": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.a_change_of_heart.ending.end_time"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "open",
+    "consent"
+  ]
+}

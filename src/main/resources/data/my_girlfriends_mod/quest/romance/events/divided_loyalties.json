@@ -1,0 +1,175 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.divided_loyalties.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.divided_loyalties.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    },
+    "player": {
+      "guild": "hunters"
+    }
+  },
+  "start": "summons",
+  "stages": {
+    "summons": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.divided_loyalties.summons"
+      },
+      "objectives": [
+        {
+          "id": "captain",
+          "type": "talk_to",
+          "npc": {
+            "role": "hunter_captain",
+            "settlement": "nearest_hunter_lodge"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.divided_loyalties.summons.captain"
+          }
+        }
+      ],
+      "next": "choice"
+    },
+    "choice": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.divided_loyalties.choice"
+      },
+      "objectives": [
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "argue",
+              "next": "prove",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.divided_loyalties.choice.answer.argue"
+              }
+            },
+            {
+              "id": "leave",
+              "next": "end_left",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.divided_loyalties.choice.answer.leave"
+              }
+            },
+            {
+              "id": "hide",
+              "next": "end_secret",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.divided_loyalties.choice.answer.hide"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.divided_loyalties.choice.answer"
+          }
+        }
+      ]
+    },
+    "prove": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.divided_loyalties.prove"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "bestiary",
+          "type": "custom",
+          "hook": "bestiary_evidence",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.divided_loyalties.prove.bestiary"
+          }
+        },
+        {
+          "id": "partner",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.divided_loyalties.prove.partner"
+          }
+        }
+      ],
+      "next": "end_proved"
+    }
+  },
+  "endings": {
+    "end_proved": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.divided_loyalties.ending.end_proved"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": 5
+        },
+        {
+          "type": "title",
+          "title": "Hunter of Monsters, Not People"
+        }
+      ]
+    },
+    "end_left": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.divided_loyalties.ending.end_left"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 15
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": -30
+        }
+      ]
+    },
+    "end_secret": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.divided_loyalties.ending.end_secret"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": -5
+        },
+        {
+          "type": "flag",
+          "flag": "secret_romance"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "hunters"
+  ]
+}

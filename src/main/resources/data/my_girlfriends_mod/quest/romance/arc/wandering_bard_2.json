@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.wandering_bard_2.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.wandering_bard_2.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "wandering_bard"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/wandering_bard_1"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.wandering_bard_2.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.wandering_bard_2.beat.talk"
+          }
+        },
+        {
+          "id": "walk",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 300
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.wandering_bard_2.beat.walk"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.wandering_bard_2.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.wandering_bard_2.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "a_reason_to_stay"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_2",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "human_partner",
+    "wandering_bard"
+  ]
+}

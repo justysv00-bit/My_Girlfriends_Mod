@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "hunter"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved",
+      "max_stage": "beloved"
+    }
+  },
+  "start": "arrive",
+  "stages": {
+    "arrive": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.arrive"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "lodge",
+          "type": "go_to",
+          "location": {
+            "settlement": "nearest_hunter_lodge"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.arrive.lodge"
+          }
+        },
+        {
+          "id": "mentor",
+          "type": "talk_to",
+          "npc": {
+            "role": "hunter_mentor",
+            "of": "giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.arrive.mentor"
+          }
+        }
+      ],
+      "next": "trials"
+    },
+    "trials": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.trials"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "alchemy",
+          "type": "custom",
+          "hook": "alchemy_test",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.trials.alchemy"
+          }
+        },
+        {
+          "id": "tracking",
+          "type": "custom",
+          "hook": "tracking_test",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.trials.tracking"
+          }
+        },
+        {
+          "id": "honesty",
+          "type": "custom",
+          "hook": "court_interrogation",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.trials.honesty"
+          }
+        }
+      ],
+      "next": "vote"
+    },
+    "vote": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.vote"
+      },
+      "objectives": [
+        {
+          "id": "vote",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "welcome",
+              "next": "end_welcome",
+              "if": {
+                "player_species": "human"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.vote.vote.welcome"
+              }
+            },
+            {
+              "id": "vote",
+              "next": "lodge_vote",
+              "if": {
+                "player_species": [
+                  "vampire",
+                  "werewolf"
+                ]
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.vote.vote.vote"
+              }
+            }
+          ],
+          "resolved_by": "game",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.vote.vote"
+          }
+        }
+      ]
+    },
+    "lodge_vote": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.lodge_vote"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "vote",
+          "type": "custom",
+          "hook": "council_speech",
+          "audience": "hunters",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.lodge_vote.vote"
+          }
+        },
+        {
+          "id": "rep",
+          "type": "reputation",
+          "faction": "hunters",
+          "tier": "neutral",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.lodge_vote.rep"
+          }
+        }
+      ],
+      "next": "end_vote"
+    }
+  },
+  "endings": {
+    "end_welcome": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.ending.end_welcome"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "devoted"
+        },
+        {
+          "type": "memory",
+          "key": "met_the_family"
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": 10
+        }
+      ]
+    },
+    "end_vote": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.family.the_hunters_lodge.ending.end_vote"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "devoted"
+        },
+        {
+          "type": "memory",
+          "key": "met_the_family"
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": 5
+        },
+        {
+          "type": "title",
+          "title": "Friend of the Lodge"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "family",
+    "human_partner",
+    "hunters"
+  ]
+}

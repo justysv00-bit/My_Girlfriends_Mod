@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "flags": [
+      "open_relationship",
+      "partners_friends"
+    ],
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "partners_min": 2
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.ask"
+      },
+      "objectives": [
+        {
+          "id": "vote",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "fade",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.ask.vote.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.ask.vote.no"
+              }
+            }
+          ],
+          "vote": "unanimous_yes_else_first_no",
+          "voters": "player_and_all_partners_present",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.ask.vote"
+          }
+        }
+      ]
+    },
+    "fade": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.fade"
+      },
+      "objectives": [
+        {
+          "id": "fade",
+          "type": "custom",
+          "hook": "fade_to_black",
+          "target": "all_partners_present",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.fade.fade"
+          }
+        }
+      ],
+      "next": "morning"
+    },
+    "morning": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.morning"
+      },
+      "objectives": [
+        {
+          "id": "pancakes",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": "all_partners_present",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.morning.pancakes"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.tangled_sheets.ending.end_no"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 3
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "memory",
+      "key": "tangled_sheets"
+    },
+    {
+      "type": "affection_group",
+      "group": "all_partners_present",
+      "amount": 8
+    }
+  ],
+  "tags": [
+    "mature",
+    "open",
+    "intimacy",
+    "consent"
+  ]
+}

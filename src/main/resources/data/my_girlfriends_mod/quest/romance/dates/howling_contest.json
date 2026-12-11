@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.howling_contest.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.howling_contest.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": "werewolf"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.howling_contest.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "howl",
+          "type": "interact",
+          "interaction": "howl",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.howling_contest.date.howl"
+          }
+        },
+        {
+          "id": "judge",
+          "type": "talk_to",
+          "npc": {
+            "role": "pack_member",
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.howling_contest.date.judge"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "howling_contest",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date",
+    "werewolf_partner"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.drowning_sorrows.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.drowning_sorrows.summary"
+  },
+  "giver": {
+    "role": "tavern_keeper",
+    "settlement": "player_home"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "player": {
+      "heartbroken": true
+    }
+  },
+  "start": "drink",
+  "stages": {
+    "drink": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.drowning_sorrows.drink"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "mead",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:mead",
+          "count": 5,
+          "npc": "self",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.drowning_sorrows.drink.mead"
+          }
+        },
+        {
+          "id": "sing",
+          "type": "custom",
+          "hook": "tavern_performance",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.drowning_sorrows.drink.sing"
+          }
+        }
+      ],
+      "next": "morning"
+    },
+    "morning": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.drowning_sorrows.morning"
+      },
+      "objectives": [
+        {
+          "id": "breakfast",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": {
+            "relation": "player_friends"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.drowning_sorrows.morning.breakfast"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "unlock",
+      "unlock": "heartbreak_recovered"
+    },
+    {
+      "type": "memory",
+      "key": "drowning_sorrows"
+    },
+    {
+      "type": "item",
+      "item": "my_girlfriends_mod:hangover_cure",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "mature",
+    "heartbreak",
+    "humour"
+  ]
+}

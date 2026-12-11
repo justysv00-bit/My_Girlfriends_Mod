@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.star_crossed.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.star_crossed.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "courting"
+    },
+    "faction_relation": "cross"
+  },
+  "start": "disapproval",
+  "stages": {
+    "disapproval": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.star_crossed.disapproval"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "rep_v",
+          "type": "reputation",
+          "faction": "vampire",
+          "tier": "neutral",
+          "split": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.star_crossed.disapproval.rep_v"
+          }
+        },
+        {
+          "id": "rep_w",
+          "type": "reputation",
+          "faction": "werewolf",
+          "tier": "neutral",
+          "split": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.star_crossed.disapproval.rep_w"
+          }
+        }
+      ],
+      "next": "deeds"
+    },
+    "deeds": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.star_crossed.deeds"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "v_deed",
+          "type": "custom",
+          "hook": "faction_service",
+          "faction": "vampire",
+          "shared": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.star_crossed.deeds.v_deed"
+          }
+        },
+        {
+          "id": "w_deed",
+          "type": "custom",
+          "hook": "faction_service",
+          "faction": "werewolf",
+          "shared": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.star_crossed.deeds.w_deed"
+          }
+        }
+      ],
+      "next": "haven"
+    },
+    "haven": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.star_crossed.haven"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "haven",
+          "type": "go_to",
+          "location": {
+            "settlement": "neutral_haven"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.star_crossed.haven.haven"
+          }
+        },
+        {
+          "id": "together",
+          "type": "together",
+          "radius": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.star_crossed.haven.together"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "title",
+      "title": "Star-Crossed"
+    },
+    {
+      "type": "reputation",
+      "faction": "vampire",
+      "amount": 10
+    },
+    {
+      "type": "reputation",
+      "faction": "werewolf",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "star_crossed"
+    }
+  ],
+  "tags": [
+    "player_romance",
+    "cross_faction"
+  ]
+}

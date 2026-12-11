@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "wandering_bard"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.ask.ask"
+          }
+        }
+      ],
+      "next": "string"
+    },
+    "string": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.string"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "silk",
+          "type": "collect",
+          "item": "minecraft:string",
+          "count": 6,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.string.silk"
+          }
+        },
+        {
+          "id": "luthier",
+          "type": "talk_to",
+          "npc": {
+            "role": "tinker",
+            "settlement": "nearest_human"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.string.luthier"
+          }
+        }
+      ],
+      "next": "show"
+    },
+    "show": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.show"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "tavern",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "tavern"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.show.tavern"
+          }
+        },
+        {
+          "id": "cheer",
+          "type": "interact",
+          "interaction": "compliment",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wandering_bard.show.cheer"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "human_partner",
+    "wandering_bard"
+  ]
+}

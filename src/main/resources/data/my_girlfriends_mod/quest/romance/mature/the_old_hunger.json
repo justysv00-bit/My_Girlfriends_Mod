@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "giver": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    }
+  },
+  "start": "confess",
+  "stages": {
+    "confess": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.confess"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "ruin",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 1200,
+            "spawn": "my_girlfriends_mod:ruin/massacre_village"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.confess.ruin"
+          }
+        },
+        {
+          "id": "listen",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.confess.listen"
+          }
+        }
+      ],
+      "next": "choice"
+    },
+    "choice": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.choice"
+      },
+      "objectives": [
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "forgive",
+              "next": "end_forgive",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.choice.answer.forgive"
+              }
+            },
+            {
+              "id": "atone",
+              "next": "atone",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.choice.answer.atone"
+              }
+            },
+            {
+              "id": "leave",
+              "next": "end_time",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.choice.answer.leave"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.choice.answer"
+          }
+        }
+      ]
+    },
+    "atone": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.atone"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "help",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:small_gifts",
+          "count": 5,
+          "npc": {
+            "spawned": "village_descendants",
+            "distinct": 5
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.atone.help"
+          }
+        },
+        {
+          "id": "rebuild",
+          "type": "custom",
+          "hook": "build_together",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.atone.rebuild"
+          }
+        }
+      ],
+      "next": "end_atoned"
+    }
+  },
+  "endings": {
+    "end_forgive": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.ending.end_forgive"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 15
+        },
+        {
+          "type": "meter",
+          "meter": "humanity",
+          "with": "giver",
+          "amount": 20
+        },
+        {
+          "type": "memory",
+          "key": "the_old_hunger"
+        }
+      ]
+    },
+    "end_atoned": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.ending.end_atoned"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 15
+        },
+        {
+          "type": "meter",
+          "meter": "humanity",
+          "with": "giver",
+          "amount": 30
+        },
+        {
+          "type": "reputation",
+          "faction": "settlement",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "the_old_hunger"
+        }
+      ]
+    },
+    "end_time": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.the_old_hunger.ending.end_time"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "needs_time"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "mature",
+    "dark",
+    "vampire_partner",
+    "werewolf_partner"
+  ]
+}

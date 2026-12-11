@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.pretend_partner.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.pretend_partner.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "same_faction_as_partners": true,
+      "available": true
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "friend",
+      "max_stage": "confidant"
+    },
+    "player": {
+      "can_take_partner": true
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.pretend_partner.ask"
+      },
+      "objectives": [
+        {
+          "id": "agree",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "act",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.pretend_partner.ask.agree.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.pretend_partner.ask.agree.no"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.pretend_partner.ask.agree"
+          }
+        }
+      ]
+    },
+    "act": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.pretend_partner.act"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "hands",
+          "type": "interact",
+          "interaction": "hold_hands",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.pretend_partner.act.hands"
+          }
+        },
+        {
+          "id": "family",
+          "type": "talk_to",
+          "npc": {
+            "role": "family_head",
+            "of": "giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.pretend_partner.act.family"
+          }
+        },
+        {
+          "id": "date",
+          "type": "interact",
+          "interaction": "walk_together",
+          "target": "giver",
+          "time": {
+            "window": "sunset"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.pretend_partner.act.date"
+          }
+        }
+      ],
+      "next": "end_of_week"
+    },
+    "end_of_week": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.pretend_partner.end_of_week"
+      },
+      "objectives": [
+        {
+          "id": "truth",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "real",
+              "next": "end_real",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.pretend_partner.end_of_week.truth.real"
+              }
+            },
+            {
+              "id": "friends",
+              "next": "end_friends",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.pretend_partner.end_of_week.truth.friends"
+              }
+            },
+            {
+              "id": "tease",
+              "next": "end_tease",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.pretend_partner.end_of_week.truth.tease"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.pretend_partner.end_of_week.truth"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_real": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.pretend_partner.ending.end_real"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "courting"
+        },
+        {
+          "type": "memory",
+          "key": "just_pretend",
+          "location": "here"
+        }
+      ]
+    },
+    "end_friends": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.pretend_partner.ending.end_friends"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "memory",
+          "key": "just_pretend"
+        }
+      ]
+    },
+    "end_tease": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.pretend_partner.ending.end_tease"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "flag",
+          "flag": "may_court"
+        },
+        {
+          "type": "memory",
+          "key": "just_pretend"
+        }
+      ]
+    },
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.pretend_partner.ending.end_no"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": -2
+        }
+      ]
+    }
+  },
+  "tags": [
+    "trope",
+    "fake_dating"
+  ]
+}

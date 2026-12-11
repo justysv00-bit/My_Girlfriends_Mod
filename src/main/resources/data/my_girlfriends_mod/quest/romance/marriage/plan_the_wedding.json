@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "flags": [
+      "engaged"
+    ]
+  },
+  "start": "venue",
+  "stages": {
+    "venue": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.venue"
+      },
+      "objectives": [
+        {
+          "id": "venue",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "court",
+              "next": "end_court",
+              "if": {
+                "any": [
+                  {
+                    "giver_species": "vampire"
+                  },
+                  {
+                    "player_species": "vampire"
+                  }
+                ]
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.venue.venue.court"
+              }
+            },
+            {
+              "id": "moon",
+              "next": "end_moon",
+              "if": {
+                "any": [
+                  {
+                    "giver_species": "werewolf"
+                  },
+                  {
+                    "player_species": "werewolf"
+                  }
+                ]
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.venue.venue.moon"
+              }
+            },
+            {
+              "id": "haven",
+              "next": "end_haven",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.venue.venue.haven"
+              }
+            },
+            {
+              "id": "village",
+              "next": "end_village",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.venue.venue.village"
+              }
+            },
+            {
+              "id": "royal",
+              "next": "end_royal",
+              "if": {
+                "giver_rank": "royal_heir"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.venue.venue.royal"
+              }
+            },
+            {
+              "id": "lodge",
+              "next": "end_lodge",
+              "if": {
+                "any": [
+                  {
+                    "giver_archetype": "hunter"
+                  },
+                  {
+                    "player_guild": "hunters"
+                  }
+                ]
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.venue.venue.lodge"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.venue.venue"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_court": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.ending.end_court"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/marriage/wedding_court"
+        }
+      ]
+    },
+    "end_moon": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.ending.end_moon"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/marriage/wedding_moon_circle"
+        }
+      ]
+    },
+    "end_haven": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.ending.end_haven"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/marriage/wedding_haven"
+        }
+      ]
+    },
+    "end_village": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.ending.end_village"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/marriage/wedding_village"
+        }
+      ]
+    },
+    "end_royal": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.ending.end_royal"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/marriage/wedding_royal"
+        }
+      ]
+    },
+    "end_lodge": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.plan_the_wedding.ending.end_lodge"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/marriage/wedding_lodge"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "marriage"
+  ]
+}

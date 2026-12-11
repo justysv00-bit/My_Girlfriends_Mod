@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "human"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "player": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ],
+      "min_species_level": 30
+    },
+    "partners_same_faction_after": "player_species",
+    "config": [
+      "romance.transformation"
+    ]
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.ask"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.ask.talk"
+          }
+        },
+        {
+          "id": "offer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "offer",
+              "next": "answer",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.ask.offer.offer"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_never_asked",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.ask.offer.no"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.ask.offer"
+          }
+        }
+      ]
+    },
+    "answer": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.answer"
+      },
+      "objectives": [
+        {
+          "id": "theirs",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "approval",
+              "if": {
+                "giver_willing": true
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.answer.theirs.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_stay_human",
+              "if": {
+                "giver_willing": false
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.answer.theirs.no"
+              }
+            }
+          ],
+          "resolved_by": "game",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.answer.theirs"
+          }
+        }
+      ]
+    },
+    "approval": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.approval"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "ruler",
+          "type": "talk_to",
+          "npc": {
+            "role": "king",
+            "settlement": "player_faction_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.approval.ruler"
+          }
+        },
+        {
+          "id": "rite",
+          "type": "go_to",
+          "location": {
+            "settlement": "player_faction_capital",
+            "district": "rite_site"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.approval.rite"
+          }
+        },
+        {
+          "id": "final",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "go",
+              "next": "end_turned",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.approval.final.go"
+              }
+            },
+            {
+              "id": "stop",
+              "next": "end_stay_human",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.approval.final.stop"
+              }
+            }
+          ],
+          "voter": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.approval.final"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_turned": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.ending.end_turned"
+      },
+      "rewards": [
+        {
+          "type": "transform",
+          "species": "player_species",
+          "sire": "player"
+        },
+        {
+          "type": "memory",
+          "key": "turned_them",
+          "location": "here"
+        }
+      ]
+    },
+    "end_stay_human": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.ending.end_stay_human"
+      },
+      "rewards": [
+        {
+          "type": "title",
+          "title": "Mortal Heart"
+        },
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "a_mortal_heart"
+        }
+      ]
+    },
+    "end_never_asked": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.turning.offer_to_partner.ending.end_never_asked"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        }
+      ]
+    }
+  },
+  "tags": [
+    "turning",
+    "human_partner",
+    "consent"
+  ]
+}

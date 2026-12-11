@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.flower_field.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.flower_field.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.flower_field.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "meadow",
+          "type": "go_to",
+          "location": {
+            "near": "player",
+            "radius": 500,
+            "biome": "minecraft:flower_forest"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.flower_field.date.meadow"
+          }
+        },
+        {
+          "id": "flowers",
+          "type": "collect",
+          "item": "#minecraft:flowers",
+          "count": 8,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.flower_field.date.flowers"
+          }
+        },
+        {
+          "id": "crown",
+          "type": "interact",
+          "interaction": "receive_gift",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.flower_field.date.crown"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "flower_crown",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.firsts.first_date.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.firsts.first_date.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "not_memory": [
+      "first_date"
+    ]
+  },
+  "start": "plan",
+  "stages": {
+    "plan": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.firsts.first_date.plan"
+      },
+      "objectives": [
+        {
+          "id": "kind",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "picnic",
+              "next": "picnic",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.firsts.first_date.plan.kind.picnic"
+              }
+            },
+            {
+              "id": "stars",
+              "next": "stars",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.firsts.first_date.plan.kind.stars"
+              }
+            },
+            {
+              "id": "baking",
+              "next": "baking",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.firsts.first_date.plan.kind.baking"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_date.plan.kind"
+          }
+        }
+      ]
+    },
+    "picnic": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.firsts.first_date.picnic"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "blanket",
+          "type": "interact",
+          "interaction": "place_picnic_blanket",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_date.picnic.blanket"
+          }
+        },
+        {
+          "id": "sit",
+          "type": "interact",
+          "interaction": "picnic_sit",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_date.picnic.sit"
+          }
+        }
+      ]
+    },
+    "stars": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.firsts.first_date.stars"
+      },
+      "objectives": [
+        {
+          "id": "stargaze",
+          "type": "interact",
+          "interaction": "stargaze",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_date.stars.stargaze"
+          }
+        }
+      ]
+    },
+    "baking": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.firsts.first_date.baking"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "bake",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:desserts",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_date.baking.bake"
+          }
+        },
+        {
+          "id": "share",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_date.baking.share"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 6
+    },
+    {
+      "type": "memory",
+      "key": "first_date",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "first",
+    "date"
+  ]
+}

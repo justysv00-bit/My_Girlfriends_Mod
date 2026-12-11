@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "hunter"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.ask.ask"
+          }
+        }
+      ],
+      "next": "gather"
+    },
+    "gather": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.gather"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "herbs",
+          "type": "collect",
+          "item": "#my_girlfriends_mod:rare_herbs",
+          "count": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.gather.herbs"
+          }
+        },
+        {
+          "id": "drowner",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:marsh_monsters",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.gather.drowner"
+          }
+        }
+      ],
+      "next": "brew"
+    },
+    "brew": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.brew"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "herbs",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:rare_herbs",
+          "count": 4,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.brew.herbs"
+          }
+        },
+        {
+          "id": "watch",
+          "type": "interact",
+          "interaction": "sit_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_hunter.brew.watch"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "human_partner",
+    "hunter"
+  ]
+}

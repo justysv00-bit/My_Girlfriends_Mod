@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "start": "decide",
+  "stages": {
+    "decide": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.decide"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "private",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 50
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.decide.private"
+          }
+        },
+        {
+          "id": "how",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "gentle",
+              "next": "end_gentle",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.decide.how.gentle"
+              }
+            },
+            {
+              "id": "honest",
+              "next": "end_honest",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.decide.how.honest"
+              }
+            },
+            {
+              "id": "blunt",
+              "next": "end_blunt",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.decide.how.blunt"
+              }
+            },
+            {
+              "id": "change_mind",
+              "next": "end_stayed",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.decide.how.change_mind"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.decide.how"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_gentle": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.ending.end_gentle"
+      },
+      "rewards": [
+        {
+          "type": "relationship_end",
+          "with": "giver",
+          "mode": "ended_kindly"
+        },
+        {
+          "type": "flag",
+          "flag": "ex_partner"
+        },
+        {
+          "type": "flag",
+          "flag": "heartbreak"
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/recovery/mending_fences"
+        }
+      ]
+    },
+    "end_honest": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.ending.end_honest"
+      },
+      "rewards": [
+        {
+          "type": "relationship_end",
+          "with": "giver",
+          "mode": "ended_kindly"
+        },
+        {
+          "type": "flag",
+          "flag": "ex_partner"
+        },
+        {
+          "type": "flag",
+          "flag": "heartbreak"
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/recovery/mending_fences"
+        }
+      ]
+    },
+    "end_blunt": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.ending.end_blunt"
+      },
+      "rewards": [
+        {
+          "type": "relationship_end",
+          "with": "giver",
+          "mode": "ended_badly"
+        },
+        {
+          "type": "flag",
+          "flag": "ex_partner"
+        },
+        {
+          "type": "flag",
+          "flag": "heartbreak"
+        },
+        {
+          "type": "flag",
+          "flag": "bitter_rival"
+        }
+      ]
+    },
+    "end_stayed": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.breakup_talk.ending.end_stayed"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/events/quarrel"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "breakup",
+    "heartbreak"
+  ]
+}

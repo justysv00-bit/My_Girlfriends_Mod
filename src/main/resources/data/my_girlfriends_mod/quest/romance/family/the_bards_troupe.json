@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.family.the_bards_troupe.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.family.the_bards_troupe.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "wandering_bard"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved",
+      "max_stage": "beloved"
+    }
+  },
+  "start": "arrive",
+  "stages": {
+    "arrive": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.the_bards_troupe.arrive"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "camp",
+          "type": "discover",
+          "location": {
+            "near": "giver_home",
+            "radius": 400,
+            "spawn": "my_girlfriends_mod:feature/troupe_camp"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_bards_troupe.arrive.camp"
+          }
+        },
+        {
+          "id": "leader",
+          "type": "talk_to",
+          "npc": {
+            "role": "family_head",
+            "of": "giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_bards_troupe.arrive.leader"
+          }
+        }
+      ],
+      "next": "show"
+    },
+    "show": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.the_bards_troupe.show"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "perform",
+          "type": "custom",
+          "hook": "troupe_performance",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_bards_troupe.show.perform"
+          }
+        },
+        {
+          "id": "fire",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.the_bards_troupe.show.fire"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "devoted"
+    },
+    {
+      "type": "memory",
+      "key": "met_the_family"
+    }
+  ],
+  "tags": [
+    "family",
+    "human_partner"
+  ]
+}

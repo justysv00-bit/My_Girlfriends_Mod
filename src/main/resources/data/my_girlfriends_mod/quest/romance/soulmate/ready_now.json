@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.soulmate.ready_now.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.soulmate.ready_now.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted",
+      "max_stage": "devoted"
+    },
+    "flags": [
+      "soulmate_offered"
+    ]
+  },
+  "start": "ready",
+  "stages": {
+    "ready": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.soulmate.ready_now.ready"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "gem",
+          "type": "has_item",
+          "item": "#my_girlfriends_mod:bonded_keepsakes",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.ready_now.ready.gem"
+          }
+        },
+        {
+          "id": "consent",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_yes",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.soulmate.ready_now.ready.consent.yes"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_wait",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.soulmate.ready_now.ready.consent.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.ready_now.ready.consent"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.soulmate.ready_now.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "soulmate"
+        },
+        {
+          "type": "unlock",
+          "unlock": "soulmate_abilities"
+        },
+        {
+          "type": "memory",
+          "key": "soulmate_vow",
+          "location": "here"
+        }
+      ]
+    },
+    "end_wait": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.soulmate.ready_now.ending.end_wait"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "soulmate",
+    "consent"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "wandering_bard"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting",
+      "max_stage": "courting"
+    },
+    "not_betrayed_days": 7
+  },
+  "start": "write",
+  "stages": {
+    "write": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.write"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "write",
+          "type": "interact",
+          "interaction": "write_page",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.write.write"
+          }
+        },
+        {
+          "id": "disc",
+          "type": "collect",
+          "item": "#minecraft:creeper_drop_music_discs",
+          "count": 1,
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.write.disc"
+          }
+        }
+      ],
+      "next": "play"
+    },
+    "play": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.play"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "tavern",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "tavern"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.play.tavern"
+          }
+        },
+        {
+          "id": "listen",
+          "type": "interact",
+          "interaction": "serenade",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.play.listen"
+          }
+        }
+      ],
+      "next": "moment"
+    },
+    "moment": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.moment"
+      },
+      "objectives": [
+        {
+          "id": "moment",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "kiss",
+              "next": "end_kiss",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.moment.moment.kiss"
+              }
+            },
+            {
+              "id": "embrace",
+              "next": "end_embrace",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.moment.moment.embrace"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.moment.moment.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.moment.moment"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_kiss": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.ending.end_kiss"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_kiss",
+          "location": "here"
+        },
+        {
+          "type": "flag",
+          "flag": "first_kiss_done"
+        }
+      ]
+    },
+    "end_embrace": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.ending.end_embrace"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_embrace",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.wandering_bard.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "courtship_done"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "courtship",
+    "human_partner",
+    "wandering_bard"
+  ]
+}

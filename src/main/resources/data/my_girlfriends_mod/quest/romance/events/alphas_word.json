@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.alphas_word.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.alphas_word.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "werewolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "giver_in_pack": true
+  },
+  "start": "order",
+  "stages": {
+    "order": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.alphas_word.order"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "partner",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.alphas_word.order.partner"
+          }
+        },
+        {
+          "id": "plan",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "persuade",
+              "next": "persuade",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.alphas_word.order.plan.persuade"
+              }
+            },
+            {
+              "id": "challenge",
+              "next": "challenge",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.alphas_word.order.plan.challenge"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.alphas_word.order.plan"
+          }
+        }
+      ]
+    },
+    "persuade": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.alphas_word.persuade"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "hunt",
+          "type": "custom",
+          "hook": "pack_hunt",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.alphas_word.persuade.hunt"
+          }
+        },
+        {
+          "id": "rogues",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:rogue_werewolves",
+          "count": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.alphas_word.persuade.rogues"
+          }
+        },
+        {
+          "id": "alpha",
+          "type": "talk_to",
+          "npc": {
+            "role": "alpha",
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.alphas_word.persuade.alpha"
+          }
+        }
+      ],
+      "next": "end_persuaded"
+    },
+    "challenge": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.alphas_word.challenge"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "circle",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "moon_circle"
+          },
+          "time": {
+            "moon": "full"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.alphas_word.challenge.circle"
+          }
+        },
+        {
+          "id": "challenge",
+          "type": "custom",
+          "hook": "rank_challenge",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.alphas_word.challenge.challenge"
+          }
+        }
+      ],
+      "next": "end_challenged"
+    }
+  },
+  "endings": {
+    "end_persuaded": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.alphas_word.ending.end_persuaded"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "reputation",
+          "faction": "werewolf",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "the_alphas_word"
+        }
+      ]
+    },
+    "end_challenged": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.alphas_word.ending.end_challenged"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "flag",
+          "flag": "partner_rank_up"
+        },
+        {
+          "type": "memory",
+          "key": "the_alphas_word"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "werewolf_partner"
+  ]
+}

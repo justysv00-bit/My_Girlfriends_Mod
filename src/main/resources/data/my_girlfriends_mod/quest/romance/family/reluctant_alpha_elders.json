@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.family.reluctant_alpha_elders.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.family.reluctant_alpha_elders.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "reluctant_alpha",
+      "rank": [
+        "commoner",
+        "pack_member",
+        "knight"
+      ]
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved",
+      "max_stage": "beloved"
+    }
+  },
+  "start": "summons",
+  "stages": {
+    "summons": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.reluctant_alpha_elders.summons"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "lodge",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "den"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.reluctant_alpha_elders.summons.lodge"
+          }
+        },
+        {
+          "id": "luna",
+          "type": "talk_to",
+          "npc": {
+            "role": "elder",
+            "of": "giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.reluctant_alpha_elders.summons.luna"
+          }
+        }
+      ],
+      "next": "tests"
+    },
+    "tests": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.reluctant_alpha_elders.tests"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "council",
+          "type": "custom",
+          "hook": "council_speech",
+          "audience": "pack_elders",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.reluctant_alpha_elders.tests.council"
+          }
+        },
+        {
+          "id": "meal",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:savoury_pies",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.reluctant_alpha_elders.tests.meal"
+          }
+        },
+        {
+          "id": "care",
+          "type": "custom",
+          "hook": "pack_duty",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.reluctant_alpha_elders.tests.care"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "devoted"
+    },
+    {
+      "type": "memory",
+      "key": "met_the_family"
+    },
+    {
+      "type": "reputation",
+      "faction": "werewolf",
+      "amount": 10
+    }
+  ],
+  "tags": [
+    "family",
+    "werewolf_partner"
+  ]
+}

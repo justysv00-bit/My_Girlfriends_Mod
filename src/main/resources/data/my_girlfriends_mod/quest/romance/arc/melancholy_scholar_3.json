@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.melancholy_scholar_3.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.melancholy_scholar_3.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "melancholy_scholar"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/melancholy_scholar_2"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.melancholy_scholar_3.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "archive",
+          "type": "go_to",
+          "location": {
+            "settlement": "vampire_capital",
+            "district": "library"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.melancholy_scholar_3.beat.archive"
+          }
+        },
+        {
+          "id": "archivist",
+          "type": "talk_to",
+          "npc": {
+            "role": "archivist",
+            "settlement": "vampire_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.melancholy_scholar_3.beat.archivist"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.melancholy_scholar_3.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.melancholy_scholar_3.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "letting_the_past_rest"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_3",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "vampire_partner",
+    "melancholy_scholar"
+  ]
+}

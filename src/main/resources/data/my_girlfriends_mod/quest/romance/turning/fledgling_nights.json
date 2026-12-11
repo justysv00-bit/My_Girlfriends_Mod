@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "player": {
+      "species": [
+        "vampire"
+      ],
+      "max_species_level": 5
+    },
+    "giver": {
+      "species": "vampire"
+    }
+  },
+  "start": "thirst",
+  "stages": {
+    "thirst": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.thirst"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "bottle",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:blood_bottle",
+          "count": 1,
+          "npc": "self",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.thirst.bottle"
+          }
+        },
+        {
+          "id": "restraint",
+          "type": "custom",
+          "hook": "self_restraint",
+          "min_restraint": 50,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.thirst.restraint"
+          }
+        }
+      ],
+      "next": "sun"
+    },
+    "sun": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.sun"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "charm",
+          "type": "craft",
+          "item": "my_girlfriends_mod:sun_charm",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.sun.charm"
+          }
+        },
+        {
+          "id": "dawn",
+          "type": "survive",
+          "seconds": 120,
+          "time": {
+            "window": "dawn"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.sun.dawn"
+          }
+        }
+      ],
+      "next": "flight"
+    },
+    "flight": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.flight"
+      },
+      "objectives": [
+        {
+          "id": "bats",
+          "type": "custom",
+          "hook": "species_ability_first_use",
+          "ability": "bat_swarm",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.fledgling_nights.flight.bats"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "xp",
+      "amount": 300
+    },
+    {
+      "type": "memory",
+      "key": "fledgling_nights"
+    }
+  ],
+  "tags": [
+    "turning",
+    "tutorial"
+  ]
+}

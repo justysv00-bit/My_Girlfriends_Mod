@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.mixed_blood.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.mixed_blood.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "courting"
+    },
+    "player_species_mix": "human_and_supernatural"
+  },
+  "start": "danger",
+  "stages": {
+    "danger": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.mixed_blood.danger"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "escort",
+          "type": "custom",
+          "hook": "player_escort",
+          "shared": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.mixed_blood.danger.escort"
+          }
+        },
+        {
+          "id": "teach",
+          "type": "custom",
+          "hook": "skill_share",
+          "shared": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.mixed_blood.danger.teach"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "memory",
+      "key": "mortal_and_immortal"
+    },
+    {
+      "type": "affection",
+      "with": "partner",
+      "amount": 6
+    }
+  ],
+  "tags": [
+    "player_romance",
+    "human_player"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.rainy_day.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.rainy_day.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.rainy_day.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "fire",
+          "type": "interact",
+          "interaction": "light_fire",
+          "target": "giver",
+          "weather": "rain",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.rainy_day.date.fire"
+          }
+        },
+        {
+          "id": "read",
+          "type": "interact",
+          "interaction": "read_aloud",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.rainy_day.date.read"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "rainy_day",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date"
+  ]
+}

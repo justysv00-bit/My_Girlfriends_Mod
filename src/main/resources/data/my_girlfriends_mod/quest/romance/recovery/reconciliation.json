@@ -1,0 +1,174 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.recovery.reconciliation.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.recovery.reconciliation.summary"
+  },
+  "giver": {
+    "npc": "partner_or_ex"
+  },
+  "requires": {
+    "flags": [
+      "heartbreak_by_betrayal"
+    ]
+  },
+  "start": "hurt",
+  "stages": {
+    "hurt": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.reconciliation.hurt"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "apology",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.reconciliation.hurt.apology"
+          }
+        },
+        {
+          "id": "space",
+          "type": "survive",
+          "seconds": 3600,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.reconciliation.hurt.space"
+          }
+        }
+      ],
+      "next": "amends"
+    },
+    "amends": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.reconciliation.amends"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "rep",
+          "type": "reputation",
+          "faction": "giver_faction",
+          "tier": "neutral",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.reconciliation.amends.rep"
+          }
+        },
+        {
+          "id": "gift",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:heartfelt_gifts",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.reconciliation.amends.gift"
+          }
+        },
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "favourite_place"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.reconciliation.amends.place"
+          }
+        }
+      ],
+      "next": "decision"
+    },
+    "decision": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.reconciliation.decision"
+      },
+      "objectives": [
+        {
+          "id": "theirs",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "forgive",
+              "next": "end_forgiven",
+              "if": {
+                "affection_min": 40
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.reconciliation.decision.theirs.forgive"
+              }
+            },
+            {
+              "id": "friends",
+              "next": "end_friends",
+              "if": {
+                "affection_max": 39
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.reconciliation.decision.theirs.friends"
+              }
+            }
+          ],
+          "resolved_by": "game",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.reconciliation.decision.theirs"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_forgiven": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.reconciliation.ending.end_forgiven"
+      },
+      "rewards": [
+        {
+          "type": "clear_flag",
+          "flag": "heartbreak_by_betrayal"
+        },
+        {
+          "type": "clear_flag",
+          "flag": "heartbreak"
+        },
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "forgiven"
+        }
+      ]
+    },
+    "end_friends": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.reconciliation.ending.end_friends"
+      },
+      "rewards": [
+        {
+          "type": "clear_flag",
+          "flag": "heartbreak_by_betrayal"
+        },
+        {
+          "type": "relationship_end",
+          "with": "giver",
+          "mode": "paused"
+        },
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "friend"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "recovery",
+    "heartbreak"
+  ]
+}

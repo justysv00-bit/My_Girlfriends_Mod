@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.family.werewolf_royals.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.family.werewolf_royals.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "werewolf",
+      "rank": "royal_heir"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved",
+      "max_stage": "beloved"
+    }
+  },
+  "start": "summons",
+  "stages": {
+    "summons": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.werewolf_royals.summons"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "circle",
+          "type": "go_to",
+          "location": {
+            "settlement": "werewolf_capital",
+            "district": "moon_circle"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_royals.summons.circle"
+          }
+        },
+        {
+          "id": "king",
+          "type": "talk_to",
+          "npc": {
+            "role": "king",
+            "settlement": "werewolf_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_royals.summons.king"
+          }
+        },
+        {
+          "id": "luna",
+          "type": "talk_to",
+          "npc": {
+            "role": "queen",
+            "settlement": "werewolf_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_royals.summons.luna"
+          }
+        }
+      ],
+      "next": "rites"
+    },
+    "rites": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.werewolf_royals.rites"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "hunt",
+          "type": "custom",
+          "hook": "pack_hunt",
+          "scale": "royal",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_royals.rites.hunt"
+          }
+        },
+        {
+          "id": "rite",
+          "type": "custom",
+          "hook": "moon_vigil",
+          "time": {
+            "moon": "full"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_royals.rites.rite"
+          }
+        },
+        {
+          "id": "feast",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:full_moon_pie",
+          "count": 1,
+          "npc": {
+            "role": "queen"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_royals.rites.feast"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "devoted"
+    },
+    {
+      "type": "memory",
+      "key": "met_the_family"
+    },
+    {
+      "type": "reputation",
+      "faction": "werewolf",
+      "amount": 25
+    },
+    {
+      "type": "title",
+      "title": "Royal Consort-to-be"
+    }
+  ],
+  "tags": [
+    "family",
+    "werewolf_partner",
+    "royal"
+  ]
+}

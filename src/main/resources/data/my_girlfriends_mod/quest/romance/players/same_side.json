@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.same_side.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.same_side.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "courting"
+    },
+    "faction_relation": "same"
+  },
+  "start": "serve",
+  "stages": {
+    "serve": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.same_side.serve"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "service",
+          "type": "custom",
+          "hook": "faction_service",
+          "faction": "shared",
+          "shared": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.same_side.serve.service"
+          }
+        },
+        {
+          "id": "together",
+          "type": "together",
+          "radius": 16,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.same_side.serve.together"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "memory",
+      "key": "side_by_side"
+    },
+    {
+      "type": "reputation",
+      "faction": "shared_faction",
+      "amount": 10
+    }
+  ],
+  "tags": [
+    "player_romance",
+    "same_faction"
+  ]
+}

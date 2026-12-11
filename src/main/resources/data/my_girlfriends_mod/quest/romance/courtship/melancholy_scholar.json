@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "melancholy_scholar"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting",
+      "max_stage": "courting"
+    },
+    "not_betrayed_days": 7
+  },
+  "start": "memory",
+  "stages": {
+    "memory": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.memory"
+      },
+      "objectives": [
+        {
+          "id": "details",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.memory.details"
+          }
+        }
+      ],
+      "next": "bake"
+    },
+    "bake": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.bake"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "recipe",
+          "type": "collect",
+          "item": "my_girlfriends_mod:recipe_note_honey_cake",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.bake.recipe"
+          }
+        },
+        {
+          "id": "cake",
+          "type": "bake",
+          "item": "my_girlfriends_mod:honey_cake",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.bake.cake"
+          }
+        }
+      ],
+      "next": "kitchen"
+    },
+    "kitchen": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.kitchen"
+      },
+      "objectives": [
+        {
+          "id": "cake",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:honey_cake",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.kitchen.cake"
+          }
+        }
+      ],
+      "next": "moment"
+    },
+    "moment": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.moment"
+      },
+      "objectives": [
+        {
+          "id": "moment",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "kiss",
+              "next": "end_kiss",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.moment.moment.kiss"
+              }
+            },
+            {
+              "id": "embrace",
+              "next": "end_embrace",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.moment.moment.embrace"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.moment.moment.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.moment.moment"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_kiss": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.ending.end_kiss"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_kiss",
+          "location": "here"
+        },
+        {
+          "type": "flag",
+          "flag": "first_kiss_done"
+        }
+      ]
+    },
+    "end_embrace": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.ending.end_embrace"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_embrace",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.melancholy_scholar.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "courtship_done"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "courtship",
+    "vampire_partner",
+    "melancholy_scholar"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.fishing_trip.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.fishing_trip.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.fishing_trip.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "water",
+          "type": "go_to",
+          "location": {
+            "near": "player",
+            "radius": 300,
+            "biome_tag": "#minecraft:is_river"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.fishing_trip.date.water"
+          }
+        },
+        {
+          "id": "fish",
+          "type": "collect",
+          "item": "#minecraft:fishes",
+          "count": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.fishing_trip.date.fish"
+          }
+        },
+        {
+          "id": "sit",
+          "type": "interact",
+          "interaction": "sit_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.fishing_trip.date.sit"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "fishing_trip",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date"
+  ]
+}

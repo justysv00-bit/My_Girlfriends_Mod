@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.rival.old_wounds.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.rival.old_wounds.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "flags": [
+      "bitter_rival"
+    ]
+  },
+  "start": "regret",
+  "stages": {
+    "regret": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.old_wounds.regret"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "gift",
+          "type": "craft",
+          "item": "#my_girlfriends_mod:heartfelt_gifts",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.old_wounds.regret.gift"
+          }
+        },
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": {
+            "relation": "friend_of_giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.old_wounds.regret.ask"
+          }
+        }
+      ],
+      "next": "find"
+    },
+    "find": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.old_wounds.find"
+      },
+      "objectives": [
+        {
+          "id": "offer",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:heartfelt_gifts",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.old_wounds.find.offer"
+          }
+        },
+        {
+          "id": "words",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "apologise",
+              "next": "end_friends",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.old_wounds.find.words.apologise"
+              }
+            },
+            {
+              "id": "explain",
+              "next": "end_cool",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.old_wounds.find.words.explain"
+              }
+            },
+            {
+              "id": "listen",
+              "next": "end_friends",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.old_wounds.find.words.listen"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.old_wounds.find.words"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_friends": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.old_wounds.ending.end_friends"
+      },
+      "rewards": [
+        {
+          "type": "clear_flag",
+          "flag": "bitter_rival"
+        },
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "friend"
+        },
+        {
+          "type": "memory",
+          "key": "made_peace"
+        }
+      ]
+    },
+    "end_cool": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.old_wounds.ending.end_cool"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        }
+      ]
+    }
+  },
+  "tags": [
+    "rival",
+    "reconciliation"
+  ]
+}
