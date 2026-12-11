@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "cold=false,facing=north": {
+      "model": "my_girlfriends_mod:block/icebox"
+    },
+    "cold=true,facing=north": {
+      "model": "my_girlfriends_mod:block/icebox_cold"
+    },
+    "cold=false,facing=east": {
+      "model": "my_girlfriends_mod:block/icebox",
+      "y": 90
+    },
+    "cold=true,facing=east": {
+      "model": "my_girlfriends_mod:block/icebox_cold",
+      "y": 90
+    },
+    "cold=false,facing=south": {
+      "model": "my_girlfriends_mod:block/icebox",
+      "y": 180
+    },
+    "cold=true,facing=south": {
+      "model": "my_girlfriends_mod:block/icebox_cold",
+      "y": 180
+    },
+    "cold=false,facing=west": {
+      "model": "my_girlfriends_mod:block/icebox",
+      "y": 270
+    },
+    "cold=true,facing=west": {
+      "model": "my_girlfriends_mod:block/icebox_cold",
+      "y": 270
+    }
+  }
+}

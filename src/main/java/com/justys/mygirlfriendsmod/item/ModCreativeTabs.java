@@ -23,6 +23,7 @@ public final class ModCreativeTabs {
 			.displayItems((params, output) -> {
 				// Listed in the order they appear in the tab.
 				output.accept(ModBlocks.OVEN);
+				output.accept(ModBlocks.ICEBOX);
 				output.accept(ModItems.MIXING_BOWL);
 				output.accept(ModItems.ROLLING_PIN);
 				output.accept(ModItems.FLOUR);
