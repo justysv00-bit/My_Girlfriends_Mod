@@ -39,6 +39,7 @@ public final class ModCreativeTabs {
 				output.accept(ModItems.RANCID_BUTTER);
 				output.accept(ModItems.SPOILED_BATTER);
 				output.accept(ModItems.MOLDY_FOOD);
+				output.accept(ModItems.BURNT_LUMP);
 			})
 			.build();
 

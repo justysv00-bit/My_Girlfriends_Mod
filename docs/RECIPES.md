@@ -22,7 +22,7 @@ I I I
 I S I
 B B B
 ```
-Works like a smoker for now: put Cupcake Batter on top and fuel underneath. Hoppers work too.
+Has its own screen with 4 baking trays, a fuel slot and a temperature dial (see Baking below). Hoppers: from the top into the trays, from the sides into the fuel slot, and a hopper underneath pulls food out once it's Perfect.
 
 **Icebox** (shaped, crafting table). `P` = any planks, `I` = iron ingot, `C` = chest
 ```
@@ -74,14 +74,24 @@ Decoration for now. Chopping and cutting recipes come in 0.3.0.
 
 Any egg works (white, brown or blue).
 
-## Baking
-| Result | How | Time |
-|---|---|---|
-| Vanilla Cupcake | Bake Cupcake Batter in the **Oven** | 5 s |
-| Vanilla Cupcake | Cook Cupcake Batter in a **Smoker** | 5 s |
-| Vanilla Cupcake | Cook Cupcake Batter in a **Furnace** | 10 s |
+## Baking (0.3.0 oven)
+Put raw food in the trays, fuel in the fuel slot, and click the dial button to pick a temperature.
+The oven preheats about 1 °C per tick, then bakes. Take food out when you hear the **ding**.
 
-The oven bakes as fast as a smoker. In 0.3.0 it gets its own baking recipes, temperature and doneness.
+| Result | From | Dial | Time to Perfect |
+|---|---|---|---|
+| Vanilla Cupcake | Cupcake Batter | Medium 180° | ~17 s |
+| Bread | Dough | High 220° | ~21 s |
+
+Doneness: Raw → **Underbaked** (70%) → **Perfect** (100%, ding!) → **Overbaked** → **Burnt Lump**.
+Perfect lasts 30% of the bake time (at least 15 s), Overbaked another 50% (at least 20 s).
+
+- Underbaked food gives 60% of the hunger, Overbaked 75%, Perfect gives +2 saturation.
+- Wrong temperature: too cool takes 1.5x as long; too hot is faster (0.7x) but the Perfect window is half as long.
+- Food doesn't bake below 100 °C. Turning the dial Off puts the flame out.
+- Fuel: coal, charcoal, coal blocks, lava buckets (you get the bucket back), blaze rods, wood, sticks.
+
+Cupcakes no longer bake in a furnace or smoker. Use the oven.
 Vanilla Cupcake restores 5 hunger (same as bread) with a little more saturation.
 
 ## From wheat to cupcakes (shopping list for 4 cupcakes)

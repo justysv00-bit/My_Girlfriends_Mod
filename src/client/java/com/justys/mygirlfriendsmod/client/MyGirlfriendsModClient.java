@@ -1,7 +1,12 @@
 package com.justys.mygirlfriendsmod.client;
 
 import com.justys.mygirlfriendsmod.MyGirlfriendsMod;
+import com.justys.mygirlfriendsmod.client.screen.OvenScreen;
+import com.justys.mygirlfriendsmod.menu.ModMenuTypes;
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.WritableRegistry;
 
 /**
  * Client-only entrypoint. Rendering, screens and keybinds go here.
@@ -9,8 +14,12 @@ import net.fabricmc.api.ClientModInitializer;
  */
 public class MyGirlfriendsModClient implements ClientModInitializer {
 	@Override
+	@SuppressWarnings("unchecked")
 	public void onInitializeClient() {
 		MyGirlfriendsMod.LOGGER.info("My Girlfriend's Mod client is loading!");
 		FreshnessTooltip.initialize();
+		DonenessTooltip.initialize();
+		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
+				ModMenuTypes.OVEN, OvenScreen::new);
 	}
 }

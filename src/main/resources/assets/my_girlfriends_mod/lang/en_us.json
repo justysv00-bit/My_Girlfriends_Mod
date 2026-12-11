@@ -26,5 +26,19 @@
   "tooltip.my_girlfriends_mod.perishable": "Perishable",
   "tooltip.my_girlfriends_mod.freshness.fresh": "Fresh (spoils in ~%s min)",
   "tooltip.my_girlfriends_mod.freshness.good": "Good (spoils in ~%s min)",
-  "tooltip.my_girlfriends_mod.freshness.stale": "Stale (spoils in ~%s min)"
+  "tooltip.my_girlfriends_mod.freshness.stale": "Stale (spoils in ~%s min)",
+  "item.my_girlfriends_mod.burnt_lump": "Burnt Lump",
+  "gui.my_girlfriends_mod.oven.dial.off": "Dial: Off",
+  "gui.my_girlfriends_mod.oven.dial.low": "Low 160°",
+  "gui.my_girlfriends_mod.oven.dial.medium": "Medium 180°",
+  "gui.my_girlfriends_mod.oven.dial.high": "High 220°",
+  "gui.my_girlfriends_mod.oven.status.off": "Off",
+  "gui.my_girlfriends_mod.oven.status.need_fuel": "Needs fuel",
+  "gui.my_girlfriends_mod.oven.status.preheating": "Preheating",
+  "gui.my_girlfriends_mod.oven.status.ready": "Ready",
+  "tooltip.my_girlfriends_mod.doneness.raw": "Raw",
+  "tooltip.my_girlfriends_mod.doneness.underbaked": "Underbaked",
+  "tooltip.my_girlfriends_mod.doneness.perfect": "Perfectly baked",
+  "tooltip.my_girlfriends_mod.doneness.overbaked": "Overbaked",
+  "tooltip.my_girlfriends_mod.doneness.burnt": "Burnt"
 }

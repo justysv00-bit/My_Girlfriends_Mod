@@ -3,7 +3,9 @@ package com.justys.mygirlfriendsmod;
 import com.justys.mygirlfriendsmod.block.ModBlocks;
 import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
 import com.justys.mygirlfriendsmod.component.ModComponents;
+import com.justys.mygirlfriendsmod.food.BakingRecipes;
 import com.justys.mygirlfriendsmod.food.Freshness;
+import com.justys.mygirlfriendsmod.menu.ModMenuTypes;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
 import com.justys.mygirlfriendsmod.item.ModItems;
@@ -30,11 +32,13 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModItems.initialize();
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
+		ModMenuTypes.initialize();
 		ModCreativeTabs.initialize();
 
 		// Food spoilage (0.3.0)
 		Freshness.initialize();
 		SpoilageTicker.initialize();
+		BakingRecipes.initialize();
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */

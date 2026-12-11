@@ -72,6 +72,9 @@ public final class ModItems {
 	public static final Item MOLDY_FOOD = register("moldy_food", Item::new,
 			new Item.Properties().food(SPOILED_FOOD, SPOILED_FOOD_EFFECT));
 
+	/** What you get if you leave food in the oven far too long. */
+	public static final Item BURNT_LUMP = register("burnt_lump", Item::new, new Item.Properties());
+
 	// ---------- Registration helper ----------
 
 	/**

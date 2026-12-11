@@ -24,6 +24,12 @@ public final class ModComponents {
 			MyGirlfriendsMod.id("freshness"),
 			DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
 
+	/** How well a baked item came out (see food/Doneness). */
+	public static final DataComponentType<Integer> DONENESS = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			MyGirlfriendsMod.id("doneness"),
+			DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
 	public static void initialize() {
 		MyGirlfriendsMod.LOGGER.info("Registered data components");
 	}
