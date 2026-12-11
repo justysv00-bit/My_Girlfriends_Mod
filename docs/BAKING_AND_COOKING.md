@@ -18,8 +18,9 @@ Every feature is tagged with the milestone it lands in. Anything not tagged **0.
    cultists and any other talking NPC are never food or drops. Creature dishes come only from
    animals and non-talking mythological beasts. Some dishes come from things beasts leave behind
    (eggs, molted feathers) without hurting them.
-4. **Mod foods only by default.** Spoilage applies to MGM foods. Vanilla foods are opt-in
-   (`freshness.affectVanillaFood = false`).
+4. **Vanilla meat, milk and eggs spoil too** (decided by Justys, 10 Dec 2026). Spoilage covers MGM foods
+   *and* vanilla foods that need refrigeration. Other vanilla foods (bread, apples, carrots...) don't spoil.
+   Servers can turn vanilla spoilage off (`freshness.affectVanillaFood = true` by default).
 5. **Server-authoritative.** All timers live on the server and are worked out from world time,
    so they behave the same on a dedicated server and in single player (see §7).
 
@@ -191,7 +192,26 @@ These come from the factions' kitchens, not from the factions' people.
 | Fresh | 100 % to 60 % | Full value |
 | Good | 60 % to 30 % | Full value |
 | Stale | 30 % to 0 % | 70 % food value. Bread still works for bread pudding or croutons |
-| Spoiled | 0 % | Item turns into **Moldy food**: 30 % chance of Hunger, good for the composter or as fishing bait |
+| Spoiled | 0 % | Item turns into its **spoiled version** (see 6.1a) |
+
+### 6.1a What food spoils into (decided by Justys)
+Meat turns into vanilla **Rotten Flesh**. Anything else that needs refrigeration turns into its own
+rotten version, and we add a new item when vanilla doesn't have one. Baked goods that don't need the
+icebox go **Moldy** instead.
+
+| Food | Spoils into | New item? | Notes |
+|---|---|---|---|
+| All raw and cooked meat (beef, pork, chicken, mutton, rabbit) and MGM meats (venison, duck...) | Rotten Flesh | no | Same as zombies drop |
+| Raw and cooked fish (cod, salmon) | Rotten Flesh | no | |
+| Milk Bucket | **Spoiled Milk Bucket** | yes | Drinking it gives Nausea. Pour it out to get the bucket back |
+| Eggs (white, brown, blue) | **Rotten Egg** | yes | Can be thrown: makes a small stink cloud (Nausea) |
+| Butter | **Rancid Butter** | yes | Compost only |
+| Cream, cheese, custard (0.3.0 items) | **Spoiled Cream / Moldy Cheese / Spoiled Custard** | yes | |
+| Dough, cupcake batter, other raw batters | **Spoiled Batter** | yes | Contains egg and milk, so it needs the icebox |
+| Cheesecake, cream puffs, glow berry tart (dairy desserts) | **Spoiled Dessert** | yes | |
+| Other baked goods (cupcakes, bread, cookies, pies...) | **Moldy** version of the food | yes, one generic "Moldy Food" | 30 % chance of Hunger, composts, fishing bait |
+
+All spoiled items compost. Eating one gives Hunger (like Rotten Flesh).
 
 ### 6.2 How fast things spoil: storage multipliers
 Shelf life (in §3 and §5) times the storage multiplier gives how long food really lasts.
