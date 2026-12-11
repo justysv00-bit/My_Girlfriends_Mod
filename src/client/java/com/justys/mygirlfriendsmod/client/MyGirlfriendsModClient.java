@@ -11,5 +11,6 @@ public class MyGirlfriendsModClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		MyGirlfriendsMod.LOGGER.info("My Girlfriend's Mod client is loading!");
+		FreshnessTooltip.initialize();
 	}
 }

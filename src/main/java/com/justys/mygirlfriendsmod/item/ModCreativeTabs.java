@@ -34,6 +34,11 @@ public final class ModCreativeTabs {
 				output.accept(ModItems.DOUGH);
 				output.accept(ModItems.CUPCAKE_BATTER);
 				output.accept(ModItems.VANILLA_CUPCAKE);
+				output.accept(ModItems.SPOILED_MILK_BUCKET);
+				output.accept(ModItems.ROTTEN_EGG);
+				output.accept(ModItems.RANCID_BUTTER);
+				output.accept(ModItems.SPOILED_BATTER);
+				output.accept(ModItems.MOLDY_FOOD);
 			})
 			.build();
 

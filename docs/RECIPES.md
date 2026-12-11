@@ -86,3 +86,19 @@ Vanilla Cupcake restores 5 hunger (same as bread) with a little more saturation.
 
 ## From wheat to cupcakes (shopping list for 4 cupcakes)
 2 wheat → 2 flour (1 for batter, keep 1), 1 sugar cane, 1 egg, 2 milk buckets (1 for butter, 1 for batter).
+
+## Spoilage (0.3.0)
+Food now goes off. Hover over food to see how fresh it is.
+
+| Food | Lasts (normal) | In a cold Icebox | In a Cupboard | Spoils into |
+|---|---|---|---|---|
+| Raw meat and fish | 2 days (40 min) | 8 days | 2 days | Rotten Flesh |
+| Cooked meat and fish | 4 days (80 min) | 16 days | 4 days | Rotten Flesh |
+| Milk Bucket | 2 days | 8 days | 2 days | Spoiled Milk Bucket (right-click to pour out) |
+| Eggs | 7 days | 28 days | 7 days | Rotten Egg |
+| Butter | 5 days | 20 days | 5 days | Rancid Butter |
+| Dough, Cupcake Batter | 2 days | 8 days | 2 days | Spoiled Batter |
+| Vanilla Cupcake | 3 days | 6 days | 6 days | Moldy Food |
+
+1 Minecraft day = 20 real minutes. Food is checked once a second in your inventory and every
+5 seconds in an icebox or cupboard. Food in ordinary chests isn't checked until you pick it up.

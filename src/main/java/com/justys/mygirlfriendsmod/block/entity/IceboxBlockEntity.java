@@ -1,6 +1,8 @@
 package com.justys.mygirlfriendsmod.block.entity;
 
 import com.justys.mygirlfriendsmod.block.IceboxBlock;
+import com.justys.mygirlfriendsmod.food.Freshness;
+import com.justys.mygirlfriendsmod.food.Perishable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -34,6 +36,8 @@ public class IceboxBlockEntity extends BaseContainerBlockEntity {
 
 	private NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
 	private long coldUntil = 0;
+	/** Last time we aged the food inside (game time). */
+	private long lastAgedAt = -1;
 
 	public IceboxBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlockEntities.ICEBOX, pos, state);
@@ -101,6 +105,33 @@ public class IceboxBlockEntity extends BaseContainerBlockEntity {
 		player.sendOverlayMessage(message);
 	}
 
+	// ---------- Keeping food cold ----------
+
+	/**
+	 * Runs every tick on the server, but only does work every 5 seconds.
+	 * Food inside ages at the icebox speed for the part of that time the icebox was cold,
+	 * and at normal speed for the rest. Then spoiled food turns rotten.
+	 */
+	public void serverTick(ServerLevel level) {
+		long now = level.getGameTime();
+		if (now % 100 != 0) return;
+		if (lastAgedAt < 0 || lastAgedAt > now) {
+			lastAgedAt = now;
+			return;
+		}
+		long elapsed = now - lastAgedAt;
+		long coldTime = Math.max(0, Math.min(coldUntil - lastAgedAt, elapsed));
+		for (ItemStack stack : items) {
+			Perishable p = Freshness.get(stack);
+			if (p != null) {
+				Freshness.age(stack, coldTime, p.iceboxRate());
+			}
+		}
+		lastAgedAt = now;
+		Freshness.update(this, now);
+		setChanged();
+	}
+
 	// ---------- Container plumbing ----------
 
 	@Override
@@ -137,6 +168,7 @@ public class IceboxBlockEntity extends BaseContainerBlockEntity {
 		items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(input, items);
 		coldUntil = input.getLongOr("ColdUntil", 0L);
+		lastAgedAt = input.getLongOr("LastAgedAt", -1L);
 	}
 
 	@Override
@@ -144,5 +176,6 @@ public class IceboxBlockEntity extends BaseContainerBlockEntity {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, items);
 		output.putLong("ColdUntil", coldUntil);
+		output.putLong("LastAgedAt", lastAgedAt);
 	}
 }

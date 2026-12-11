@@ -6,8 +6,14 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 /**
  * Every item in the mod is created and registered here.
@@ -45,6 +51,26 @@ public final class ModItems {
 
 	public static final Item VANILLA_CUPCAKE = register("vanilla_cupcake", Item::new,
 			new Item.Properties().food(VANILLA_CUPCAKE_FOOD));
+
+	// ---------- Spoiled food (0.3.0) ----------
+	// What food turns into when it goes off. See food/Freshness.java.
+
+	/** Eating spoiled food: 80% chance of Hunger for 30 seconds, like rotten flesh. */
+	public static final Consumable SPOILED_FOOD_EFFECT = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 30 * 20, 0), 0.8f))
+			.build();
+	public static final FoodProperties SPOILED_FOOD = new FoodProperties.Builder()
+			.nutrition(2)
+			.saturationModifier(0.1f)
+			.build();
+
+	public static final Item SPOILED_MILK_BUCKET = register("spoiled_milk_bucket", SpoiledMilkBucketItem::new,
+			new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
+	public static final Item ROTTEN_EGG = register("rotten_egg", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item RANCID_BUTTER = register("rancid_butter", Item::new, new Item.Properties());
+	public static final Item SPOILED_BATTER = register("spoiled_batter", Item::new, new Item.Properties());
+	public static final Item MOLDY_FOOD = register("moldy_food", Item::new,
+			new Item.Properties().food(SPOILED_FOOD, SPOILED_FOOD_EFFECT));
 
 	// ---------- Registration helper ----------
 
