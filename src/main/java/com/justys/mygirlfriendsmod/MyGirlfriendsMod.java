@@ -1,5 +1,7 @@
 package com.justys.mygirlfriendsmod;
 
+import com.justys.mygirlfriendsmod.block.ModBlocks;
+import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import net.fabricmc.api.ModInitializer;
@@ -19,8 +21,11 @@ public class MyGirlfriendsMod implements ModInitializer {
 	public void onInitialize() {
 		LOGGER.info("My Girlfriend's Mod is loading!");
 
-		// Order matters: items must exist before the creative tab lists them.
+		// Order matters: blocks before their block entities,
+		// and everything before the creative tab lists it.
 		ModItems.initialize();
+		ModBlocks.initialize();
+		ModBlockEntities.initialize();
 		ModCreativeTabs.initialize();
 	}
 
