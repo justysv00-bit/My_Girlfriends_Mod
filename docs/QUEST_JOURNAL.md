@@ -4,7 +4,7 @@ Design for the **quest journal** and the **quest data format** behind it. Belong
 
 Written 11 Dec 2026. Status: **design only**, no code yet. All open questions answered by Justys (section 9). Mod ID `my_girlfriends_mod`, package `com.justys.mygirlfriendsmod`.
 
-Related docs: [SUPERNATURAL_ROMANCE.md](SUPERNATURAL_ROMANCE.md) (ten quest lines, relationship stages, Memory Book), [BAKING_AND_COOKING.md](BAKING_AND_COOKING.md), and the kingdoms & settlements design (roles, settlements, and the reputation rules behind the Standing tab in its section 8b; not in the repo yet).
+Related docs: [SUPERNATURAL_ROMANCE.md](SUPERNATURAL_ROMANCE.md) (ten quest lines, relationship stages, Memory Book), [BAKING_AND_COOKING.md](BAKING_AND_COOKING.md), and the kingdoms & settlements design (roles, settlements, and the separate reputation screen in its section 8b; not in the repo yet).
 
 ---
 
@@ -41,7 +41,7 @@ The romance doc already defines a **Memory Book**: a keepsake both partners carr
 | Quest Journal | Memory Book |
 |---|---|
 | Personal, practical, every player has one | Shared keepsake, one per couple (NPC or player couple) |
-| Quests, objectives, people, places, relationship progress, reputation | Story moments: first hand-hold, first kiss, dates, gifts, vows |
+| Quests, objectives, people, places, relationship progress | Story moments: first hand-hold, first kiss, dates, gifts, vows |
 | Always available | Earned at **Courting** stage, a gift from the partner |
 | Can't be lost (keybind fallback) | Is a real item that matters in quests (Cold Heart, Soulmate Trial) |
 
@@ -56,7 +56,7 @@ This keeps the Memory Book special and romantic, and keeps the journal a dependa
 
 ## 3. The journal screen
 
-A two-page open-book screen (similar size to the vanilla book, about 292×180 GUI pixels), with **ribbon tabs** down the right edge: **Quests · Done · Hearts · People · Places · Standing**. Left page is a list, right page is the detail of what's selected.
+A two-page open-book screen (similar size to the vanilla book, about 292×180 GUI pixels), with **ribbon tabs** down the right edge: **Quests · Done · Hearts · People · Places**. Reputation is on its own separate screen (section 3.6b). Left page is a list, right page is the detail of what's selected.
 
 ```
  ┌──────────────────────────────┬──────────────────────────────┐ ▐ Quests
@@ -64,7 +64,7 @@ A two-page open-book screen (similar size to the vanilla book, about 292×180 GU
  │                              │    About Them                │ ▐ Hearts
  │  ★ Something Different…   ◆  │                              │ ▐ People
  │    Find the herbalist        │  Given by: Marla, herbalist  │ ▐ Places
- │  ♥ Courtship: The Masque…    │  Ashford (town)              │ ▐ Standing
+ │  ♥ Courtship: The Masque…    │  Ashford (town)              │
  │  ⚔ Contract: Rogue at Mill   │                              │
  │  ⌂ Baking order: 12 Rolls    │  ☑ Meet the newcomer at dusk │
  │  ⚭ Picnic for Two  (couple)  │  ☑ Investigate the mauled    │
@@ -121,17 +121,14 @@ One card per person the player has a relationship with (NPC or player), sorted b
 Everyone who has given, or is part of, a quest: name, role (baker, lord, alpha, Hunter captain), faction, home settlement, last place seen, and their open quests. Makes it easy to answer "who was the lady who wanted the pies?". Fed by the persistent NPC system in 0.7 and the settlement system in 0.9.
 
 ### 3.6 Places tab
-Settlements and quest locations the player has discovered, grouped by kingdom/faction: name, type (village, town, capital, vampire city, pack den, Neutral Haven), faction, the player's **reputation** there (tier word + colour, with a link to its Standing entry), rough direction and distance, and quests available or active there. Discovery happens by entering a settlement or being told about it in dialogue. Places answers "where is it?"; Standing answers "how do they feel about me?".
+Settlements and quest locations the player has discovered, grouped by kingdom/faction: name, type (village, town, capital, vampire city, pack den, Neutral Haven), faction, the player's **reputation** there (tier word + colour, with a button that opens the reputation screen on that place), rough direction and distance, and quests available or active there. Discovery happens by entering a settlement or being told about it in dialogue. Places answers "where is it?"; the reputation screen answers "how do they feel about me?".
 
-### 3.6b Standing tab (reputation)
-Specified in full in section 8b of the kingdoms & settlements design; summary here so the two docs match.
+### 3.6b Reputation is a separate screen
+**Decided by Justys (11 Dec 2026):** reputation is **not** a journal tab. It has its own screen, opened with its own keybind, and is specified in full in section 8b of the kingdoms & settlements design. The journal only links to it:
 
-- **Left page:** collapsible groups for Vampire Kingdom, Werewolf Kingdom, Free villages, Hunters, and Cults (hidden until discovered). Each kingdom shows its tier and the player's **title**; beneath it the capital, then its towns, with protected villages indented. Undiscovered settlements show only as a count ("? 4 towns not yet found"). Sort by kingdom, tier, distance or "has a bounty".
-- **Right page:** ruler and banner, tier with a progress bar to the next one (exact number hidden if `reputation.showNumbers` is off), the kingdom floor/ceiling applying to a town, what the next tier unlocks, any **bounty** and how to clear it, the last 5 reputation changes with reasons, and buttons **Show on Places** and (when eligible) a **Title ceremony** hint.
-- **Tiers and colours:** Hated (dark red) · Hostile (red) · Unfriendly (orange) · Neutral (grey) · Friendly (green) · Honoured (blue) · Exalted (gold). The Places tab, toasts and arrival banners use the same words and colours.
-- **Keybind:** "Open Standing" (unbound by default) opens the journal straight on this tab.
-- **Quest links:** quest detail pages show reputation rewards in the same colours, and a quest whose `requires` names a reputation tier or title shows "Needs: Friendly with Ashford" with a link to that Standing entry.
-- **Partners:** with `reputation.shareWithPartner` (default on), married/soulmate players can view each other's Standing tab read-only.
+- The **Places** tab shows each place's tier word and colour, plus a button that opens the reputation screen on that place.
+- Quest detail pages show reputation rewards in the tier colours. A quest whose `requires` names a reputation tier or title shows "Needs: Friendly with Ashford", which also opens the reputation screen on that entry.
+- Tier words and colours (Hated dark red · Hostile red · Unfriendly orange · Neutral grey · Friendly green · Honoured blue · Exalted gold) are shared, so the journal and the reputation screen look consistent.
 
 ### 3.7 Small touches
 - Page-turn sound and animation when switching tabs.
@@ -170,7 +167,7 @@ Quest
 | `discover` | Find a vampire city | Structure tag or settlement type |
 | `interact` | Place a picnic blanket and sit together | Block/romance-interaction ID |
 | `relationship_stage` | Reach Confidant with the partner | Hooks romance system |
-| `reputation` | Be Friendly with Ashford / hold the "Guest of the Court" title | Hooks Standing (kingdom, settlement or Hunters); also usable in `requires` |
+| `reputation` | Be Friendly with Ashford / hold the "Guest of the Court" title | Hooks the reputation system (kingdom, settlement or Hunters); also usable in `requires` |
 | `memory_recorded` | Have your "first kiss" memory | Hooks Memory Book |
 | `has_item` | Carry the bonded keepsake | |
 | `time` | Be there at dusk / on a full moon | Day-time window, moon phase |
@@ -267,11 +264,10 @@ An NPC's romance quests belong to **one player**. If two players romance the sam
 - Leaving a party quest keeps the progress you contributed; rewards go to everyone present at completion, plus anyone who contributed at least one objective (config).
 
 ### 5.5 Storage and sync (technical)
-- **Per-player progress** on the player via the Fabric Data Attachment API (persistent, copied on respawn). Contains: active quests (resolved givers/locations, stage, objective counters, choices made), completed quest IDs with outcome and day, tracked quest IDs, notes, discovered places and people. **Reputation** (kingdom and settlement values, bounties, recent-change log, titles) is stored alongside it in the same attachment, as defined in the kingdoms doc section 8b.
+- **Per-player progress** on the player via the Fabric Data Attachment API (persistent, copied on respawn). Contains: active quests (resolved givers/locations, stage, objective counters, choices made), completed quest IDs with outcome and day, tracked quest IDs, notes, discovered places and people. Reputation is stored and synced by the reputation system itself (kingdoms doc section 8b), not by the journal.
 - **Shared progress** (couple/party/server scopes) in a world-level saved data file keyed by a group ID; each member's player data holds only the group ID.
 - **Network:** custom payloads via Fabric Networking.
   - `JournalSyncS2C`: full snapshot on join and on dimension change.
-  - `ReputationUpdateS2C`: small delta for one kingdom/settlement, so the Standing tab and toasts update instantly.
   - `QuestUpdateS2C`: small delta (one quest's stage/counters) whenever something changes, so the HUD tracker updates instantly.
   - `JournalActionC2S`: track/untrack, abandon, choose, invite, accept, notes. Validated server-side.
   - Quest *definitions* are sent once on join (`QuestDefinitionsS2C`), so clients on a server with custom quest packs see the right text without installing anything extra.
@@ -289,8 +285,6 @@ An NPC's romance quests belong to **one player**. If two players romance the sam
   "party.reward_contributors": true,
   "romance.enabled": true,
   "romance.exclusive_npcs": true,
-  "reputation.showNumbers": true,
-  "reputation.shareWithPartner": true,
   "ai_quests.enabled": false
 }
 ```
@@ -476,15 +470,15 @@ Objective and reward types are **registries**, so the romance, baking, Hunters a
 **0.7.0 MVP (makes quests playable):**
 1. Quest data format + loader + validation, objective types `talk_to`, `deliver`, `collect`, `kill`, `go_to`, `choice`.
 2. Per-player progress, save/load, sync payloads.
-3. Quest Journal item + keybind + Quests and Done tabs, and a first Standing tab (Free villages and Hunters, fed by quest reputation rewards).
+3. Quest Journal item + keybind + Quests and Done tabs. Quest `reputation` rewards feed the separate reputation screen.
 4. HUD tracker + toasts.
 5. Two or three hand-written test quests (a baking order, a fetch errand, a short story chain).
 
 **0.8.0 (romance):** Hearts tab, `relationship_stage` / `memory_recorded` / `time` / `interact` objectives, affection/memory rewards, quests 7.1, 7.3, 7.9.
 
-**0.9–0.10 (settlements, kingdoms):** People and Places tabs, role/settlement selectors, kingdoms and towns in the Standing tab (floors, bounties, titles), notice boards, Hunter contracts.
+**0.9–0.10 (settlements, kingdoms):** People and Places tabs, role/settlement selectors, links from Places and quest pages to the reputation screen, notice boards, Hunter contracts.
 
-**0.11 (multiplayer & AI):** couple/party/server scopes, invites, votes, partner-shared Standing, AI-generated quests.
+**0.11 (multiplayer & AI):** couple/party/server scopes, invites, votes, AI-generated quests.
 
 Single-player still goes through the server code path from the first version, so multiplayer later is an extension, not a rewrite.
 
