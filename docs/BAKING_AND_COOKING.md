@@ -233,7 +233,7 @@ Never spoils: flour, sugar, salt, honey, hardtack, Hunter's jerky, phoenix ember
 
 ## 7. Implementation notes (for coding in 0.3.0)
 
-- **Freshness data component** `my_girlfriends_mods:freshness` stores `created_at` (world game time) and
+- **Freshness data component** `my_girlfriends_mod:freshness` stores `created_at` (world game time) and
   `shelf_life` (ticks). Freshness is worked out when needed (tooltip, eating, merging stacks) from the
   current game time. Nothing ticks per item, so a full chest of cookies costs no performance.
 - **Storage changes:** when an icebox or cupboard takes an item in or gives one out, it moves the
