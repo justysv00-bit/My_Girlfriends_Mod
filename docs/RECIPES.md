@@ -24,10 +24,10 @@ B B B
 ```
 Works like a smoker for now: put Cupcake Batter on top and fuel underneath. Hoppers work too.
 
-**Icebox** (shaped, crafting table). `P` = any planks, `I` = iron ingot
+**Icebox** (shaped, crafting table). `P` = any planks, `I` = iron ingot, `C` = chest
 ```
 P I P
-P . P
+P C P
 P P P
 ```
 27-slot food storage. **Right-click it with ice** to keep it cold (it turns frosty):

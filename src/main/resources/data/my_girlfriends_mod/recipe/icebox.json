@@ -3,11 +3,12 @@
   "category": "misc",
   "key": {
     "P": "#minecraft:planks",
-    "I": "minecraft:iron_ingot"
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:chest"
   },
   "pattern": [
     "PIP",
-    "P P",
+    "PCP",
     "PPP"
   ],
   "result": {
