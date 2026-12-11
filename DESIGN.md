@@ -19,8 +19,8 @@ into a modpack and run on a multiplayer server.
 | Mod name / ID | My Girlfriend's Mod / `my_girlfriends_mod` |
 | Package | `com.justys.mygirlfriendsmod`, main class `MyGirlfriendsMod.java` |
 | gradle.properties | `mod_version=0.0.1`, `maven_group=com.justys.mygirlfriendsmod`, `archives_base_name=my_girlfriends_mod` |
-| Version control | Private GitHub repo `My_Girlfriends_Mods` (surprise-friendly) |
-| Suggested folder | `C:\MinecraftModding\My_Girlfriends_Mods\` |
+| Version control | Private GitHub repo `My_Girlfriends_Mod` (surprise-friendly) |
+| Suggested folder | `C:\MinecraftModding\My_Girlfriends_Mod\` |
 
 ## Her original wishlist (the confirmed core)
 - Guns
