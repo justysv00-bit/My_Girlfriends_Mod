@@ -15,24 +15,20 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 /**
  * Line mining: press the "Toggle line mining" key (Left Ctrl by default) to turn it on or off.
- * While it's on, every block you mine with a pickaxe also mines the blocks straight behind it,
- * in the direction you're looking. Better pickaxes dig a longer line.
+ * While it's on, every block you mine with a pickaxe, shovel, axe or hoe also mines the blocks
+ * straight behind it that the same tool is meant for, in the direction you're looking.
+ * Better tools dig a longer line.
  *
  * <p>The on/off state lives on the server (the key just sends a "toggle" packet), and every
  * block is broken with {@link BulkBreak}, the normal break path, so it's multiplayer-safe.
@@ -40,16 +36,8 @@ import java.util.UUID;
 public final class LineMiner {
 	private LineMiner() {}
 
-	/** Extra blocks mined behind the first one, per pickaxe. Pickaxes from other mods get {@link #DEFAULT_LENGTH}. */
-	private static final Map<Item, Integer> LENGTHS = Map.of(
-			Items.WOODEN_PICKAXE, 1,
-			Items.STONE_PICKAXE, 2,
-			Items.COPPER_PICKAXE, 3,
-			Items.GOLDEN_PICKAXE, 3,
-			Items.IRON_PICKAXE, 4,
-			Items.DIAMOND_PICKAXE, 6,
-			Items.NETHERITE_PICKAXE, 8);
-	public static final int DEFAULT_LENGTH = 2;
+	/** Extra blocks mined behind the first one, by tool tier (index = {@link MiningTool#tier}). */
+	private static final int[] LENGTHS = {0, 1, 2, 3, 4, 6, 8};
 
 	/** Players who have line mining turned on. Cleared when they log out. */
 	private static final Set<UUID> ENABLED = new HashSet<>();
@@ -79,8 +67,8 @@ public final class LineMiner {
 		});
 	}
 
-	public static int lengthFor(ItemStack pickaxe) {
-		return LENGTHS.getOrDefault(pickaxe.getItem(), DEFAULT_LENGTH);
+	public static int lengthFor(ItemStack tool) {
+		return LENGTHS[MiningTool.tier(tool)];
 	}
 
 	private static void toggle(ServerPlayer player) {
@@ -91,7 +79,7 @@ public final class LineMiner {
 		} else {
 			ENABLED.add(id);
 			ItemStack held = player.getMainHandItem();
-			MutableComponent text = held.is(ItemTags.PICKAXES)
+			MutableComponent text = MiningTool.of(held) != null
 					? Component.translatable("message.my_girlfriends_mod.line_mining.on_length", lengthFor(held) + 1)
 					: Component.translatable("message.my_girlfriends_mod.line_mining.on");
 			player.sendOverlayMessage(text.withStyle(ChatFormatting.GOLD));
@@ -102,30 +90,31 @@ public final class LineMiner {
 		if (BulkBreak.isBreaking()) return;
 		if (!ENABLED.contains(player.getUUID())) return;
 		if (player.isCreative() || player.isSpectator()) return;
-		// Shift is for vein mining, so line mining stays out of its way.
+		// Shift is for vein mining and tree felling, so line mining stays out of their way.
 		if (player.isShiftKeyDown()) return;
-		ItemStack pickaxe = player.getMainHandItem();
-		if (!BulkBreak.canKeepUsing(pickaxe, ItemTags.PICKAXES)) return;
-		if (!canLineMine(level, origin, state, player)) return;
+		ItemStack held = player.getMainHandItem();
+		MiningTool tool = MiningTool.of(held);
+		if (tool == null || !BulkBreak.canKeepUsing(held, tool.items)) return;
+		if (!canLineMine(level, origin, state, player, tool)) return;
 
 		// Straight ahead: the way you're looking (up and down count too).
 		Direction ahead = player.getNearestViewDirection();
 		List<BlockPos> line = new ArrayList<>();
 		BlockPos next = origin;
-		for (int i = 0; i < lengthFor(pickaxe); i++) {
+		for (int i = 0; i < lengthFor(held); i++) {
 			next = next.relative(ahead);
-			// Stop at the first air gap, liquid, or block a pickaxe can't mine.
-			if (!canLineMine(level, next, level.getBlockState(next), player)) break;
+			// Stop at the first air gap, liquid, or block this tool isn't meant for.
+			if (!canLineMine(level, next, level.getBlockState(next), player, tool)) break;
 			line.add(next);
 		}
 		if (line.isEmpty()) return;
 
-		BulkBreak.breakAll(level, player, line, s -> s.is(BlockTags.MINEABLE_WITH_PICKAXE), ItemTags.PICKAXES, origin);
+		BulkBreak.breakAll(level, player, line, tool::isFor, tool.items, origin);
 	}
 
-	/** Pickaxe blocks this pickaxe can actually harvest. Never unbreakable blocks like bedrock. */
-	private static boolean canLineMine(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
-		return state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+	/** Blocks this tool is meant for and can harvest. Never unbreakable blocks like bedrock. */
+	private static boolean canLineMine(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player, MiningTool tool) {
+		return tool.isFor(state)
 				&& state.getDestroySpeed(level, pos) >= 0
 				&& player.hasCorrectToolForDrops(state);
 	}

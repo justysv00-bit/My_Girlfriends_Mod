@@ -5,8 +5,8 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -19,8 +19,13 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 /**
- * Vein mining: hold Shift and mine an ore with a pickaxe, and every touching ore of the same
- * kind comes out too. Iron and deepslate iron count as the same vein.
+ * Vein mining: hold Shift and mine with a pickaxe, shovel or hoe, and every touching block of
+ * the same kind comes out too.
+ * <ul>
+ *   <li>Pickaxe: ores only. Iron and deepslate iron count as the same vein.</li>
+ *   <li>Shovel / hoe: the same block, if it's one that tool is meant for (gravel, sand, clay, leaves...).</li>
+ *   <li>Axe: handled by tree felling instead.</li>
+ * </ul>
  *
  * <p>Runs on the server only. Ores are broken with {@link BulkBreak}, the normal break path,
  * so the pickaxe's tier still matters (a stone pickaxe gets nothing from diamond ore),
@@ -29,7 +34,7 @@ import java.util.function.Predicate;
 public final class VeinMiner {
 	private VeinMiner() {}
 
-	/** Most ores one break will mine. A big vanilla vein is about 20. */
+	/** Most blocks one break will mine. A big vanilla ore vein is about 20. */
 	public static final int MAX_ORES = 64;
 	/** How far (in blocks, any direction) from the first ore we follow the vein. */
 	public static final int MAX_REACH = 8;
@@ -57,20 +62,39 @@ public final class VeinMiner {
 
 	private static void onBlockBroken(ServerLevel level, ServerPlayer player, BlockPos origin, BlockState state) {
 		if (BulkBreak.isBreaking()) return;
-		if (!state.is(ConventionalBlockTags.ORES)) return;
 		if (!player.isShiftKeyDown() || player.isCreative() || player.isSpectator()) return;
-		if (!BulkBreak.canKeepUsing(player.getMainHandItem(), ItemTags.PICKAXES)) return;
-		// Only chain if this pickaxe could actually harvest the ore; otherwise we'd just destroy the vein.
+		ItemStack held = player.getMainHandItem();
+		MiningTool tool = MiningTool.of(held);
+		if (tool == null || !BulkBreak.canKeepUsing(held, tool.items)) return;
+
+		Predicate<BlockState> sameVein;
+		switch (tool) {
+			// Pickaxe: ores only, never stone, so it can't dig out whole caves.
+			case PICKAXE -> {
+				if (!state.is(ConventionalBlockTags.ORES)) return;
+				sameVein = sameOre(state);
+			}
+			// Shovel and hoe: the same block, if the tool is meant for it (a gravel or clay patch, a leaf canopy).
+			case SHOVEL, HOE -> {
+				if (!tool.isFor(state)) return;
+				Block block = state.getBlock();
+				sameVein = s -> s.is(block);
+			}
+			// Axe + Shift is tree felling.
+			default -> {
+				return;
+			}
+		}
+		// Only chain if this tool could actually harvest the block; otherwise we'd just destroy the vein.
 		if (!player.hasCorrectToolForDrops(state)) return;
 
-		Predicate<BlockState> sameVein = sameVein(state);
-		List<BlockPos> ores = findVein(level, origin, sameVein);
-		if (ores.isEmpty()) return;
+		List<BlockPos> blocks = findVein(level, origin, sameVein);
+		if (blocks.isEmpty()) return;
 
-		BulkBreak.breakAll(level, player, ores, sameVein, ItemTags.PICKAXES, origin);
+		BulkBreak.breakAll(level, player, blocks, sameVein, tool.items, origin);
 	}
 
-	private static Predicate<BlockState> sameVein(BlockState state) {
+	private static Predicate<BlockState> sameOre(BlockState state) {
 		for (TagKey<Block> family : FAMILIES) {
 			if (state.is(family)) return s -> s.is(family);
 		}
