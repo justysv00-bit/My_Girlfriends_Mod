@@ -7,6 +7,7 @@ import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
 import com.justys.mygirlfriendsmod.item.ModItems;
+import com.justys.mygirlfriendsmod.tree.TreeFeller;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -35,6 +36,9 @@ public class MyGirlfriendsMod implements ModInitializer {
 		// Food spoilage (0.3.0)
 		Freshness.initialize();
 		SpoilageTicker.initialize();
+
+		// Tree felling: break the bottom log with an axe to cut down the whole tree
+		TreeFeller.initialize();
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */
