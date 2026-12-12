@@ -13,5 +13,6 @@ public class MyGirlfriendsModClient implements ClientModInitializer {
 		MyGirlfriendsMod.LOGGER.info("My Girlfriend's Mod client is loading!");
 		FreshnessTooltip.initialize();
 		BackpackKey.initialize();
+		LineMiningKey.initialize();
 	}
 }
