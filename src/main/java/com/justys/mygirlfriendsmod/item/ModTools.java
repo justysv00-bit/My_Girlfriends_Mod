@@ -9,7 +9,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ToolMaterial;
 
 /**
@@ -56,10 +55,12 @@ public final class ModTools {
 		return register(name, Item::new, settings.pickaxe(heavy(material), 3.0f, -3.2f));
 	}
 
-	/** A shovel (so right-click still makes paths) with a heavier hit and slower swing (vanilla is 1.5 / -3.0). */
+	/**
+	 * A shovel with a heavier hit and slower swing (vanilla is 1.5 / -3.0). Minecraft 26.4 has no
+	 * ShovelItem class any more: shovel() adds the component that lets right-click make paths.
+	 */
 	private static Item excavator(String name, ToolMaterial material, Item.Properties settings) {
-		ToolMaterial heavy = heavy(material);
-		return register(name, props -> new ShovelItem(heavy, 2.5f, -3.2f, props), settings);
+		return register(name, Item::new, settings.shovel(heavy(material), 2.5f, -3.2f));
 	}
 
 	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties settings) {
