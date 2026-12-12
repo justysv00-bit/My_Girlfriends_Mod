@@ -2,6 +2,7 @@ package com.justys.mygirlfriendsmod;
 
 import com.justys.mygirlfriendsmod.block.ModBlocks;
 import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
+import com.justys.mygirlfriendsmod.villager.ModVillagers;
 import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
@@ -30,6 +31,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModItems.initialize();
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
+		ModVillagers.initialize(); // Baker villager, needs the oven
 		ModCreativeTabs.initialize();
 
 		// Food spoilage (0.3.0)

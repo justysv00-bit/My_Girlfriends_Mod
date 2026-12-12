@@ -84,6 +84,11 @@ Any egg works (white, brown or blue).
 The oven bakes as fast as a smoker. In 0.3.0 it gets its own baking recipes, temperature and doneness.
 Vanilla Cupcake restores 5 hunger (same as bread) with a little more saturation.
 
+## Baker villager
+Place an **Oven** near a villager with no job and they become a **Baker**. Bakers sell flour, dough,
+butter, cupcakes, kitchen tools and kitchen blocks for emeralds, and buy flour, eggs, sugar, butter,
+cocoa, honey and cupcakes back. Full trade list in `BAKER_VILLAGER.md`.
+
 ## From wheat to cupcakes (shopping list for 4 cupcakes)
 2 wheat → 2 flour (1 for batter, keep 1), 1 sugar cane, 1 egg, 2 milk buckets (1 for butter, 1 for batter).
 

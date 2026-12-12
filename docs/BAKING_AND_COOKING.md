@@ -138,7 +138,8 @@ Night Vision; Honey sticky buns give Regeneration I for 5 s). These are kept sma
 sweet for gifts and shared kitchens on the server.
 
 **Baking skill (later, 0.7.0+):** baking perfect items gives baker XP. Higher levels widen the perfect
-window a little and unlock recipe cards from town bakers.
+window a little and unlock recipe cards from town bakers. Until settlements exist, the **Baker villager** (`BAKER_VILLAGER.md`) is where you buy
+ingredients and sell your baking.
 
 ---
 
@@ -285,6 +286,10 @@ counters, cutting board. The cupcake recipe moves to the oven.
 **0.3.0, the real cooking system:** oven temperature, preheating, doneness and quality, proofing,
 sourdough starter, cooling and chilling, freshness and spoilage with the icebox and cupboard multipliers,
 stove/pot/pan, and baked goods 2 to 22.
+
+**Baker villager (0.3.0, issue #41):** the oven is a villager job site. Bakers trade emeralds for
+MGM ingredients, cupcakes, tools and kitchen blocks, and buy ingredients back. See `BAKER_VILLAGER.md`.
+New baked goods get added to their trades as they're made. Village bakeries come with settlements (0.9.0).
 
 **0.5.0:** wildlife dishes. **0.6.0:** mythological beast dishes. **0.8.0 and later:** crimson velvet
 cake, full moon pies, wedding cake, faction cuisine, vampire and werewolf diet rules, baking skill.
