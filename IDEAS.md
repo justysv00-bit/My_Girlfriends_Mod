@@ -30,6 +30,10 @@ Justys and Emilie move ideas between the sections below.
 - Twilight/Vampire Diaries/Vampire Knights -style vampires and werewolves - handsome and romanceable (Emilie)
 - Baking - new foods, oven, fridge, cupboards and baking tools (Emilie)
 - Multiplayer romance - players can date, marry and share homes (Justys)
+- Backpacks - tiered backpacks for extra inventory, upgraded with better materials (Justys)
+- Tree felling - hold Shift and break the bottom log with an axe and the whole tree comes down (Justys)
+- Vein mining - hold Shift and mine an ore with a pickaxe (or a patch with a shovel or hoe) to mine the whole vein (Justys)
+- Line mining - press Ctrl to toggle; any mining tool mines a straight line ahead, longer with better tools (Justys)
 
 ## 🤔 Maybe later
 *Good ideas that aren't a priority yet.*

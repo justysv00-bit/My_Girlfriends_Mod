@@ -1,13 +1,18 @@
 package com.justys.mygirlfriendsmod;
 
+import com.justys.mygirlfriendsmod.backpack.OpenBackpackPayload;
 import com.justys.mygirlfriendsmod.block.ModBlocks;
 import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
+import com.justys.mygirlfriendsmod.villager.ModVillagers;
 import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
 import com.justys.mygirlfriendsmod.item.ModTools;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
+import com.justys.mygirlfriendsmod.harvest.LineMiner;
+import com.justys.mygirlfriendsmod.harvest.VeinMiner;
 import com.justys.mygirlfriendsmod.item.ModItems;
+import com.justys.mygirlfriendsmod.tree.TreeFeller;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -32,11 +37,21 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModTools.initialize(); // hammers and excavators (3x3 mining)
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
+		ModVillagers.initialize(); // Baker villager, needs the oven
 		ModCreativeTabs.initialize();
 
 		// Food spoilage (0.3.0)
 		Freshness.initialize();
 		SpoilageTicker.initialize();
+
+		// Backpack slot: the "Open backpack" key sends this packet
+		OpenBackpackPayload.initialize();
+
+		// Hold Shift: axe fells the whole tree, pickaxe mines the whole ore vein
+		TreeFeller.initialize();
+		VeinMiner.initialize();
+		LineMiner.initialize(); // Ctrl toggles straight-line mining with a pickaxe
+		LOGGER.info("Tree felling and vein mining are on (hold Shift); line mining toggles with Ctrl");
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */

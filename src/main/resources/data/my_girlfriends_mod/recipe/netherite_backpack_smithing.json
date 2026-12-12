@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "my_girlfriends_mod:diamond_backpack",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "my_girlfriends_mod:netherite_backpack"
+  }
+}
