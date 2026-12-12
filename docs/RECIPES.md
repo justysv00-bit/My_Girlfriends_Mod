@@ -127,6 +127,12 @@ L C L
 L L L
 ```
 
+**Wearing a backpack:** your inventory screen has a backpack slot just above the shield slot.
+Put a backpack there (drag it in, or shift-click it) and it no longer takes up an inventory space.
+Open the backpack you're wearing with **B** (change it in Options > Controls > Inventory), or by
+right-clicking it in the backpack slot. In creative mode the slot is hidden (the creative screen has
+no room for it), but B still works. You drop your worn backpack when you die, unless keepInventory is on.
+
 Rules (these keep it fair and dupe-free on a server):
 - Backpacks don't stack, and you can't put a backpack or shulker box inside a backpack.
 - While a backpack is open, its own slot is locked (no moving, dropping or swapping it).

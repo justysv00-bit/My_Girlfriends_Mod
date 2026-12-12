@@ -1,5 +1,6 @@
 package com.justys.mygirlfriendsmod;
 
+import com.justys.mygirlfriendsmod.backpack.OpenBackpackPayload;
 import com.justys.mygirlfriendsmod.block.ModBlocks;
 import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
 import com.justys.mygirlfriendsmod.villager.ModVillagers;
@@ -37,6 +38,9 @@ public class MyGirlfriendsMod implements ModInitializer {
 		// Food spoilage (0.3.0)
 		Freshness.initialize();
 		SpoilageTicker.initialize();
+
+		// Backpack slot: the "Open backpack" key sends this packet
+		OpenBackpackPayload.initialize();
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */

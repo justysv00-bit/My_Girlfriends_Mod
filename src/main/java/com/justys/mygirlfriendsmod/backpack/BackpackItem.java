@@ -40,19 +40,30 @@ public class BackpackItem extends Item {
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		if (level instanceof ServerLevel) {
-			ItemStack backpack = player.getItemInHand(hand);
 			// Which inventory slot the backpack is in, so the menu can lock that slot while it's open.
 			int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory().getSelectedSlot() : Inventory.SLOT_OFFHAND;
-
-			BackpackContainer contents = new BackpackContainer(backpack, tier.slots());
-			// Food inside a backpack spoils at normal speed. Its "made" time is stored on each item,
-			// so we only need to swap out anything that went off while the backpack was closed.
-			Freshness.update(contents, level.getGameTime());
-
-			player.openMenu(new SimpleMenuProvider(
-					(containerId, inventory, p) -> new BackpackMenu(containerId, inventory, contents, tier, backpack, slot),
-					backpack.getHoverName()));
+			open(player, player.getItemInHand(hand), slot);
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/**
+	 * Opens a backpack. Server only.
+	 *
+	 * @param inventorySlot where the backpack is in the player's inventory: 0-8 hotbar,
+	 *                      40 offhand, or BackpackSlot.INVENTORY_SLOT for the worn backpack
+	 */
+	public static void open(Player player, ItemStack backpack, int inventorySlot) {
+		if (!(backpack.getItem() instanceof BackpackItem item)) return;
+		BackpackTier tier = item.tier();
+
+		BackpackContainer contents = new BackpackContainer(backpack, tier.slots());
+		// Food inside a backpack spoils at normal speed. Its "made" time is stored on each item,
+		// so we only need to swap out anything that went off while the backpack was closed.
+		Freshness.update(contents, player.level().getGameTime());
+
+		player.openMenu(new SimpleMenuProvider(
+				(containerId, inventory, p) -> new BackpackMenu(containerId, inventory, contents, tier, backpack, inventorySlot),
+				backpack.getHoverName()));
 	}
 }
