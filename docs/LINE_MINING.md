@@ -26,6 +26,7 @@ Same for every tool type.
 | Rule | Why |
 |---|---|
 | Mining tools only; a hand, sword or anything else mines one block | Tools do the digging |
+| Hammers and excavators don't line mine | They already dig 3x3 ([area mining](AREA_MINING.md)) |
 | Left Ctrl only toggles while you hold a mining tool | Left Ctrl is also vanilla's sprint key. Rebind it in Options > Controls > Gameplay > "Toggle Line Mining" |
 | Direction is where you look, including straight up or down | "Straight ahead of you" |
 | Stops at the first air gap, liquid, or block the tool isn't meant for or can't harvest | Never digs through caves into the unknown, never breaks bedrock |

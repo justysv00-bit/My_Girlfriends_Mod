@@ -1,6 +1,7 @@
 package com.justys.mygirlfriendsmod.mining;
 
 import com.justys.mygirlfriendsmod.MyGirlfriendsMod;
+import com.justys.mygirlfriendsmod.harvest.BulkBreak;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -28,9 +29,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * the normal break path, so durability (1 per block), Unbreaking, Fortune, Silk Touch, hunger,
  * stats, XP and land-claim mods all apply per block. Spawn protection is checked here too.
  *
- * <p>Works next to tree felling and vein mining (PR 37): those only run while sneaking, and
- * this only runs while not sneaking, so they never chain into each other. It also has its own
- * re-entry guard.
+ * <p>Works next to the other harvest features without chaining into them: tree felling and vein
+ * mining only run while sneaking (this only runs while not sneaking), line mining skips hammers and
+ * excavators, and this skips blocks broken by any of them ({@link BulkBreak#isBreaking()}).
  */
 public final class AreaMiner {
 	private AreaMiner() {}
@@ -51,6 +52,11 @@ public final class AreaMiner {
 	/** True while we're breaking the extra blocks, so they don't start another 3x3. */
 	private static boolean breaking = false;
 
+	/** True while the extra 8 blocks are being broken, so other harvest features can ignore them. */
+	public static boolean isBreaking() {
+		return breaking;
+	}
+
 	public static void initialize() {
 		// The client tells the server which face it hit when it starts mining a block.
 		AttackBlockCallback.EVENT.register((player, level, hand, pos, face) -> {
@@ -68,7 +74,7 @@ public final class AreaMiner {
 	}
 
 	private static void onBlockBroken(ServerLevel level, ServerPlayer player, BlockPos center, BlockState centerState) {
-		if (breaking) return;
+		if (breaking || BulkBreak.isBreaking()) return;
 		if (player.isShiftKeyDown() || player.isSpectator()) return;
 		ItemStack tool = player.getMainHandItem();
 		if (!tool.is(MINES_3X3)) return;

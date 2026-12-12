@@ -1,6 +1,7 @@
 package com.justys.mygirlfriendsmod.harvest;
 
 import com.justys.mygirlfriendsmod.MyGirlfriendsMod;
+import com.justys.mygirlfriendsmod.mining.AreaMiner;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -87,12 +88,14 @@ public final class LineMiner {
 	}
 
 	private static void onBlockBroken(ServerLevel level, ServerPlayer player, BlockPos origin, BlockState state) {
-		if (BulkBreak.isBreaking()) return;
+		if (BulkBreak.isBreaking() || AreaMiner.isBreaking()) return;
 		if (!ENABLED.contains(player.getUUID())) return;
 		if (player.isCreative() || player.isSpectator()) return;
 		// Shift is for vein mining and tree felling, so line mining stays out of their way.
 		if (player.isShiftKeyDown()) return;
 		ItemStack held = player.getMainHandItem();
+		// Hammers and excavators already dig 3x3 (mining/AreaMiner.java), so they don't line mine too.
+		if (held.is(AreaMiner.MINES_3X3)) return;
 		MiningTool tool = MiningTool.of(held);
 		if (tool == null || !BulkBreak.canKeepUsing(held, tool.items)) return;
 		if (!canLineMine(level, origin, state, player, tool)) return;

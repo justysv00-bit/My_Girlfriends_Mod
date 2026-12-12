@@ -26,6 +26,7 @@ better enchantments at the table. Repaired with gold ingots.
   It stops before the tool would break.
 - Hammers and excavators have **4x the durability** of the normal tool, and dig at **60% speed**.
 - Works in creative too (no durability).
+- Line mining (Left Ctrl) doesn't apply to hammers and excavators, so you always get a clean 3x3, 1 deep.
 
 ## How it works (for coders)
 `mining/AreaMiner.java`, server-side only.
@@ -36,5 +37,6 @@ better enchantments at the table. Repaired with gold ingots.
   `level.mayInteract`.
 - Which tools do this is the item tag `my_girlfriends_mod:mines_3x3`. Hammers are also in
   `#minecraft:pickaxes` and excavators in `#minecraft:shovels`, so they take the normal enchantments.
-- Re-entry guard: our own extra breaks never start another 3x3. Tree felling and vein mining only run
-  while sneaking and this only runs while not sneaking, so they don't chain into each other.
+- No chaining: our own extra breaks never start another 3x3, blocks broken by `BulkBreak` (tree felling,
+  vein and line mining) never start one either, and `LineMiner` skips the `mines_3x3` tag. Tree felling and
+  vein mining only run while sneaking and this only runs while not sneaking.
