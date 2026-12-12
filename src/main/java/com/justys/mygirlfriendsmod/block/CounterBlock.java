@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -76,7 +78,7 @@ public class CounterBlock extends Block implements EntityBlock {
 					return InteractionResult.SUCCESS;
 				}
 				CounterRecipes.Roll finished = counter.roll();
-				level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.8f, 0.8f + level.getRandom().nextFloat() * 0.3f);
+				level.playSound(null, pos, SoundType.WOOL.getPlaceSound(), SoundSource.BLOCKS, 0.8f, 0.8f + level.getRandom().nextFloat() * 0.3f);
 				((ServerLevel) level).sendParticles(ParticleTypes.WHITE_ASH, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5,
 						6, 0.25, 0.02, 0.25, 0.01);
 				if (finished != null) {
@@ -97,7 +99,7 @@ public class CounterBlock extends Block implements EntityBlock {
 			if (server) {
 				counter.place(stack.copyWithCount(1));
 				stack.consume(1, player);
-				level.playSound(null, pos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 0.6f, 1.2f);
+				level.playSound(null, pos, SoundType.SLIME_BLOCK.getPlaceSound(), SoundSource.BLOCKS, 0.6f, 1.2f);
 				player.sendOverlayMessage(Component.translatable("message.my_girlfriends_mod.counter.placed"));
 			}
 			return InteractionResult.SUCCESS;
@@ -111,7 +113,7 @@ public class CounterBlock extends Block implements EntityBlock {
 				if (server && counter.addExtra(stack.copyWithCount(1))) {
 					player.sendOverlayMessage(Component.translatable("message.my_girlfriends_mod.counter.added", stack.getHoverName()));
 					stack.consume(1, player);
-					level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.6f, 1.4f);
+					level.playSound(null, pos, SoundType.SAND.getPlaceSound(), SoundSource.BLOCKS, 0.6f, 1.4f);
 				}
 				return InteractionResult.SUCCESS;
 			}
@@ -128,7 +130,7 @@ public class CounterBlock extends Block implements EntityBlock {
 		if (level instanceof ServerLevel) {
 			for (ItemStack stack : counter.takeAll()) {
 				if (!player.getInventory().add(stack)) {
-					player.drop(stack, false);
+					Containers.dropItemStack(player.level(), player.getX(), player.getY(), player.getZ(), stack);
 				}
 			}
 			level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4f, 1.2f);
