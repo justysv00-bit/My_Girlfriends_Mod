@@ -1,5 +1,6 @@
 package com.justys.mygirlfriendsmod.tree;
 
+import com.justys.mygirlfriendsmod.MyGirlfriendsMod;
 import com.justys.mygirlfriendsmod.harvest.BulkBreak;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
@@ -52,10 +53,17 @@ public final class TreeFeller {
 		if (!player.isShiftKeyDown() || player.isCreative() || player.isSpectator()) return;
 		if (!BulkBreak.canKeepUsing(player.getMainHandItem(), ItemTags.AXES)) return;
 		// Only from the bottom: if there's a log underneath, this was a log in the middle of the trunk.
-		if (level.getBlockState(stump.below()).is(BlockTags.LOGS)) return;
+		if (level.getBlockState(stump.below()).is(BlockTags.LOGS)) {
+			MyGirlfriendsMod.LOGGER.info("Tree felling: skipped at {}, there's a log below (break the bottom log)", stump);
+			return;
+		}
 
 		List<BlockPos> logs = findTree(level, stump, state.getBlock());
-		if (logs.isEmpty()) return;
+		if (logs.isEmpty()) {
+			MyGirlfriendsMod.LOGGER.info("Tree felling: skipped at {}, no natural leaves touching the logs", stump);
+			return;
+		}
+		MyGirlfriendsMod.LOGGER.info("Tree felling: {} felling {} logs at {}", player.getName().getString(), logs.size(), stump);
 
 		Block wood = state.getBlock();
 		BulkBreak.breakAll(level, player, logs, s -> s.is(wood), ItemTags.AXES, stump);

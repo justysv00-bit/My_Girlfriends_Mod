@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "group": "my_girlfriends_mod_backpack_upgrade",
+  "input": "my_girlfriends_mod:leather_backpack",
+  "material": "minecraft:iron_ingot",
+  "material_count": 8,
+  "result": {
+    "id": "my_girlfriends_mod:iron_backpack"
+  }
+}

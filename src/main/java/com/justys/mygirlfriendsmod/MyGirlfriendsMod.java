@@ -1,7 +1,9 @@
 package com.justys.mygirlfriendsmod;
 
+import com.justys.mygirlfriendsmod.backpack.OpenBackpackPayload;
 import com.justys.mygirlfriendsmod.block.ModBlocks;
 import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
+import com.justys.mygirlfriendsmod.villager.ModVillagers;
 import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
@@ -32,15 +34,20 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModItems.initialize();
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
+		ModVillagers.initialize(); // Baker villager, needs the oven
 		ModCreativeTabs.initialize();
 
 		// Food spoilage (0.3.0)
 		Freshness.initialize();
 		SpoilageTicker.initialize();
 
+		// Backpack slot: the "Open backpack" key sends this packet
+		OpenBackpackPayload.initialize();
+
 		// Hold Shift: axe fells the whole tree, pickaxe mines the whole ore vein
 		TreeFeller.initialize();
 		VeinMiner.initialize();
+		LOGGER.info("Tree felling and vein mining are on (hold Shift)");
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */

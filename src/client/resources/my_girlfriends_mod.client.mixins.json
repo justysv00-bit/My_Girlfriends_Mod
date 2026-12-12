@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "com.justys.mygirlfriendsmod.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"CreativeSlotWrapperMixin",
+		"InventoryScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
