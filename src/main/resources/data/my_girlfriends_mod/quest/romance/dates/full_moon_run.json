@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.full_moon_run.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.full_moon_run.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": "werewolf"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.full_moon_run.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "ride",
+          "type": "interact",
+          "interaction": "ride_partner",
+          "target": "giver",
+          "time": {
+            "moon": "full",
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.full_moon_run.date.ride"
+          }
+        },
+        {
+          "id": "cliff",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 600
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.full_moon_run.date.cliff"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "full_moon_run",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date",
+    "werewolf_partner"
+  ]
+}

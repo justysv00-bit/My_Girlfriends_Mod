@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.open.time_for_me.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.open.time_for_me.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "flags": [
+      "open_relationship"
+    ],
+    "trigger": "partner_feels_left_out"
+  },
+  "repeatable": {
+    "cooldown_days": 14
+  },
+  "start": "quiet",
+  "stages": {
+    "quiet": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.time_for_me.quiet"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "listen",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.time_for_me.quiet.listen"
+          }
+        },
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "favourite_place",
+            "fallback": {
+              "near": "giver",
+              "radius": 100
+            }
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.time_for_me.quiet.place"
+          }
+        },
+        {
+          "id": "day",
+          "type": "interact",
+          "interaction": "walk_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.time_for_me.quiet.day"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "time_for_me",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "open"
+  ]
+}

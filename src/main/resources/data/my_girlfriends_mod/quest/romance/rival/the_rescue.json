@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.rival.the_rescue.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.rival.the_rescue.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "faction_relation": "cross"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "rival",
+      "max_stage": "rival"
+    },
+    "flags": [
+      "rivalry_known"
+    ]
+  },
+  "start": "trouble",
+  "stages": {
+    "trouble": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.the_rescue.trouble"
+      },
+      "objectives": [
+        {
+          "id": "ravine",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 200,
+            "spawn": "my_girlfriends_mod:encounter/ambush_ravine"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.the_rescue.trouble.ravine"
+          }
+        }
+      ],
+      "next": "fight"
+    },
+    "fight": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.the_rescue.fight"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "rogues",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:rogues",
+          "count": 5,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.the_rescue.fight.rogues"
+          }
+        },
+        {
+          "id": "hold",
+          "type": "survive",
+          "seconds": 60,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.the_rescue.fight.hold"
+          }
+        }
+      ],
+      "next": "after"
+    },
+    "after": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.the_rescue.after"
+      },
+      "objectives": [
+        {
+          "id": "why",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "decent",
+              "next": "end_decent",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.the_rescue.after.why.decent"
+              }
+            },
+            {
+              "id": "mine",
+              "next": "end_banter",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.the_rescue.after.why.mine"
+              }
+            },
+            {
+              "id": "silent",
+              "next": "end_silent",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.the_rescue.after.why.silent"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.the_rescue.after.why"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_decent": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.the_rescue.ending.end_decent"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "stranger"
+        },
+        {
+          "type": "flag",
+          "flag": "respect"
+        },
+        {
+          "type": "memory",
+          "key": "the_rescue"
+        }
+      ]
+    },
+    "end_banter": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.the_rescue.ending.end_banter"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "stranger"
+        },
+        {
+          "type": "flag",
+          "flag": "respect"
+        },
+        {
+          "type": "flag",
+          "flag": "banter"
+        },
+        {
+          "type": "memory",
+          "key": "the_rescue"
+        }
+      ]
+    },
+    "end_silent": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.the_rescue.ending.end_silent"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "stranger"
+        },
+        {
+          "type": "flag",
+          "flag": "respect"
+        },
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        },
+        {
+          "type": "memory",
+          "key": "the_rescue"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "rival",
+    "cross_faction",
+    "combat"
+  ]
+}

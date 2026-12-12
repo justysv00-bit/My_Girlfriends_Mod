@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.open.meeting_each_other.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.open.meeting_each_other.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "flags": [
+      "open_relationship"
+    ],
+    "partners_min": 2
+  },
+  "start": "dinner",
+  "stages": {
+    "dinner": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.meeting_each_other.dinner"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "food",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:savoury_pies",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.meeting_each_other.dinner.food"
+          }
+        },
+        {
+          "id": "gather",
+          "type": "custom",
+          "hook": "gather_partners",
+          "location": {
+            "settlement": "player_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.meeting_each_other.dinner.gather"
+          }
+        },
+        {
+          "id": "evening",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "friends",
+              "next": "end_friends",
+              "if": {
+                "partners_compatible": true
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.meeting_each_other.dinner.evening.friends"
+              }
+            },
+            {
+              "id": "polite",
+              "next": "end_polite",
+              "if": {
+                "partners_compatible": "neutral"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.meeting_each_other.dinner.evening.polite"
+              }
+            },
+            {
+              "id": "prickly",
+              "next": "end_prickly",
+              "if": {
+                "partners_compatible": false
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.meeting_each_other.dinner.evening.prickly"
+              }
+            }
+          ],
+          "resolved_by": "game",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.meeting_each_other.dinner.evening"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_friends": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.meeting_each_other.ending.end_friends"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "partners_friends"
+        },
+        {
+          "type": "memory",
+          "key": "everyone_at_one_table",
+          "location": "here"
+        }
+      ]
+    },
+    "end_polite": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.meeting_each_other.ending.end_polite"
+      },
+      "rewards": [
+        {
+          "type": "memory",
+          "key": "everyone_at_one_table",
+          "location": "here"
+        }
+      ]
+    },
+    "end_prickly": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.meeting_each_other.ending.end_prickly"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/open/time_for_me"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "open"
+  ]
+}

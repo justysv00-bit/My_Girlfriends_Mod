@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.family.werewolf_pack.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.family.werewolf_pack.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "werewolf",
+      "archetype": [
+        "loyal_protector",
+        "wild_heart"
+      ],
+      "rank": [
+        "commoner",
+        "pack_member",
+        "knight"
+      ]
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved",
+      "max_stage": "beloved"
+    }
+  },
+  "start": "summons",
+  "stages": {
+    "summons": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.werewolf_pack.summons"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "den",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "den"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_pack.summons.den"
+          }
+        },
+        {
+          "id": "alpha",
+          "type": "talk_to",
+          "npc": {
+            "role": "alpha",
+            "of": "giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_pack.summons.alpha"
+          }
+        }
+      ],
+      "next": "trials"
+    },
+    "trials": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.werewolf_pack.trials"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "hunt",
+          "type": "custom",
+          "hook": "pack_hunt",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_pack.trials.hunt"
+          }
+        },
+        {
+          "id": "defend",
+          "type": "survive",
+          "seconds": 180,
+          "location": {
+            "settlement": "giver_home",
+            "district": "den"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_pack.trials.defend"
+          }
+        },
+        {
+          "id": "fire",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.werewolf_pack.trials.fire"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "devoted"
+    },
+    {
+      "type": "memory",
+      "key": "met_the_family"
+    },
+    {
+      "type": "reputation",
+      "faction": "werewolf",
+      "amount": 10
+    }
+  ],
+  "tags": [
+    "family",
+    "werewolf_partner"
+  ]
+}

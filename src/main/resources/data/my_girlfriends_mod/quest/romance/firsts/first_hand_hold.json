@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.firsts.first_hand_hold.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.firsts.first_hand_hold.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "not_memory": [
+      "first_hand_hold"
+    ]
+  },
+  "start": "walk",
+  "stages": {
+    "walk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.firsts.first_hand_hold.walk"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "walk",
+          "type": "interact",
+          "interaction": "walk_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_hand_hold.walk.walk"
+          }
+        },
+        {
+          "id": "hold",
+          "type": "interact",
+          "interaction": "hold_hands",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_hand_hold.walk.hold"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 5
+    },
+    {
+      "type": "memory",
+      "key": "first_hand_hold",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "first"
+  ]
+}

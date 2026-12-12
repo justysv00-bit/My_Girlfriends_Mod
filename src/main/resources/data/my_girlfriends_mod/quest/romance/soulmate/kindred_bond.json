@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.soulmate.kindred_bond.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.soulmate.kindred_bond.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "giver": {
+      "faction_relation": "same"
+    },
+    "player": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    }
+  },
+  "start": "rite",
+  "stages": {
+    "rite": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.soulmate.kindred_bond.rite"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_faction_capital",
+            "district": "rite_site"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.kindred_bond.rite.place"
+          }
+        },
+        {
+          "id": "rite",
+          "type": "interact",
+          "interaction": "bond_rite",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.kindred_bond.rite.rite"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "unlock",
+      "unlock": "kindred_bond_ability"
+    },
+    {
+      "type": "memory",
+      "key": "kindred_bond",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "soulmate",
+    "same_faction"
+  ]
+}

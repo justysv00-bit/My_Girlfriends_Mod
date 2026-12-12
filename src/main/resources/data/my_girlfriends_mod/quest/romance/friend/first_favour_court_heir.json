@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_court_heir.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_court_heir.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "court_heir"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_court_heir.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_court_heir.ask.ask"
+          }
+        }
+      ],
+      "next": "escape"
+    },
+    "escape": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_court_heir.escape"
+      },
+      "objectives": [
+        {
+          "id": "sneak",
+          "type": "escort",
+          "npc": "giver",
+          "location": {
+            "settlement": "giver_home",
+            "district": "gate"
+          },
+          "stealth": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_court_heir.escape.sneak"
+          }
+        }
+      ],
+      "next": "town"
+    },
+    "town": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_court_heir.town"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "pastry",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:pastries",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_court_heir.town.pastry"
+          }
+        },
+        {
+          "id": "walk",
+          "type": "interact",
+          "interaction": "walk_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_court_heir.town.walk"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "vampire_partner",
+    "court_heir"
+  ]
+}

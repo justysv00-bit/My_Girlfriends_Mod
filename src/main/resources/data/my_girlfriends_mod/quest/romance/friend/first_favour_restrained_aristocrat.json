@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "restrained_aristocrat"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.ask.ask"
+          }
+        }
+      ],
+      "next": "parts"
+    },
+    "parts": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.parts"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "gears",
+          "type": "collect",
+          "item": "minecraft:copper_ingot",
+          "count": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.parts.gears"
+          }
+        },
+        {
+          "id": "clock",
+          "type": "collect",
+          "item": "minecraft:clock",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.parts.clock"
+          }
+        },
+        {
+          "id": "tinker",
+          "type": "talk_to",
+          "npc": {
+            "role": "tinker",
+            "settlement": "nearest_human"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.parts.tinker"
+          }
+        }
+      ],
+      "next": "return"
+    },
+    "return": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.return"
+      },
+      "objectives": [
+        {
+          "id": "box",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:mended_music_box",
+          "count": 1,
+          "npc": "giver",
+          "time": {
+            "window": "dusk"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_restrained_aristocrat.return.box"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "vampire_partner",
+    "restrained_aristocrat"
+  ]
+}

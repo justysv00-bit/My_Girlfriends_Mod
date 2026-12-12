@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.first_date.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.first_date.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "courting"
+    },
+    "not_memory": [
+      "first_date"
+    ]
+  },
+  "start": "pick",
+  "stages": {
+    "pick": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.first_date.pick"
+      },
+      "objectives": [
+        {
+          "id": "pick",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "picnic",
+              "next": "date",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.first_date.pick.pick.picnic"
+              }
+            },
+            {
+              "id": "stars",
+              "next": "date",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.first_date.pick.pick.stars"
+              }
+            },
+            {
+              "id": "baking",
+              "next": "date",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.first_date.pick.pick.baking"
+              }
+            }
+          ],
+          "vote": "secret_each",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.first_date.pick.pick"
+          }
+        }
+      ]
+    },
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.first_date.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "together",
+          "type": "together",
+          "radius": 8,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.first_date.date.together"
+          }
+        },
+        {
+          "id": "activity",
+          "type": "interact",
+          "interaction": "chosen_date_activity",
+          "split": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.first_date.date.activity"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "partner",
+      "amount": 6
+    },
+    {
+      "type": "memory",
+      "key": "first_date",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "player_romance",
+    "date",
+    "first"
+  ]
+}

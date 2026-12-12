@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.hunter_2.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.hunter_2.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "hunter"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/hunter_1"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.hunter_2.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "target",
+          "type": "talk_to",
+          "npc": {
+            "spawned": "innocent_target"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.hunter_2.beat.target"
+          }
+        },
+        {
+          "id": "evidence",
+          "type": "custom",
+          "hook": "bestiary_evidence",
+          "target": {
+            "spawned": "innocent_target"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.hunter_2.beat.evidence"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.hunter_2.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.hunter_2.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "not_every_monster"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_2",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "human_partner",
+    "hunter"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.market_day.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.market_day.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.market_day.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "market",
+          "type": "go_to",
+          "location": {
+            "settlement": "nearest_any",
+            "district": "market"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.market_day.date.market"
+          }
+        },
+        {
+          "id": "gift",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:small_gifts",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.market_day.date.gift"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "market_day",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date"
+  ]
+}

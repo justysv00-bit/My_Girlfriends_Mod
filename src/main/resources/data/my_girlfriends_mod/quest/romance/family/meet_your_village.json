@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.family.meet_your_village.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.family.meet_your_village.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "player": {
+      "species": [
+        "human"
+      ]
+    }
+  },
+  "start": "visit",
+  "stages": {
+    "visit": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.meet_your_village.visit"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "bring",
+          "type": "escort",
+          "npc": "giver",
+          "location": {
+            "settlement": "player_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.meet_your_village.visit.bring"
+          }
+        },
+        {
+          "id": "elder",
+          "type": "talk_to",
+          "npc": {
+            "role": "elder",
+            "settlement": "player_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.meet_your_village.visit.elder"
+          }
+        },
+        {
+          "id": "win",
+          "type": "custom",
+          "hook": "village_charm",
+          "target": "giver",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.meet_your_village.visit.win"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "devoted"
+    },
+    {
+      "type": "memory",
+      "key": "met_the_family"
+    },
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "reputation",
+      "faction": "settlement",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "met_my_people"
+    }
+  ],
+  "tags": [
+    "family",
+    "human_player"
+  ]
+}

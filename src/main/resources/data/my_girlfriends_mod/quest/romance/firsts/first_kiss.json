@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.firsts.first_kiss.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.firsts.first_kiss.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting",
+      "max_stage": "courting"
+    },
+    "flags": [
+      "courtship_done"
+    ]
+  },
+  "start": "ready",
+  "stages": {
+    "ready": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.firsts.first_kiss.ready"
+      },
+      "objectives": [
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "favourite_place",
+            "fallback": {
+              "near": "giver",
+              "radius": 100
+            }
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_kiss.ready.place"
+          }
+        },
+        {
+          "id": "kiss",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_kiss",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.firsts.first_kiss.ready.kiss.yes"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_wait",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.firsts.first_kiss.ready.kiss.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_kiss.ready.kiss"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_kiss": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.firsts.first_kiss.ending.end_kiss"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_kiss",
+          "location": "here"
+        }
+      ]
+    },
+    "end_wait": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.firsts.first_kiss.ending.end_wait"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "first",
+    "consent"
+  ]
+}

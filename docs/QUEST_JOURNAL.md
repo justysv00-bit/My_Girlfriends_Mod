@@ -246,13 +246,15 @@ Like givers, locations resolve once at quest start and are saved. `spawn` places
 ### 5.3 Romance quests with an NPC, on a server
 An NPC's romance quests belong to **one player**. If two players romance the same NPC (server config `romance.exclusive_npcs`, default **on** = one partner per NPC, confirmed by Justys 11 Dec 2026), the second player sees the NPC as "taken" and can only reach Friend. With it off, each player has a private story with that NPC.
 
-**One romance at a time (no cheating), for players too.** A player can only have **one** partner at Courting or above, whether that partner is an NPC or another player:
-- While a player has a partner, "Ask to court", romantic interactions (hold hands, dates, kiss) and romance quests past Friend are locked with every other NPC and player. Friendships keep working as normal.
-- To start a new romance the player must first end the current one (a breakup talk, or the Two Suitors "switch" choice, which ends the old relationship before the new one starts). This triggers the old partner's Heartbreak, as in the romance doc.
-- The Hearts tab shows the current partner pinned at the top; everyone else's card shows "You're with Aldric" where the next step would be.
+**One romance at a time by default; more only by choice, and never in secret** (updated by Justys, 11 Dec 2026; full rules in `ROMANCE_QUESTS.md` section 3c):
+- By default a player has one partner at Courting or above, NPC or player. "Ask to court", romantic interactions and romance quests past Friend are locked with everyone else. Friendships keep working as normal.
+- A player can turn on `romance.allow_multiple` (off by default; server cap `romance.max_partners`, default 3). Then they can have more than one partner, but only once **every current partner has agreed** to an open relationship and **has been told** before someone new is courted. The lock check is `can_take_partner`.
+- **All of a player's partners must be from the same faction** (vampire kingdom, werewolf kingdom, or humans including the Hunters). A single partner can be from any faction.
+- To start a new romance without an open relationship, the player must first end the current one (a breakup talk, or the Two Suitors "switch" choice). This triggers the old partner's Heartbreak, as in the romance doc.
+- The Hearts tab pins every current partner at the top; everyone else's card shows "You're with Aldric" (or every partner's name) where the next step would be.
 
 **NPC partners are faithful too.** Once an NPC is Courting or above with a player, they are taken:
-- They politely turn down flirting, compliments, date requests and romantic gifts from anyone else ("I'm spoken for."). Ordinary gifts still count, but only toward Friend.
+- They politely turn down flirting, compliments, date requests and romantic gifts from anyone else ("I'm spoken for."), unless their player partner agreed to an open relationship. Ordinary gifts still count, but only toward Friend.
 - They never start romance events (jealousy bait, Two Suitors rival role, love letters) with another player.
 - A **Rake** NPC stops flirting with others as soon as they start Courting someone (earlier than the romance doc's "after Beloved").
 - They only become available again if the relationship ends (breakup or the Two Suitors switch), after a short cooldown.

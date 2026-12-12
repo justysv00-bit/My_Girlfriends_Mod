@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.wandering_bard_3.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.wandering_bard_3.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "wandering_bard"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/wandering_bard_2"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.wandering_bard_3.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "tavern",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "tavern"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.wandering_bard_3.beat.tavern"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.wandering_bard_3.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.wandering_bard_3.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "the_last_verse"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_3",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "human_partner",
+    "wandering_bard"
+  ]
+}

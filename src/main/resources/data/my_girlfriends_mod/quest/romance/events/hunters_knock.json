@@ -1,0 +1,171 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.hunters_knock.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.hunters_knock.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    },
+    "trigger": "hunter_patrol_near_home"
+  },
+  "start": "knock",
+  "stages": {
+    "knock": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.hunters_knock.knock"
+      },
+      "objectives": [
+        {
+          "id": "act",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "hide",
+              "next": "hide",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.hunters_knock.knock.act.hide"
+              }
+            },
+            {
+              "id": "talk",
+              "next": "end_talked",
+              "if": {
+                "reputation": {
+                  "faction": "hunters",
+                  "tier": "friendly"
+                }
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.hunters_knock.knock.act.talk"
+              }
+            },
+            {
+              "id": "fight",
+              "next": "fight",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.hunters_knock.knock.act.fight"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunters_knock.knock.act"
+          }
+        }
+      ]
+    },
+    "hide": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.hunters_knock.hide"
+      },
+      "objectives": [
+        {
+          "id": "bluff",
+          "type": "custom",
+          "hook": "hunter_search_bluff",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunters_knock.hide.bluff"
+          }
+        }
+      ],
+      "next": "end_hid"
+    },
+    "fight": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.hunters_knock.fight"
+      },
+      "objectives": [
+        {
+          "id": "hunters",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:hunters",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.hunters_knock.fight.hunters"
+          }
+        }
+      ],
+      "next": "end_fought"
+    }
+  },
+  "endings": {
+    "end_hid": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.hunters_knock.ending.end_hid"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": -5
+        },
+        {
+          "type": "memory",
+          "key": "the_hunters_knock"
+        }
+      ]
+    },
+    "end_talked": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.hunters_knock.ending.end_talked"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "the_hunters_knock"
+        }
+      ]
+    },
+    "end_fought": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.hunters_knock.ending.end_fought"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 12
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": -20
+        },
+        {
+          "type": "memory",
+          "key": "the_hunters_knock"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "hunters"
+  ]
+}

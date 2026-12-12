@@ -1,0 +1,114 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "wild_heart"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.ask.ask"
+          }
+        }
+      ],
+      "next": "herbs"
+    },
+    "herbs": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.herbs"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "herbs",
+          "type": "collect",
+          "item": "#my_girlfriends_mod:healing_herbs",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.herbs.herbs"
+          }
+        },
+        {
+          "id": "poultice",
+          "type": "craft",
+          "item": "my_girlfriends_mod:herbal_poultice",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.herbs.poultice"
+          }
+        }
+      ],
+      "next": "release"
+    },
+    "release": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.release"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "hill",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 150
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.release.hill"
+          }
+        },
+        {
+          "id": "watch",
+          "type": "together",
+          "radius": 8,
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_wild_heart.release.watch"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "werewolf_partner",
+    "wild_heart"
+  ]
+}

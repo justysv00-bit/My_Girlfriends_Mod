@@ -1,0 +1,136 @@
+"""Heartbreak, breakups, reconciliation, Cold Heart and its werewolf counterpart, and getting back together."""
+from dsl import *  # noqa: F401,F403
+
+quest("recovery/cold_heart", "romance", "Cold Heart",
+      "Vampire partner's Humanity fell too low after a loss; they've shut their feelings away. Bring them back with Memory Book keepsakes and a confession at the first date location (7.6).",
+      PARTNER, {"giver": {"species": "vampire"}, "relationship": rel("courting"), "trigger": "humanity_below_10"},
+      [S("cold", "They look at me like a stranger. \"Feelings are a weakness,\" they said. \"I've put mine away.\"",
+         [talk("talk", "Try to talk to them"),
+          has("book", "Carry your Memory Book", f"{MOD}:memory_book")], "keepsakes", mode="all"),
+       S("keepsakes", "Our memories might reach them. Every keepsake from every good day.",
+         [collect("keepsakes", "Gather keepsakes from three memories in your Memory Book", f"#{MOD}:memory_keepsakes", 3),
+          custom("retell", "Retell three shared moments to them", "memory_retelling", target="giver", count=3)], "confession", mode="all"),
+       S("confession", "One last place to try: where we had our first date.",
+         [goto("place", "Bring them to your first date location", {"memory": "first_date"}),
+          choice("words", "Say what's in your heart", [
+              opt("love", "\"I love you. I'm not going anywhere.\"", "end_back"),
+              opt("remember", "\"Remember who you are. I do.\"", "end_back"),
+              opt("hold", "Don't say anything. Just hold them.", "end_back")])], mode="all")],
+      [E("end_back", "Their eyes filled with tears. They came back to you.", [meter("humanity", 60), aff(15), mem("cold_heart_thawed", "here")])],
+      tags=["recovery", "vampire_partner"])
+
+quest("recovery/lost_to_the_moon", "romance", "Lost to the Moon",
+      "Werewolf counterpart to Cold Heart: after a loss, Rage swallows the partner and they won't shift back. Call them home before they turn rogue.",
+      PARTNER, {"giver": {"species": "werewolf"}, "relationship": rel("courting"), "trigger": "rage_locked_beast_form"},
+      [S("gone", "They've been in wolf form for three days, and they don't seem to know me.",
+         [goto("forest", "Find them in the deep forest", {"near": "giver", "radius": 600}),
+          has("book", "Carry your Memory Book", f"{MOD}:memory_book")], "call", mode="all"),
+       S("call", "Scent, voice, the things we did together. Remind them who they are.",
+         [deliver("scarf", "Offer something that smells of home", f"#{MOD}:memory_keepsakes", npc="giver"),
+          interact("howl", "Howl the way you two always did", "howl", target="giver", time={"window": "night"}),
+          custom("retell", "Talk to them about your shared memories", "memory_retelling", target="giver", count=3)], "moon", mode="all"),
+       S("moon", "The new moon is tonight, when the wolf is weakest.",
+         [interact("sit", "Sit with them until the moon sets", "sit_together", target="giver", time={"moon": "new", "window": "night"})])],
+      rewards=[meter("rage", -100), aff(15), mem("came_back_from_the_moon")],
+      tags=["recovery", "werewolf_partner"])
+
+quest("recovery/reconciliation", "romance", "Mend What I Broke",
+      "The player betrayed their partner's faction or broke a serious promise, triggering Heartbreak. Earn back trust.",
+      {"npc": "partner_or_ex"}, {"flags": ["heartbreak_by_betrayal"]},
+      [S("hurt", "I hurt them. I need to make this right, and I can't rush it.",
+         [talk("apology", "Apologise in person, without excuses"),
+          survive("space", "Give them time (a few days)", 3600)], "amends", mode="all"),
+       S("amends", "Words aren't enough. I need to make amends.",
+         [repute("rep", "Repair your standing with their faction", "giver_faction", tier="neutral"),
+          deliver("gift", "Bring a heartfelt gift", f"#{MOD}:heartfelt_gifts"),
+          goto("place", "Ask to meet somewhere that mattered to you both", {"memory": "favourite_place"})], "decision", mode="all"),
+       S("decision", "They listened. Now it's their choice.",
+         [choice("theirs", "Their answer", [
+             opt("forgive", "(They forgive you)", "end_forgiven", **{"if": {"affection_min": 40}}),
+             opt("friends", "(They need to be friends for now)", "end_friends", **{"if": {"affection_max": 39}})],
+             resolved_by="game")])],
+      [E("end_forgiven", "They forgave you.", [clear_flag("heartbreak_by_betrayal"), clear_flag("heartbreak"), aff(10), mem("forgiven")]),
+       E("end_friends", "Friends, for now. The door isn't closed.", [clear_flag("heartbreak_by_betrayal"), end_rel("paused"), to_stage("friend")])],
+      tags=["recovery", "heartbreak"])
+
+quest("recovery/breakup_talk", "romance", "The Hardest Talk",
+      "The player ends a relationship with an NPC partner (needed before a new romance unless the player's relationships are open; there's no secret cheating). Married couples separate the same way. How it's said decides whether friendship survives.",
+      PARTNER, {"relationship": rel("courting")},
+      [S("decide", "I need to end this. They deserve honesty, and to hear it from me.",
+         [goto("private", "Ask to talk somewhere private", {"near": "giver", "radius": 50}),
+          choice("how", "How do you tell them?", [
+              opt("gentle", "Gently, and take responsibility", "end_gentle"),
+              opt("honest", "Honestly, with your reasons", "end_honest"),
+              opt("blunt", "Quickly, and leave", "end_blunt"),
+              opt("change_mind", "You can't do it. Stay.", "end_stayed")])], mode="all")],
+      [E("end_gentle", "It hurt, but you both hope to be friends one day.", [end_rel("ended_kindly"), flag("ex_partner"), flag("heartbreak"), start_quest("romance/recovery/mending_fences")]),
+       E("end_honest", "They cried, then thanked you for telling the truth.", [end_rel("ended_kindly"), flag("ex_partner"), flag("heartbreak"), start_quest("romance/recovery/mending_fences")]),
+       E("end_blunt", "They won't look at you now.", [end_rel("ended_badly"), flag("ex_partner"), flag("heartbreak"), flag("bitter_rival")]),
+       E("end_stayed", "You stayed. Maybe there's something to talk about together.", [start_quest("romance/events/quarrel")])],
+      tags=["breakup", "heartbreak"])
+
+quest("recovery/mending_fences", "romance", "Mending Fences",
+      "After a breakup (or a Two Suitors switch), the heartbroken ex-partner slowly becomes a friend again.",
+      {"npc": "ex_partner"}, {"flags": ["ex_partner", "heartbreak"], "cooldown_days_since_breakup": 7},
+      [S("space", "It's been a while. They still flinch when they see me. I'll go slowly.",
+         [survive("time", "Give them space for a few more days", 2400),
+          talk("friend", "Ask a mutual friend how they're doing", npc={"relation": "friend_of_giver"})], "small", mode="all"),
+       S("small", "Small kindnesses. No pressure, no romance.",
+         [deliver("gift", "Leave a small, friendly gift", f"#{MOD}:small_gifts"),
+          talk("chat", "Have an ordinary conversation")], None, mode="all")],
+      rewards=[clear_flag("heartbreak"), to_stage("friend"), mem("mended_fences")],
+      tags=["recovery", "heartbreak"])
+
+quest("recovery/second_chance", "romance", "Second Chance",
+      "Rekindle a romance with an ex-partner, once you're both single, friends again, and enough time has passed.",
+      {"npc": "ex_partner"}, {"flags": ["ex_partner"], "not_flags": ["heartbreak", "bitter_rival"],
+                              "relationship": rel("friend", "confidant"), "player": {"can_take_partner": True},
+                              "giver": {"available": True, "same_faction_as_partners": True}, "cooldown_days_since_breakup": 30},
+      [S("again", "We've been friends for a while now. I still think about what we had.",
+         [goto("place", "Return to where you first met", {"memory": "first_meeting"}),
+          choice("ask", "Ask", [
+              opt("ask", "\"Would you give us another try?\"", "answer"),
+              opt("no", "Keep it a friendship", "end_friends")])], mode="all"),
+       S("answer", "They took a long breath.",
+         [choice("theirs", "Their answer", [
+             opt("yes", "(They say yes)", "end_yes", **{"if": {"affection_min": 45, "not_ended": "ended_badly"}}),
+             opt("not_yet", "(They aren't ready yet)", "end_not_yet", **{"if": {"any": [{"affection_max": 44}, {"ended": "ended_badly"}]}})],
+             resolved_by="game")])],
+      [E("end_yes", "A second chance. You're courting again, and your old memories are still in the book.", [clear_flag("ex_partner"), to_stage("courting"), mem("second_chance", "here")]),
+       E("end_not_yet", "Not yet. Still friends.", [aff(3)]),
+       E("end_friends", "Friends it is.", [])],
+      tags=["recovery", "second_chance"])
+
+quest("recovery/spoken_for", "romance", "Spoken For",
+      "Exclusive NPCs: the NPC the player likes is already courting another player. Friendship stays open, and a matchmaker points the player elsewhere.",
+      CANDIDATE, {"giver": {"available": False}, "relationship": rel("curious", "friend"), "player": {"can_take_partner": True}},
+      [S("taken", "\"I'm spoken for,\" they said kindly. Well. That stings.",
+         [talk("hear", "Hear them out")], "matchmaker"),
+       S("matchmaker", "The tavern keeper noticed my face and poured me something warm. \"I know someone you should meet.\"",
+         [talk("keeper", "Talk to the tavern keeper", npc={"role": "tavern_keeper", "settlement": "nearest_any"}),
+          choice("meet", "Meet who they suggest?", [
+              opt("yes", "Sure, why not", "end_introduced"),
+              opt("no", "Not right now", "end_later")])], mode="all")],
+      [E("end_introduced", "A new face, a new story.", [start_quest("romance/recovery/an_introduction")]),
+       E("end_later", "Maybe another day.", [])],
+      tags=["recovery", "multiplayer", "exclusive"])
+
+quest("recovery/an_introduction", "romance", "An Introduction",
+      "The matchmaker's introduction: meet an available romanceable NPC who suits the player's tastes.",
+      {"npc": "matchmade_candidate", "available": True, "same_faction_as_partners": True}, {"player": {"can_take_partner": True}},
+      [S("meet", "The tavern keeper says they're kind, a little shy, and have been asking about me.",
+         [goto("where", "Go where they're waiting", {"near": "giver", "radius": 50}),
+          talk("hello", "Say hello")], None, mode="all")],
+      rewards=[aff(10), to_stage("curious")],
+      tags=["recovery", "matchmaker"])
+
+quest("recovery/bake_yourself_better", "romance", "Bake Yourself Better",
+      "For a player whose partner (NPC or player) ended things: friends rally round with a cosy recovery quest. No romance, just comfort.",
+      {"role": "baker", "settlement": "player_home"}, {"player": {"heartbroken": True}},
+      [S("sad", "The baker took one look at me and pulled me into the kitchen. \"Flour. Now.\"",
+         [bake("cake", "Bake something comforting", f"#{MOD}:desserts", 3),
+          deliver("share", "Share it with three friends", f"#{MOD}:desserts", 3, npc={"relation": "player_friends", "distinct": 3})], "evening", mode="all"),
+       S("evening", "My friends stayed all evening. I laughed for the first time in days.",
+         [interact("sit", "Sit by the fire with friends", "sit_together", target={"relation": "player_friends"})])],
+      rewards=[unlock("heartbreak_recovered"), item(f"{MOD}:friendship_bracelet"), mem("friends_were_there")],
+      tags=["recovery", "heartbreak", "self_care"])

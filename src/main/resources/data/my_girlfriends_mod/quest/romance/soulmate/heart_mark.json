@@ -1,0 +1,131 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "werewolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "not_flags": [
+      "heart_mark"
+    ]
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.ask"
+      },
+      "objectives": [
+        {
+          "id": "mark",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "ceremony",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.ask.mark.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.ask.mark.no"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.ask.mark"
+          }
+        }
+      ]
+    },
+    "ceremony": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.ceremony"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "circle",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "moon_circle"
+          },
+          "time": {
+            "moon": "full",
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.ceremony.circle"
+          }
+        },
+        {
+          "id": "mark",
+          "type": "interact",
+          "interaction": "receive_mark",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.ceremony.mark"
+          }
+        }
+      ],
+      "next": "end_marked"
+    }
+  },
+  "endings": {
+    "end_marked": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.ending.end_marked"
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badge": "heart_mark",
+          "with": "giver"
+        },
+        {
+          "type": "flag",
+          "flag": "heart_mark"
+        },
+        {
+          "type": "unlock",
+          "unlock": "heart_mark"
+        },
+        {
+          "type": "memory",
+          "key": "heart_mark",
+          "location": "here"
+        }
+      ]
+    },
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.soulmate.heart_mark.ending.end_no"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "soulmate",
+    "werewolf_partner",
+    "consent"
+  ]
+}

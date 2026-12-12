@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_reluctant_alpha.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_reluctant_alpha.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "reluctant_alpha"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_reluctant_alpha.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_reluctant_alpha.ask.ask"
+          }
+        }
+      ],
+      "next": "cook"
+    },
+    "cook": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_reluctant_alpha.cook"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "pies",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:savoury_pies",
+          "count": 6,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_reluctant_alpha.cook.pies"
+          }
+        },
+        {
+          "id": "serve",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:savoury_pies",
+          "count": 6,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_reluctant_alpha.cook.serve"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "werewolf_partner",
+    "reluctant_alpha"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.long_time_no_see.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.long_time_no_see.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "friend"
+    },
+    "giver": {
+      "same_faction_as_partners": true,
+      "available": true
+    },
+    "trigger": "friend_returns_after_journey"
+  },
+  "start": "back",
+  "stages": {
+    "back": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.long_time_no_see.back"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "hello",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.long_time_no_see.back.hello"
+          }
+        },
+        {
+          "id": "gifts",
+          "type": "interact",
+          "interaction": "receive_gift",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.long_time_no_see.back.gifts"
+          }
+        }
+      ],
+      "next": "talk"
+    },
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.long_time_no_see.talk"
+      },
+      "objectives": [
+        {
+          "id": "reply",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "me_too",
+              "next": "end_more",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.long_time_no_see.talk.reply.me_too"
+              }
+            },
+            {
+              "id": "friend",
+              "next": "end_friend",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.long_time_no_see.talk.reply.friend"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.long_time_no_see.talk.reply"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_more": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.long_time_no_see.ending.end_more"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 12
+        },
+        {
+          "type": "flag",
+          "flag": "may_court"
+        },
+        {
+          "type": "memory",
+          "key": "long_time_no_see",
+          "location": "here"
+        }
+      ]
+    },
+    "end_friend": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.long_time_no_see.ending.end_friend"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "memory",
+          "key": "long_time_no_see"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "trope",
+    "reunion"
+  ]
+}

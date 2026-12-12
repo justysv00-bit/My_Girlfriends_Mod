@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "my_girlfriends_mod:vanilla_cupcake"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cookie"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "my_girlfriends_mod:gameplay/hero_of_the_village/baker_gift"
+}

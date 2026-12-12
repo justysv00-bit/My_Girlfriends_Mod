@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.anniversary.milestone.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.anniversary.milestone.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "anniversary_number_multiple_of": 5
+  },
+  "repeatable": {
+    "anniversary": "started_courting_or_wedding",
+    "every_years": 5,
+    "window_days": 7
+  },
+  "start": "party",
+  "stages": {
+    "party": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.anniversary.milestone.party"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "cake",
+          "type": "bake",
+          "item": "my_girlfriends_mod:wedding_cake",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.anniversary.milestone.party.cake"
+          }
+        },
+        {
+          "id": "guests",
+          "type": "talk_to",
+          "npc": {
+            "relation": "player_friends"
+          },
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.anniversary.milestone.party.guests"
+          }
+        },
+        {
+          "id": "dance",
+          "type": "interact",
+          "interaction": "slow_dance",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.anniversary.milestone.party.dance"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "item",
+      "item": "my_girlfriends_mod:milestone_keepsake",
+      "count": 1
+    },
+    {
+      "type": "memory",
+      "key": "milestone_anniversary",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "anniversary"
+  ]
+}

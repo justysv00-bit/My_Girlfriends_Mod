@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.firsts.first_dance.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.firsts.first_dance.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "not_memory": [
+      "first_dance"
+    ]
+  },
+  "start": "music",
+  "stages": {
+    "music": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.firsts.first_dance.music"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "music",
+          "type": "go_to",
+          "location": {
+            "near_block_tag": "#my_girlfriends_mod:music_sources",
+            "radius": 16
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_dance.music.music"
+          }
+        },
+        {
+          "id": "dance",
+          "type": "interact",
+          "interaction": "slow_dance",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.firsts.first_dance.music.dance"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 5
+    },
+    {
+      "type": "memory",
+      "key": "first_dance",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "first"
+  ]
+}

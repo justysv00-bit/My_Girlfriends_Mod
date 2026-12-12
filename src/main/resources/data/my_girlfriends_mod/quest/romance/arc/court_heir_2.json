@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.court_heir_2.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.court_heir_2.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "court_heir"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/court_heir_1"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.court_heir_2.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "steward",
+          "type": "talk_to",
+          "npc": {
+            "role": "steward",
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.court_heir_2.beat.steward"
+          }
+        },
+        {
+          "id": "negotiate",
+          "type": "custom",
+          "hook": "court_negotiation",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.court_heir_2.beat.negotiate"
+          }
+        },
+        {
+          "id": "refuse",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.court_heir_2.beat.refuse"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.court_heir_2.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.court_heir_2.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "the_arranged_match"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_2",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "vampire_partner",
+    "court_heir"
+  ]
+}

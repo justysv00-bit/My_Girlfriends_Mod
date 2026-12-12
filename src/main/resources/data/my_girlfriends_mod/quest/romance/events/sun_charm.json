@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.sun_charm.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.sun_charm.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "vampire"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "not_flags": [
+      "has_sun_charm"
+    ]
+  },
+  "start": "idea",
+  "stages": {
+    "idea": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.sun_charm.idea"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "herbalist",
+          "type": "talk_to",
+          "npc": {
+            "role": "herbalist",
+            "settlement": "nearest_human"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.sun_charm.idea.herbalist"
+          }
+        },
+        {
+          "id": "gold",
+          "type": "collect",
+          "item": "minecraft:gold_ingot",
+          "count": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.sun_charm.idea.gold"
+          }
+        },
+        {
+          "id": "sunflower",
+          "type": "collect",
+          "item": "minecraft:sunflower",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.sun_charm.idea.sunflower"
+          }
+        },
+        {
+          "id": "glow",
+          "type": "collect",
+          "item": "minecraft:glowstone_dust",
+          "count": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.sun_charm.idea.glow"
+          }
+        },
+        {
+          "id": "charm",
+          "type": "craft",
+          "item": "my_girlfriends_mod:sun_charm",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.sun_charm.idea.charm"
+          }
+        }
+      ],
+      "next": "give"
+    },
+    "give": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.sun_charm.give"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "charm",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:sun_charm",
+          "count": 1,
+          "npc": "giver",
+          "time": {
+            "window": "dawn"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.sun_charm.give.charm"
+          }
+        },
+        {
+          "id": "walk",
+          "type": "interact",
+          "interaction": "walk_together",
+          "target": "giver",
+          "time": {
+            "window": "day"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.sun_charm.give.walk"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 15
+    },
+    {
+      "type": "flag",
+      "flag": "has_sun_charm"
+    },
+    {
+      "type": "memory",
+      "key": "first_sunrise_together",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "event",
+    "vampire_partner",
+    "gift"
+  ]
+}

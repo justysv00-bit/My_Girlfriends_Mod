@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.wedding.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.wedding.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "flags": [
+      "engaged"
+    ]
+  },
+  "start": "venue",
+  "stages": {
+    "venue": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.wedding.venue"
+      },
+      "objectives": [
+        {
+          "id": "venue",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "court",
+              "next": "prep",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.wedding.venue.venue.court"
+              }
+            },
+            {
+              "id": "moon",
+              "next": "prep",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.wedding.venue.venue.moon"
+              }
+            },
+            {
+              "id": "haven",
+              "next": "prep",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.wedding.venue.venue.haven"
+              }
+            },
+            {
+              "id": "village",
+              "next": "prep",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.wedding.venue.venue.village"
+              }
+            },
+            {
+              "id": "home",
+              "next": "prep",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.wedding.venue.venue.home"
+              }
+            }
+          ],
+          "vote": "unanimous",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.wedding.venue.venue"
+          }
+        }
+      ]
+    },
+    "prep": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.wedding.prep"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "arch",
+          "type": "craft",
+          "item": "my_girlfriends_mod:wedding_arch",
+          "count": 1,
+          "shared": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.wedding.prep.arch"
+          }
+        },
+        {
+          "id": "cake",
+          "type": "bake",
+          "item": "my_girlfriends_mod:wedding_cake",
+          "count": 1,
+          "shared": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.wedding.prep.cake"
+          }
+        },
+        {
+          "id": "invite",
+          "type": "custom",
+          "hook": "wedding_invites",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.wedding.prep.invite"
+          }
+        }
+      ],
+      "next": "ceremony"
+    },
+    "ceremony": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.wedding.ceremony"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "arch",
+          "type": "together",
+          "radius": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.wedding.ceremony.arch"
+          }
+        },
+        {
+          "id": "vows",
+          "type": "interact",
+          "interaction": "say_vows",
+          "split": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.wedding.ceremony.vows"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "marriage",
+      "with": "partner"
+    },
+    {
+      "type": "clear_flag",
+      "flag": "engaged"
+    },
+    {
+      "type": "flag",
+      "flag": "married"
+    },
+    {
+      "type": "title",
+      "title": "Wed"
+    },
+    {
+      "type": "item",
+      "item": "my_girlfriends_mod:wedding_ring",
+      "count": 1
+    },
+    {
+      "type": "memory",
+      "key": "wedding",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "player_romance",
+    "marriage",
+    "wedding"
+  ]
+}

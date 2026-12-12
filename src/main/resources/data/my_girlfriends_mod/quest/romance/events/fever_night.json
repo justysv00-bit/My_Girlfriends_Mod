@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.fever_night.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.fever_night.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "village_healer"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "village_outbreak"
+  },
+  "start": "outbreak",
+  "stages": {
+    "outbreak": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.fever_night.outbreak"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "herbs",
+          "type": "collect",
+          "item": "#my_girlfriends_mod:healing_herbs",
+          "count": 6,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.fever_night.outbreak.herbs"
+          }
+        },
+        {
+          "id": "tonic",
+          "type": "craft",
+          "item": "my_girlfriends_mod:fever_tonic",
+          "count": 5,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.fever_night.outbreak.tonic"
+          }
+        },
+        {
+          "id": "give",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:fever_tonic",
+          "count": 5,
+          "npc": {
+            "relation": "sick_villagers",
+            "distinct": 5
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.fever_night.outbreak.give"
+          }
+        }
+      ],
+      "next": "dawn"
+    },
+    "dawn": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.fever_night.dawn"
+      },
+      "objectives": [
+        {
+          "id": "hold",
+          "type": "interact",
+          "interaction": "embrace",
+          "target": "giver",
+          "time": {
+            "window": "dawn"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.fever_night.dawn.hold"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "reputation",
+      "faction": "settlement",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "fever_night"
+    }
+  ],
+  "tags": [
+    "event",
+    "human_partner"
+  ]
+}

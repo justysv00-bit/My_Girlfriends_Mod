@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.guard_captain_3.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.guard_captain_3.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "guard_captain"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/guard_captain_2"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.guard_captain_3.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "trip",
+          "type": "go_to",
+          "location": {
+            "near": "player",
+            "radius": 1500
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.guard_captain_3.beat.trip"
+          }
+        },
+        {
+          "id": "relax",
+          "type": "interact",
+          "interaction": "sit_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.guard_captain_3.beat.relax"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.guard_captain_3.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.guard_captain_3.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "off_duty"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_3",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "human_partner",
+    "guard_captain"
+  ]
+}

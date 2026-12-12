@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.sparring.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.sparring.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": "human"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.sparring.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "spar",
+          "type": "custom",
+          "hook": "romance_duel",
+          "target": "giver",
+          "rules": "fair_three_hits",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.sparring.date.spar"
+          }
+        },
+        {
+          "id": "rest",
+          "type": "interact",
+          "interaction": "sit_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.sparring.date.rest"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "sparring",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date",
+    "human_partner"
+  ]
+}

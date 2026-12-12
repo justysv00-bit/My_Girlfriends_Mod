@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "loyal_protector"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting",
+      "max_stage": "courting"
+    },
+    "not_betrayed_days": 7
+  },
+  "start": "idea",
+  "stages": {
+    "idea": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.idea"
+      },
+      "objectives": [
+        {
+          "id": "site",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 500,
+            "biome_tag": "#minecraft:is_forest"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.idea.site"
+          }
+        }
+      ],
+      "next": "build"
+    },
+    "build": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.build"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "logs",
+          "type": "collect",
+          "item": "#minecraft:logs",
+          "count": 64,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.build.logs"
+          }
+        },
+        {
+          "id": "glass",
+          "type": "collect",
+          "item": "minecraft:glass",
+          "count": 8,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.build.glass"
+          }
+        },
+        {
+          "id": "build",
+          "type": "custom",
+          "hook": "build_together",
+          "target": "giver",
+          "blueprint": "my_girlfriends_mod:forest_cabin",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.build.build"
+          }
+        }
+      ],
+      "next": "fire"
+    },
+    "fire": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.fire"
+      },
+      "objectives": [
+        {
+          "id": "fire",
+          "type": "interact",
+          "interaction": "light_fire",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.fire.fire"
+          }
+        }
+      ],
+      "next": "moment"
+    },
+    "moment": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.moment"
+      },
+      "objectives": [
+        {
+          "id": "moment",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "kiss",
+              "next": "end_kiss",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.moment.moment.kiss"
+              }
+            },
+            {
+              "id": "embrace",
+              "next": "end_embrace",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.moment.moment.embrace"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.moment.moment.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.moment.moment"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_kiss": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.ending.end_kiss"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_kiss",
+          "location": "here"
+        },
+        {
+          "type": "flag",
+          "flag": "first_kiss_done"
+        }
+      ]
+    },
+    "end_embrace": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.ending.end_embrace"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_embrace",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.loyal_protector.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "courtship_done"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "courtship",
+    "werewolf_partner",
+    "loyal_protector"
+  ]
+}

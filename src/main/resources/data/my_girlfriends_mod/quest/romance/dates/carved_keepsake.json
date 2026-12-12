@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.carved_keepsake.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.carved_keepsake.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": "werewolf"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.carved_keepsake.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "sit",
+          "type": "interact",
+          "interaction": "sit_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.carved_keepsake.date.sit"
+          }
+        },
+        {
+          "id": "gift",
+          "type": "has_item",
+          "item": "my_girlfriends_mod:carved_wooden_wolf",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.carved_keepsake.date.gift"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "carved_keepsake",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date",
+    "werewolf_partner"
+  ]
+}

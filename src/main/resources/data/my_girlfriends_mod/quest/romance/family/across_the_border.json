@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.family.across_the_border.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.family.across_the_border.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "faction_relation": "cross",
+      "not_archetype": [
+        "hunter"
+      ]
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved",
+      "max_stage": "beloved"
+    }
+  },
+  "start": "cold",
+  "stages": {
+    "cold": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.across_the_border.cold"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "home",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.across_the_border.cold.home"
+          }
+        },
+        {
+          "id": "eldest",
+          "type": "talk_to",
+          "npc": {
+            "role": "family_head",
+            "of": "giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.across_the_border.cold.eldest"
+          }
+        }
+      ],
+      "next": "proof"
+    },
+    "proof": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.across_the_border.proof"
+      },
+      "objectives": [
+        {
+          "id": "how",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "oath",
+              "next": "oath",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.family.across_the_border.proof.how.oath"
+              }
+            },
+            {
+              "id": "deed",
+              "next": "deed",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.family.across_the_border.proof.how.deed"
+              }
+            },
+            {
+              "id": "title",
+              "next": "end_accepted",
+              "if": {
+                "title": "Peacemaker"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.family.across_the_border.proof.how.title"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.across_the_border.proof.how"
+          }
+        }
+      ]
+    },
+    "oath": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.across_the_border.oath"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "stone",
+          "type": "go_to",
+          "location": {
+            "structure": "#my_girlfriends_mod:border_watchtowers",
+            "nearest": true
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.across_the_border.oath.stone"
+          }
+        },
+        {
+          "id": "oath",
+          "type": "custom",
+          "hook": "peace_oath",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.across_the_border.oath.oath"
+          }
+        }
+      ],
+      "next": "end_accepted"
+    },
+    "deed": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.family.across_the_border.deed"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "raid",
+          "type": "survive",
+          "seconds": 240,
+          "location": {
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.across_the_border.deed.raid"
+          }
+        },
+        {
+          "id": "raiders",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:raiders",
+          "count": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.family.across_the_border.deed.raiders"
+          }
+        }
+      ],
+      "next": "end_accepted"
+    }
+  },
+  "endings": {
+    "end_accepted": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.family.across_the_border.ending.end_accepted"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "devoted"
+        },
+        {
+          "type": "memory",
+          "key": "met_the_family"
+        },
+        {
+          "type": "flag",
+          "flag": "star_crossed"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "family",
+    "cross_faction"
+  ]
+}

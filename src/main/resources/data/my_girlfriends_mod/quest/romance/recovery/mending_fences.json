@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.recovery.mending_fences.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.recovery.mending_fences.summary"
+  },
+  "giver": {
+    "npc": "ex_partner"
+  },
+  "requires": {
+    "flags": [
+      "ex_partner",
+      "heartbreak"
+    ],
+    "cooldown_days_since_breakup": 7
+  },
+  "start": "space",
+  "stages": {
+    "space": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.mending_fences.space"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "time",
+          "type": "survive",
+          "seconds": 2400,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.mending_fences.space.time"
+          }
+        },
+        {
+          "id": "friend",
+          "type": "talk_to",
+          "npc": {
+            "relation": "friend_of_giver"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.mending_fences.space.friend"
+          }
+        }
+      ],
+      "next": "small"
+    },
+    "small": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.mending_fences.small"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "gift",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:small_gifts",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.mending_fences.small.gift"
+          }
+        },
+        {
+          "id": "chat",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.mending_fences.small.chat"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "clear_flag",
+      "flag": "heartbreak"
+    },
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "mended_fences"
+    }
+  ],
+  "tags": [
+    "recovery",
+    "heartbreak"
+  ]
+}

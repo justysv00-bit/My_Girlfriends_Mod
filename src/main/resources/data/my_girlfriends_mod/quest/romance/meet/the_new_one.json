@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.meet.the_new_one.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.meet.the_new_one.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "player": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ],
+      "max_species_level": 5
+    },
+    "giver": {
+      "faction_relation": "same"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "stranger",
+      "max_stage": "curious"
+    }
+  },
+  "start": "noticed",
+  "stages": {
+    "noticed": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.the_new_one.noticed"
+      },
+      "objectives": [
+        {
+          "id": "offer",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.the_new_one.noticed.offer"
+          }
+        }
+      ],
+      "next": "lesson"
+    },
+    "lesson": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.the_new_one.lesson"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "lesson",
+          "type": "custom",
+          "hook": "species_control_lesson",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.the_new_one.lesson.lesson"
+          }
+        },
+        {
+          "id": "thanks",
+          "type": "interact",
+          "interaction": "compliment",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.the_new_one.lesson.thanks"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.the_new_one.end"
+      },
+      "objectives": [
+        {
+          "id": "reply",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_yes",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.the_new_one.end.reply.yes"
+              }
+            },
+            {
+              "id": "tease",
+              "next": "end_tease",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.the_new_one.end.reply.tease"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.the_new_one.end.reply"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.the_new_one.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "flag",
+          "flag": "mentor"
+        }
+      ]
+    },
+    "end_tease": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.the_new_one.ending.end_tease"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "flag",
+          "flag": "mentor"
+        },
+        {
+          "type": "flag",
+          "flag": "banter"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "curious"
+    }
+  ],
+  "tags": [
+    "meet",
+    "fledgling",
+    "same_faction"
+  ]
+}

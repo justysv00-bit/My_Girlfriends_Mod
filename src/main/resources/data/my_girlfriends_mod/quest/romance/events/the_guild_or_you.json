@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "hunter"
+    },
+    "player": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "start": "order",
+  "stages": {
+    "order": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.order"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "contract",
+          "type": "has_item",
+          "item": "my_girlfriends_mod:contract_with_your_name",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.order.contract"
+          }
+        },
+        {
+          "id": "plan",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "fight_it",
+              "next": "prove",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.order.plan.fight_it"
+              }
+            },
+            {
+              "id": "leave",
+              "next": "end_left",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.order.plan.leave"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.order.plan"
+          }
+        }
+      ]
+    },
+    "prove": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.prove"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "evidence",
+          "type": "custom",
+          "hook": "bestiary_evidence",
+          "target": "player",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.prove.evidence"
+          }
+        },
+        {
+          "id": "captain",
+          "type": "talk_to",
+          "npc": {
+            "role": "hunter_captain",
+            "settlement": "nearest_hunter_lodge"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.prove.captain"
+          }
+        }
+      ],
+      "next": "end_cleared"
+    }
+  },
+  "endings": {
+    "end_cleared": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.ending.end_cleared"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "the_guild_or_you"
+        }
+      ]
+    },
+    "end_left": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.the_guild_or_you.ending.end_left"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 15
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": -20
+        },
+        {
+          "type": "flag",
+          "flag": "partner_left_guild"
+        },
+        {
+          "type": "memory",
+          "key": "the_guild_or_you"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "human_partner",
+    "hunters",
+    "cross_faction"
+  ]
+}

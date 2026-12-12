@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.snow_day.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.snow_day.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.snow_day.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "snow",
+          "type": "go_to",
+          "location": {
+            "near": "player",
+            "radius": 600,
+            "biome_tag": "#minecraft:spawns_snow_foxes"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.snow_day.date.snow"
+          }
+        },
+        {
+          "id": "snowball",
+          "type": "interact",
+          "interaction": "throw_snowball",
+          "target": "giver",
+          "count": 5,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.snow_day.date.snowball"
+          }
+        },
+        {
+          "id": "warm",
+          "type": "interact",
+          "interaction": "embrace",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.snow_day.date.warm"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "snowball_fight",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date"
+  ]
+}

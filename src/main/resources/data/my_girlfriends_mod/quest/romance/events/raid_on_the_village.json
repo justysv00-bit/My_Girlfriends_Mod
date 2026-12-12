@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.raid_on_the_village.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.raid_on_the_village.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "guard_captain"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "village_raid"
+  },
+  "start": "raid",
+  "stages": {
+    "raid": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.raid_on_the_village.raid"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "gate",
+          "type": "survive",
+          "seconds": 240,
+          "location": {
+            "settlement": "giver_home",
+            "district": "gate"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.raid_on_the_village.raid.gate"
+          }
+        },
+        {
+          "id": "raiders",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:raiders",
+          "count": 8,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.raid_on_the_village.raid.raiders"
+          }
+        },
+        {
+          "id": "side",
+          "type": "together",
+          "radius": 10,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.raid_on_the_village.raid.side"
+          }
+        }
+      ],
+      "next": "after"
+    },
+    "after": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.raid_on_the_village.after"
+      },
+      "objectives": [
+        {
+          "id": "tend",
+          "type": "interact",
+          "interaction": "tend_wounds",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.raid_on_the_village.after.tend"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "reputation",
+      "faction": "settlement",
+      "amount": 15
+    },
+    {
+      "type": "memory",
+      "key": "hold_the_gate"
+    }
+  ],
+  "tags": [
+    "event",
+    "human_partner",
+    "combat"
+  ]
+}

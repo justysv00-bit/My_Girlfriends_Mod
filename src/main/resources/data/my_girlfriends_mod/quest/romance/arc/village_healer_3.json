@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.village_healer_3.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.village_healer_3.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "village_healer"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/village_healer_2"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.village_healer_3.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "apprentice",
+          "type": "talk_to",
+          "npc": {
+            "spawned": "healer_apprentice"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.village_healer_3.beat.apprentice"
+          }
+        },
+        {
+          "id": "herbs",
+          "type": "collect",
+          "item": "#my_girlfriends_mod:healing_herbs",
+          "count": 5,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.village_healer_3.beat.herbs"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.village_healer_3.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.village_healer_3.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "the_apprentice"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_3",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "human_partner",
+    "village_healer"
+  ]
+}

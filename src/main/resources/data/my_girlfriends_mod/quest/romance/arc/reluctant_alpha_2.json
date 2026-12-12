@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.reluctant_alpha_2.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.reluctant_alpha_2.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "reluctant_alpha"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/arc/reluctant_alpha_1"
+    ]
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.reluctant_alpha_2.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "young",
+          "type": "talk_to",
+          "npc": {
+            "role": "pack_member",
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.reluctant_alpha_2.beat.young"
+          }
+        },
+        {
+          "id": "train",
+          "type": "custom",
+          "hook": "pack_training",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.reluctant_alpha_2.beat.train"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.reluctant_alpha_2.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.reluctant_alpha_2.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "sharing_the_load"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_2",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "werewolf_partner",
+    "reluctant_alpha"
+  ]
+}

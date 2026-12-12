@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.village_healer_1.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.village_healer_1.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "village_healer"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "confidant"
+    }
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.village_healer_1.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "grave",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "graveyard"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.village_healer_1.beat.grave"
+          }
+        },
+        {
+          "id": "flowers",
+          "type": "collect",
+          "item": "#minecraft:flowers",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.village_healer_1.beat.flowers"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.village_healer_1.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.village_healer_1.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "the_one_i_couldnt_save"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_1",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "human_partner",
+    "village_healer"
+  ]
+}

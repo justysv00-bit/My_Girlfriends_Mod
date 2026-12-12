@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.recovery.bake_yourself_better.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.recovery.bake_yourself_better.summary"
+  },
+  "giver": {
+    "role": "baker",
+    "settlement": "player_home"
+  },
+  "requires": {
+    "player": {
+      "heartbroken": true
+    }
+  },
+  "start": "sad",
+  "stages": {
+    "sad": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.bake_yourself_better.sad"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "cake",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:desserts",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.bake_yourself_better.sad.cake"
+          }
+        },
+        {
+          "id": "share",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:desserts",
+          "count": 3,
+          "npc": {
+            "relation": "player_friends",
+            "distinct": 3
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.bake_yourself_better.sad.share"
+          }
+        }
+      ],
+      "next": "evening"
+    },
+    "evening": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.bake_yourself_better.evening"
+      },
+      "objectives": [
+        {
+          "id": "sit",
+          "type": "interact",
+          "interaction": "sit_together",
+          "target": {
+            "relation": "player_friends"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.bake_yourself_better.evening.sit"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "unlock",
+      "unlock": "heartbreak_recovered"
+    },
+    {
+      "type": "item",
+      "item": "my_girlfriends_mod:friendship_bracelet",
+      "count": 1
+    },
+    {
+      "type": "memory",
+      "key": "friends_were_there"
+    }
+  ],
+  "tags": [
+    "recovery",
+    "heartbreak",
+    "self_care"
+  ]
+}

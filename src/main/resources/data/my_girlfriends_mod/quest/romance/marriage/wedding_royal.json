@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "flags": [
+      "engaged"
+    ],
+    "giver": {
+      "rank": "royal_heir"
+    }
+  },
+  "start": "prepare",
+  "stages": {
+    "prepare": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.prepare"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "arch",
+          "type": "craft",
+          "item": "my_girlfriends_mod:wedding_arch",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.prepare.arch"
+          }
+        },
+        {
+          "id": "cake",
+          "type": "bake",
+          "item": "my_girlfriends_mod:wedding_cake",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.prepare.cake"
+          }
+        },
+        {
+          "id": "invite",
+          "type": "talk_to",
+          "npc": {
+            "relation": "player_friends"
+          },
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.prepare.invite"
+          }
+        },
+        {
+          "id": "rulers",
+          "type": "talk_to",
+          "npc": {
+            "role": "queen",
+            "settlement": "giver_faction_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.prepare.rulers"
+          }
+        },
+        {
+          "id": "attire",
+          "type": "craft",
+          "item": "#my_girlfriends_mod:formal_wear",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.prepare.attire"
+          }
+        }
+      ],
+      "next": "ceremony"
+    },
+    "ceremony": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.ceremony"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "throne",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_faction_capital",
+            "district": "throne_hall"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.ceremony.throne"
+          }
+        },
+        {
+          "id": "vows",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "i_do",
+              "next": "end_married",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.ceremony.vows.i_do"
+              }
+            },
+            {
+              "id": "wait",
+              "next": "end_postponed",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.ceremony.vows.wait"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.ceremony.vows"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_married": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.ending.end_married"
+      },
+      "rewards": [
+        {
+          "type": "marriage",
+          "with": "giver",
+          "venue": "royal"
+        },
+        {
+          "type": "clear_flag",
+          "flag": "engaged"
+        },
+        {
+          "type": "flag",
+          "flag": "married"
+        },
+        {
+          "type": "title",
+          "title": "Wed"
+        },
+        {
+          "type": "memory",
+          "key": "wedding",
+          "location": "here"
+        },
+        {
+          "type": "item",
+          "item": "my_girlfriends_mod:wedding_ring",
+          "count": 1
+        },
+        {
+          "type": "title",
+          "title": "Royal Consort"
+        },
+        {
+          "type": "reputation",
+          "faction": "giver_faction",
+          "amount": 30
+        }
+      ]
+    },
+    "end_postponed": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.marriage.wedding_royal.ending.end_postponed"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "marriage",
+    "wedding"
+  ]
+}

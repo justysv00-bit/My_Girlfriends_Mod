@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.rival.bad_blood.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.rival.bad_blood.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "faction_relation": "cross"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "rival",
+      "max_stage": "rival"
+    },
+    "config": [
+      "romance.rival_start"
+    ]
+  },
+  "start": "insult",
+  "stages": {
+    "insult": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.bad_blood.insult"
+      },
+      "objectives": [
+        {
+          "id": "first_words",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.bad_blood.insult.first_words"
+          }
+        }
+      ],
+      "next": "sabotage"
+    },
+    "sabotage": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.bad_blood.sabotage"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "supplies",
+          "type": "go_to",
+          "location": {
+            "near": "player",
+            "radius": 120,
+            "spawn": "my_girlfriends_mod:clue/scattered_supplies"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.bad_blood.sabotage.supplies"
+          }
+        },
+        {
+          "id": "confront",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.bad_blood.sabotage.confront"
+          }
+        }
+      ],
+      "next": "standoff"
+    },
+    "standoff": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.bad_blood.standoff"
+      },
+      "objectives": [
+        {
+          "id": "respond",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "challenge",
+              "next": "end_duel",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.bad_blood.standoff.respond.challenge"
+              }
+            },
+            {
+              "id": "walk_away",
+              "next": "end_walk",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.bad_blood.standoff.respond.walk_away"
+              }
+            },
+            {
+              "id": "laugh",
+              "next": "end_laugh",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.bad_blood.standoff.respond.laugh"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.bad_blood.standoff.respond"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_duel": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.bad_blood.ending.end_duel"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/rival/the_duel"
+        }
+      ]
+    },
+    "end_walk": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.bad_blood.ending.end_walk"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "rival_curious"
+        }
+      ]
+    },
+    "end_laugh": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.bad_blood.ending.end_laugh"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "rival_curious"
+        },
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 2
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "flag",
+      "flag": "rivalry_known"
+    }
+  ],
+  "tags": [
+    "rival",
+    "cross_faction"
+  ]
+}

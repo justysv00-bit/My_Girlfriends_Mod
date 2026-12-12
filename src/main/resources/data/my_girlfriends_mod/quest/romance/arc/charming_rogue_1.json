@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.charming_rogue_1.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.charming_rogue_1.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "charming_rogue"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "confidant"
+    }
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.charming_rogue_1.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "listen",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.charming_rogue_1.beat.listen"
+          }
+        },
+        {
+          "id": "hold",
+          "type": "interact",
+          "interaction": "hold_hands",
+          "target": "giver",
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.charming_rogue_1.beat.hold"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.charming_rogue_1.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.charming_rogue_1.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "the_joke_that_wasnt"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_1",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "vampire_partner",
+    "charming_rogue"
+  ]
+}

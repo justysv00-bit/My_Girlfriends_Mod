@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.recovery.an_introduction.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.recovery.an_introduction.summary"
+  },
+  "giver": {
+    "npc": "matchmade_candidate",
+    "available": true,
+    "same_faction_as_partners": true
+  },
+  "requires": {
+    "player": {
+      "can_take_partner": true
+    }
+  },
+  "start": "meet",
+  "stages": {
+    "meet": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.an_introduction.meet"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "where",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 50
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.an_introduction.meet.where"
+          }
+        },
+        {
+          "id": "hello",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.an_introduction.meet.hello"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "curious"
+    }
+  ],
+  "tags": [
+    "recovery",
+    "matchmaker"
+  ]
+}

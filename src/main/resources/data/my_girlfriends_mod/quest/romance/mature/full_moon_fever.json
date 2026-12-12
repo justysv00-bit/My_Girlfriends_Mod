@@ -1,0 +1,164 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "giver": {
+      "species": "werewolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 28
+  },
+  "start": "moon",
+  "stages": {
+    "moon": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.moon"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "forest",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 400
+          },
+          "time": {
+            "moon": "full",
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.moon.forest"
+          }
+        },
+        {
+          "id": "consent",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "fade",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.moon.consent.yes"
+              }
+            },
+            {
+              "id": "slow",
+              "next": "fade",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.moon.consent.slow"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_run",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.moon.consent.no"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.moon.consent"
+          }
+        }
+      ]
+    },
+    "fade": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.fade"
+      },
+      "objectives": [
+        {
+          "id": "fade",
+          "type": "custom",
+          "hook": "fade_to_black",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.fade.fade"
+          }
+        }
+      ],
+      "next": "dawn"
+    },
+    "dawn": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.dawn"
+      },
+      "objectives": [
+        {
+          "id": "home",
+          "type": "interact",
+          "interaction": "walk_together",
+          "target": "giver",
+          "time": {
+            "window": "dawn"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.dawn.home"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_run": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.full_moon_fever.ending.end_run"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        },
+        {
+          "type": "memory",
+          "key": "full_moon_run"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "meter",
+      "meter": "rage",
+      "with": "giver",
+      "amount": -100
+    },
+    {
+      "type": "memory",
+      "key": "moon_fever"
+    }
+  ],
+  "tags": [
+    "mature",
+    "werewolf_partner",
+    "intimacy",
+    "consent"
+  ]
+}

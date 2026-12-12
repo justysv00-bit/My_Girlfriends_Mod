@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "player": {
+      "species": [
+        "human"
+      ]
+    },
+    "giver": {
+      "species": "werewolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "stranger",
+      "max_stage": "friend"
+    },
+    "not_completed": [
+      "my_girlfriends_mod:romance/meet/something_different_werewolf"
+    ]
+  },
+  "start": "noticed",
+  "stages": {
+    "noticed": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.noticed"
+      },
+      "objectives": [
+        {
+          "id": "meet_day",
+          "type": "talk_to",
+          "npc": "giver",
+          "time": {
+            "window": "day"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.noticed.meet_day"
+          }
+        }
+      ],
+      "next": "clues"
+    },
+    "clues": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.clues"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "tracks",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 300,
+            "spawn": "my_girlfriends_mod:clue/giant_paw_prints"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.clues.tracks"
+          }
+        },
+        {
+          "id": "farmer",
+          "type": "talk_to",
+          "npc": {
+            "role": "farmer",
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.clues.farmer"
+          }
+        },
+        {
+          "id": "herbalist",
+          "type": "talk_to",
+          "npc": {
+            "role": "herbalist",
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.clues.herbalist"
+          }
+        },
+        {
+          "id": "fur",
+          "type": "collect",
+          "item": "my_girlfriends_mod:wolf_fur_tuft",
+          "count": 1,
+          "hidden": true,
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.clues.fur"
+          }
+        }
+      ],
+      "next": "full_moon"
+    },
+    "full_moon": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.full_moon"
+      },
+      "objectives": [
+        {
+          "id": "clearing",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 300,
+            "spawn": "my_girlfriends_mod:clue/moonlit_clearing"
+          },
+          "time": {
+            "moon": "full",
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.full_moon.clearing"
+          }
+        }
+      ],
+      "next": "reveal"
+    },
+    "reveal": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.reveal"
+      },
+      "objectives": [
+        {
+          "id": "confront",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "keep_secret",
+              "next": "end_secret",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.reveal.confront.keep_secret"
+              }
+            },
+            {
+              "id": "tell_town",
+              "next": "end_told",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.reveal.confront.tell_town"
+              }
+            },
+            {
+              "id": "ask_more",
+              "next": "end_confidant",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.reveal.confront.ask_more"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.reveal.confront"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_secret": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.ending.end_secret"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "kept_your_secret"
+        },
+        {
+          "type": "flag",
+          "flag": "knows_secret"
+        }
+      ]
+    },
+    "end_told": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.ending.end_told"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": -15
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": 10
+        },
+        {
+          "type": "flag",
+          "flag": "knows_secret"
+        }
+      ]
+    },
+    "end_confidant": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_werewolf.ending.end_confidant"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "confidant"
+        },
+        {
+          "type": "memory",
+          "key": "the_reveal"
+        },
+        {
+          "type": "flag",
+          "flag": "knows_secret"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "reveal",
+    "human_player",
+    "werewolf_partner"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.the_song_about_you.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.the_song_about_you.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "wandering_bard"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    }
+  },
+  "start": "song",
+  "stages": {
+    "song": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.the_song_about_you.song"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "tavern",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "tavern"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_song_about_you.song.tavern"
+          }
+        },
+        {
+          "id": "react",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "delighted",
+              "next": "end_good",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.the_song_about_you.song.react.delighted"
+              }
+            },
+            {
+              "id": "embarrassed",
+              "next": "end_good",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.the_song_about_you.song.react.embarrassed"
+              }
+            },
+            {
+              "id": "join",
+              "next": "end_join",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.the_song_about_you.song.react.join"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.the_song_about_you.song.react"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_good": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.the_song_about_you.ending.end_good"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 6
+        },
+        {
+          "type": "memory",
+          "key": "the_song_about_you"
+        }
+      ]
+    },
+    "end_join": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.the_song_about_you.ending.end_join"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "reputation",
+          "faction": "settlement",
+          "amount": 3
+        },
+        {
+          "type": "memory",
+          "key": "the_song_about_you"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "human_partner"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.stargazing.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.stargazing.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.stargazing.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "hill",
+          "type": "go_to",
+          "location": {
+            "near": "player",
+            "radius": 300,
+            "biome_tag": "#minecraft:is_hill"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.stargazing.date.hill"
+          }
+        },
+        {
+          "id": "stargaze",
+          "type": "interact",
+          "interaction": "stargaze",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.stargazing.date.stargaze"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "stargazing",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date"
+  ]
+}

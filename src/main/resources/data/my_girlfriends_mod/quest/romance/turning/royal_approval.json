@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.turning.royal_approval.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.turning.royal_approval.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "player": {
+      "species": [
+        "human"
+      ]
+    }
+  },
+  "on_complete_branch": {
+    "giver.species=vampire": "my_girlfriends_mod:romance/turning/vampire",
+    "giver.species=werewolf": "my_girlfriends_mod:romance/turning/werewolf"
+  },
+  "start": "petition",
+  "stages": {
+    "petition": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.royal_approval.petition"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "capital",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_faction_capital",
+            "district": "throne_hall"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.royal_approval.petition.capital"
+          }
+        },
+        {
+          "id": "ruler",
+          "type": "talk_to",
+          "npc": {
+            "role": "king",
+            "settlement": "giver_faction_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.royal_approval.petition.ruler"
+          }
+        },
+        {
+          "id": "rep",
+          "type": "reputation",
+          "faction": "giver_faction",
+          "tier": "friendly",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.royal_approval.petition.rep"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "flag",
+      "flag": "turning_approved"
+    }
+  ],
+  "tags": [
+    "turning",
+    "royal"
+  ]
+}

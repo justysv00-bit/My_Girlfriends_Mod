@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.turning.mortal_heart.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.turning.mortal_heart.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "soulmate"
+    },
+    "player": {
+      "species": [
+        "human"
+      ]
+    }
+  },
+  "start": "promise",
+  "stages": {
+    "promise": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.mortal_heart.promise"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "meadow",
+          "type": "go_to",
+          "location": {
+            "near": "player",
+            "radius": 400
+          },
+          "time": {
+            "window": "day"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.mortal_heart.promise.meadow"
+          }
+        },
+        {
+          "id": "promise",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.mortal_heart.promise.promise"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "title",
+      "title": "Mortal Heart"
+    },
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "a_mortal_heart",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "turning",
+    "human_player"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "relationship": {
+      "with": "partner",
+      "min_stage": "courting"
+    },
+    "not_flags": [
+      "anniversary_mode_set"
+    ]
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.ask"
+      },
+      "objectives": [
+        {
+          "id": "mode",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "real",
+              "next": "end_real",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.ask.mode.real"
+              }
+            },
+            {
+              "id": "custom",
+              "next": "end_custom",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.ask.mode.custom"
+              }
+            },
+            {
+              "id": "game",
+              "next": "end_game",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.ask.mode.game"
+              }
+            }
+          ],
+          "vote": "unanimous",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.ask.mode"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_real": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.ending.end_real"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "anniversary_mode_set"
+        },
+        {
+          "type": "anniversary_mode",
+          "with": "partner",
+          "mode": "real"
+        }
+      ]
+    },
+    "end_custom": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.ending.end_custom"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "anniversary_mode_set"
+        },
+        {
+          "type": "anniversary_mode",
+          "with": "partner",
+          "mode": "custom",
+          "prompt": "date_picker"
+        }
+      ]
+    },
+    "end_game": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.anniversary.mark_the_calendar_players.ending.end_game"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "anniversary_mode_set"
+        },
+        {
+          "type": "anniversary_mode",
+          "with": "partner",
+          "mode": "game"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "anniversary",
+    "player_romance"
+  ]
+}

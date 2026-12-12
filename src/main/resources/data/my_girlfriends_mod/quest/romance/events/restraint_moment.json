@@ -1,0 +1,143 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.restraint_moment.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.restraint_moment.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "vampire"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "restraint_below_30_near_injured_player"
+  },
+  "repeatable": {
+    "cooldown_days": 14
+  },
+  "start": "moment",
+  "stages": {
+    "moment": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.restraint_moment.moment"
+      },
+      "objectives": [
+        {
+          "id": "react",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "calm",
+              "next": "end_calm",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.restraint_moment.moment.react.calm"
+              }
+            },
+            {
+              "id": "space",
+              "next": "end_space",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.restraint_moment.moment.react.space"
+              }
+            },
+            {
+              "id": "bottle",
+              "next": "end_bottle",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.restraint_moment.moment.react.bottle"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.restraint_moment.moment.react"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_calm": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.restraint_moment.ending.end_calm"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "badge",
+          "badge": "restraint",
+          "with": "giver"
+        },
+        {
+          "type": "memory",
+          "key": "steady"
+        }
+      ]
+    },
+    "end_space": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.restraint_moment.ending.end_space"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "badge",
+          "badge": "restraint",
+          "with": "giver"
+        },
+        {
+          "type": "memory",
+          "key": "steady"
+        }
+      ]
+    },
+    "end_bottle": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.restraint_moment.ending.end_bottle"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "badge",
+          "badge": "restraint",
+          "with": "giver"
+        },
+        {
+          "type": "meter",
+          "meter": "restraint",
+          "with": "giver",
+          "amount": 30
+        },
+        {
+          "type": "memory",
+          "key": "steady"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "vampire_partner"
+  ]
+}

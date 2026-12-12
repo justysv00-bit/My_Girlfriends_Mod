@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.courtship.hunter.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.courtship.hunter.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "hunter"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting",
+      "max_stage": "courting"
+    },
+    "not_betrayed_days": 7
+  },
+  "start": "contract",
+  "stages": {
+    "contract": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.hunter.contract"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "board",
+          "type": "talk_to",
+          "npc": {
+            "board": "hunters"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.hunter.contract.board"
+          }
+        },
+        {
+          "id": "oil",
+          "type": "craft",
+          "item": "my_girlfriends_mod:blade_oil",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.hunter.contract.oil"
+          }
+        }
+      ],
+      "next": "hunt"
+    },
+    "hunt": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.hunter.hunt"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "beast",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:contract_beasts",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.hunter.hunt.beast"
+          }
+        },
+        {
+          "id": "close",
+          "type": "together",
+          "radius": 10,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.hunter.hunt.close"
+          }
+        }
+      ],
+      "next": "fire"
+    },
+    "fire": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.hunter.fire"
+      },
+      "objectives": [
+        {
+          "id": "patch",
+          "type": "interact",
+          "interaction": "tend_wounds",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.hunter.fire.patch"
+          }
+        }
+      ],
+      "next": "moment"
+    },
+    "moment": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.hunter.moment"
+      },
+      "objectives": [
+        {
+          "id": "moment",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "kiss",
+              "next": "end_kiss",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.hunter.moment.moment.kiss"
+              }
+            },
+            {
+              "id": "embrace",
+              "next": "end_embrace",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.hunter.moment.moment.embrace"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.hunter.moment.moment.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.hunter.moment.moment"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_kiss": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.hunter.ending.end_kiss"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_kiss",
+          "location": "here"
+        },
+        {
+          "type": "flag",
+          "flag": "first_kiss_done"
+        }
+      ]
+    },
+    "end_embrace": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.hunter.ending.end_embrace"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_embrace",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.hunter.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "courtship_done"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "courtship",
+    "human_partner",
+    "hunter"
+  ]
+}

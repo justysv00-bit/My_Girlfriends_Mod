@@ -1,0 +1,172 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.recovery.second_chance.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.recovery.second_chance.summary"
+  },
+  "giver": {
+    "npc": "ex_partner"
+  },
+  "requires": {
+    "flags": [
+      "ex_partner"
+    ],
+    "not_flags": [
+      "heartbreak",
+      "bitter_rival"
+    ],
+    "relationship": {
+      "with": "giver",
+      "min_stage": "friend",
+      "max_stage": "confidant"
+    },
+    "player": {
+      "can_take_partner": true
+    },
+    "giver": {
+      "available": true,
+      "same_faction_as_partners": true
+    },
+    "cooldown_days_since_breakup": 30
+  },
+  "start": "again",
+  "stages": {
+    "again": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.second_chance.again"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "memory": "first_meeting"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.second_chance.again.place"
+          }
+        },
+        {
+          "id": "ask",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "ask",
+              "next": "answer",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.second_chance.again.ask.ask"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_friends",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.second_chance.again.ask.no"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.second_chance.again.ask"
+          }
+        }
+      ]
+    },
+    "answer": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.second_chance.answer"
+      },
+      "objectives": [
+        {
+          "id": "theirs",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_yes",
+              "if": {
+                "affection_min": 45,
+                "not_ended": "ended_badly"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.second_chance.answer.theirs.yes"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "if": {
+                "any": [
+                  {
+                    "affection_max": 44
+                  },
+                  {
+                    "ended": "ended_badly"
+                  }
+                ]
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.recovery.second_chance.answer.theirs.not_yet"
+              }
+            }
+          ],
+          "resolved_by": "game",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.second_chance.answer.theirs"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.second_chance.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "clear_flag",
+          "flag": "ex_partner"
+        },
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "courting"
+        },
+        {
+          "type": "memory",
+          "key": "second_chance",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.second_chance.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 3
+        }
+      ]
+    },
+    "end_friends": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.recovery.second_chance.ending.end_friends"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "recovery",
+    "second_chance"
+  ]
+}

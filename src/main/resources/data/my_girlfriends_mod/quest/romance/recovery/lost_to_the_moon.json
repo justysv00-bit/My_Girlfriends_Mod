@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "werewolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "rage_locked_beast_form"
+  },
+  "start": "gone",
+  "stages": {
+    "gone": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.gone"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "forest",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 600
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.gone.forest"
+          }
+        },
+        {
+          "id": "book",
+          "type": "has_item",
+          "item": "my_girlfriends_mod:memory_book",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.gone.book"
+          }
+        }
+      ],
+      "next": "call"
+    },
+    "call": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.call"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "scarf",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:memory_keepsakes",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.call.scarf"
+          }
+        },
+        {
+          "id": "howl",
+          "type": "interact",
+          "interaction": "howl",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.call.howl"
+          }
+        },
+        {
+          "id": "retell",
+          "type": "custom",
+          "hook": "memory_retelling",
+          "target": "giver",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.call.retell"
+          }
+        }
+      ],
+      "next": "moon"
+    },
+    "moon": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.moon"
+      },
+      "objectives": [
+        {
+          "id": "sit",
+          "type": "interact",
+          "interaction": "sit_together",
+          "target": "giver",
+          "time": {
+            "moon": "new",
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.recovery.lost_to_the_moon.moon.sit"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "meter",
+      "meter": "rage",
+      "with": "giver",
+      "amount": -100
+    },
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 15
+    },
+    {
+      "type": "memory",
+      "key": "came_back_from_the_moon"
+    }
+  ],
+  "tags": [
+    "recovery",
+    "werewolf_partner"
+  ]
+}

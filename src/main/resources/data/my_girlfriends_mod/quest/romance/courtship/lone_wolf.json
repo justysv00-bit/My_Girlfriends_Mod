@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "lone_wolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting",
+      "max_stage": "courting"
+    },
+    "not_betrayed_days": 7
+  },
+  "start": "storm",
+  "stages": {
+    "storm": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.storm"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "cabin",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.storm.cabin"
+          }
+        },
+        {
+          "id": "wood",
+          "type": "collect",
+          "item": "#minecraft:logs",
+          "count": 24,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.storm.wood"
+          }
+        }
+      ],
+      "next": "snowed_in"
+    },
+    "snowed_in": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.snowed_in"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "wait",
+          "type": "survive",
+          "seconds": 900,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.snowed_in.wait"
+          }
+        },
+        {
+          "id": "read",
+          "type": "interact",
+          "interaction": "read_aloud",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.snowed_in.read"
+          }
+        },
+        {
+          "id": "talk",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.snowed_in.talk"
+          }
+        }
+      ],
+      "next": "clear"
+    },
+    "clear": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.clear"
+      },
+      "objectives": [
+        {
+          "id": "porch",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.clear.porch"
+          }
+        }
+      ],
+      "next": "moment"
+    },
+    "moment": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.moment"
+      },
+      "objectives": [
+        {
+          "id": "moment",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "kiss",
+              "next": "end_kiss",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.moment.moment.kiss"
+              }
+            },
+            {
+              "id": "embrace",
+              "next": "end_embrace",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.moment.moment.embrace"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.moment.moment.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.moment.moment"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_kiss": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.ending.end_kiss"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_kiss",
+          "location": "here"
+        },
+        {
+          "type": "flag",
+          "flag": "first_kiss_done"
+        }
+      ]
+    },
+    "end_embrace": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.ending.end_embrace"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "beloved"
+        },
+        {
+          "type": "memory",
+          "key": "first_embrace",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.courtship.lone_wolf.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "courtship_done"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "courtship",
+    "werewolf_partner",
+    "lone_wolf"
+  ]
+}

@@ -18,6 +18,13 @@
 			"com.justys.mygirlfriendsmod.client.MyGirlfriendsModClient"
 		]
 	},
+	"mixins": [
+		"my_girlfriends_mod.mixins.json",
+		{
+			"config": "my_girlfriends_mod.client.mixins.json",
+			"environment": "client"
+		}
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4",

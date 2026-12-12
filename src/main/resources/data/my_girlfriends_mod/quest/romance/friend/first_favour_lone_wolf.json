@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "lone_wolf"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.ask"
+      },
+      "objectives": [
+        {
+          "id": "cabin",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.ask.cabin"
+          }
+        }
+      ],
+      "next": "help"
+    },
+    "help": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.help"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "wood",
+          "type": "collect",
+          "item": "#minecraft:logs",
+          "count": 16,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.help.wood"
+          }
+        },
+        {
+          "id": "soup",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:soups",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.help.soup"
+          }
+        },
+        {
+          "id": "give",
+          "type": "deliver",
+          "item": "#my_girlfriends_mod:soups",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.help.give"
+          }
+        }
+      ],
+      "next": "after"
+    },
+    "after": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.after"
+      },
+      "objectives": [
+        {
+          "id": "thanks",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_lone_wolf.after.thanks"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "werewolf_partner",
+    "lone_wolf"
+  ]
+}

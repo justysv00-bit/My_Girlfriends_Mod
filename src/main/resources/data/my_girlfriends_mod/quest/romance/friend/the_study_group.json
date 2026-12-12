@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.the_study_group.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.the_study_group.summary"
+  },
+  "giver": {
+    "role": "house_elder",
+    "settlement": "nearest_faction_town"
+  },
+  "requires": {
+    "player": {
+      "min_level": 5
+    }
+  },
+  "start": "hired",
+  "stages": {
+    "hired": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.the_study_group.hired"
+      },
+      "objectives": [
+        {
+          "id": "meet",
+          "type": "talk_to",
+          "npc": {
+            "spawned": "sibling_trio"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.the_study_group.hired.meet"
+          }
+        }
+      ],
+      "next": "win_over"
+    },
+    "win_over": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.the_study_group.win_over"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "proud",
+          "type": "custom",
+          "hook": "sibling_challenge",
+          "sibling": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.the_study_group.win_over.proud"
+          }
+        },
+        {
+          "id": "sleepy",
+          "type": "interact",
+          "interaction": "stargaze",
+          "target": {
+            "spawned": "sibling_2"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.the_study_group.win_over.sleepy"
+          }
+        },
+        {
+          "id": "snacks",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:desserts",
+          "count": 1,
+          "target": {
+            "spawned": "sibling_3"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.the_study_group.win_over.snacks"
+          }
+        }
+      ],
+      "next": "exam"
+    },
+    "exam": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.the_study_group.exam"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "party",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": {
+            "spawned": "sibling_trio"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.the_study_group.exam.party"
+          }
+        },
+        {
+          "id": "closest",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "proud",
+              "next": "end_close",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.friend.the_study_group.exam.closest.proud"
+              }
+            },
+            {
+              "id": "sleepy",
+              "next": "end_close",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.friend.the_study_group.exam.closest.sleepy"
+              }
+            },
+            {
+              "id": "sweet",
+              "next": "end_close",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.friend.the_study_group.exam.closest.sweet"
+              }
+            },
+            {
+              "id": "all",
+              "next": "end_friends",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.friend.the_study_group.exam.closest.all"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.the_study_group.exam.closest"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_close": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.friend.the_study_group.ending.end_close"
+      },
+      "rewards": [
+        {
+          "type": "reputation",
+          "faction": "giver_faction",
+          "amount": 10
+        },
+        {
+          "type": "make_romanceable",
+          "npc": "chosen_sibling",
+          "stage": "friend"
+        },
+        {
+          "type": "memory",
+          "key": "the_study_group"
+        }
+      ]
+    },
+    "end_friends": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.friend.the_study_group.ending.end_friends"
+      },
+      "rewards": [
+        {
+          "type": "reputation",
+          "faction": "giver_faction",
+          "amount": 15
+        },
+        {
+          "type": "memory",
+          "key": "the_study_group"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "trope",
+    "tutor"
+  ]
+}

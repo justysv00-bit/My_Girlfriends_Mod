@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.wedding_night.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.wedding_night.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "flags": [
+      "married"
+    ],
+    "not_memory": [
+      "wedding_night"
+    ]
+  },
+  "start": "night",
+  "stages": {
+    "night": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.wedding_night.night"
+      },
+      "objectives": [
+        {
+          "id": "fade",
+          "type": "custom",
+          "hook": "fade_to_black",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.wedding_night.night.fade"
+          }
+        }
+      ],
+      "next": "morning"
+    },
+    "morning": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.wedding_night.morning"
+      },
+      "objectives": [
+        {
+          "id": "stay",
+          "type": "interact",
+          "interaction": "embrace",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.wedding_night.morning.stay"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "wedding_night"
+    }
+  ],
+  "tags": [
+    "mature",
+    "marriage",
+    "intimacy"
+  ]
+}

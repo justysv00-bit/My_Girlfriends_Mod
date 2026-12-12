@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.friendly_rivals.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.friendly_rivals.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "suitors_min": 2,
+    "suitors_same_faction": true,
+    "player": {
+      "can_take_partner": true
+    }
+  },
+  "start": "contest",
+  "stages": {
+    "contest": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.friendly_rivals.contest"
+      },
+      "objectives": [
+        {
+          "id": "dates",
+          "type": "custom",
+          "hook": "suitor_dates",
+          "count": "all_suitors",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.friendly_rivals.contest.dates"
+          }
+        }
+      ],
+      "next": "verdict"
+    },
+    "verdict": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.friendly_rivals.verdict"
+      },
+      "objectives": [
+        {
+          "id": "pick",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "one",
+              "next": "end_one",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.friendly_rivals.verdict.pick.one"
+              }
+            },
+            {
+              "id": "several",
+              "next": "end_several",
+              "if": {
+                "player_setting": "romance.allow_multiple"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.friendly_rivals.verdict.pick.several"
+              }
+            },
+            {
+              "id": "friends",
+              "next": "end_friends",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.friendly_rivals.verdict.pick.friends"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.friendly_rivals.verdict.pick"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_one": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.friendly_rivals.ending.end_one"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "chosen",
+          "stage": "courting"
+        },
+        {
+          "type": "affection_group",
+          "group": "other_suitors",
+          "amount": 3
+        }
+      ]
+    },
+    "end_several": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.friendly_rivals.ending.end_several"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "chosen_all",
+          "stage": "courting"
+        },
+        {
+          "type": "flag",
+          "flag": "open_relationship",
+          "with": "chosen_all"
+        }
+      ]
+    },
+    "end_friends": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.friendly_rivals.ending.end_friends"
+      },
+      "rewards": [
+        {
+          "type": "affection_group",
+          "group": "all_suitors",
+          "amount": 5
+        }
+      ]
+    }
+  },
+  "tags": [
+    "trope",
+    "rival_suitors"
+  ]
+}

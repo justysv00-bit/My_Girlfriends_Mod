@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.marriage.vow_renewal.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.marriage.vow_renewal.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "flags": [
+      "married"
+    ],
+    "completed": [
+      "my_girlfriends_mod:romance/anniversary/wedding"
+    ]
+  },
+  "repeatable": {
+    "cooldown_days": 192
+  },
+  "start": "plan",
+  "stages": {
+    "plan": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.marriage.vow_renewal.plan"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "new_place",
+          "type": "go_to",
+          "location": {
+            "near": "player",
+            "radius": 1000
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.vow_renewal.plan.new_place"
+          }
+        },
+        {
+          "id": "cake",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:desserts",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.vow_renewal.plan.cake"
+          }
+        },
+        {
+          "id": "vows",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.marriage.vow_renewal.plan.vows"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "vow_renewal",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "marriage"
+  ]
+}

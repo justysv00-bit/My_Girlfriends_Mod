@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "vampire"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "beloved"
+    },
+    "trigger": "partner_jealous",
+    "config": [
+      "romance.jealousy"
+    ]
+  },
+  "repeatable": {
+    "cooldown_days": 21
+  },
+  "start": "letters",
+  "stages": {
+    "letters": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.letters"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "letter",
+          "type": "has_item",
+          "item": "my_girlfriends_mod:formal_letter",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.letters.letter"
+          }
+        },
+        {
+          "id": "visit",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.letters.visit"
+          }
+        }
+      ],
+      "next": "talk"
+    },
+    "talk": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.talk"
+      },
+      "objectives": [
+        {
+          "id": "reassure",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "explain",
+              "next": "end_good",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.talk.reassure.explain"
+              }
+            },
+            {
+              "id": "affection",
+              "next": "end_good",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.talk.reassure.affection"
+              }
+            },
+            {
+              "id": "tease",
+              "next": "end_tease",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.talk.reassure.tease"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.talk.reassure"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_good": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.ending.end_good"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 6
+        },
+        {
+          "type": "memory",
+          "key": "polite_silence"
+        }
+      ]
+    },
+    "end_tease": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.jealousy_quiet.ending.end_tease"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 4
+        },
+        {
+          "type": "flag",
+          "flag": "banter"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "vampire_partner",
+    "jealousy"
+  ]
+}

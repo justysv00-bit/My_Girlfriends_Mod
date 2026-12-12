@@ -1,0 +1,143 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.a_song_for_you.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.a_song_for_you.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "friend"
+    },
+    "giver": {
+      "archetype": [
+        "wandering_bard",
+        "charming_rogue",
+        "court_heir",
+        "wild_heart"
+      ]
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.a_song_for_you.ask"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "write",
+          "type": "interact",
+          "interaction": "write_page",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.a_song_for_you.ask.write"
+          }
+        },
+        {
+          "id": "rehearse",
+          "type": "interact",
+          "interaction": "serenade",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.a_song_for_you.ask.rehearse"
+          }
+        }
+      ],
+      "next": "festival"
+    },
+    "festival": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.a_song_for_you.festival"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "stage",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "square"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.a_song_for_you.festival.stage"
+          }
+        },
+        {
+          "id": "duet",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "duet",
+              "next": "end_duet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.a_song_for_you.festival.duet.duet"
+              }
+            },
+            {
+              "id": "watch",
+              "next": "end_watch",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.a_song_for_you.festival.duet.watch"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.a_song_for_you.festival.duet"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_duet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.a_song_for_you.ending.end_duet"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "a_song_for_you",
+          "location": "here"
+        }
+      ]
+    },
+    "end_watch": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.a_song_for_you.ending.end_watch"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "a_song_for_you",
+          "location": "here"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "trope"
+  ]
+}

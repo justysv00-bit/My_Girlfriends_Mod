@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "player": {
+      "species": [
+        "human"
+      ]
+    },
+    "giver": {
+      "species": "vampire"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "stranger",
+      "max_stage": "friend"
+    },
+    "not_completed": [
+      "my_girlfriends_mod:romance/meet/something_different_vampire"
+    ]
+  },
+  "start": "noticed",
+  "stages": {
+    "noticed": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.noticed"
+      },
+      "objectives": [
+        {
+          "id": "meet_dusk",
+          "type": "talk_to",
+          "npc": "giver",
+          "time": {
+            "window": "dusk"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.noticed.meet_dusk"
+          }
+        }
+      ],
+      "next": "clues"
+    },
+    "clues": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.clues"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "tavern",
+          "type": "talk_to",
+          "npc": {
+            "role": "tavern_keeper",
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.clues.tavern"
+          }
+        },
+        {
+          "id": "noon",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home"
+          },
+          "time": {
+            "window": "noon"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.clues.noon"
+          }
+        },
+        {
+          "id": "herbalist",
+          "type": "talk_to",
+          "npc": {
+            "role": "herbalist",
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.clues.herbalist"
+          }
+        },
+        {
+          "id": "never_eats",
+          "type": "interact",
+          "interaction": "offer_food",
+          "target": "giver",
+          "hidden": true,
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.clues.never_eats"
+          }
+        }
+      ],
+      "next": "follow"
+    },
+    "follow": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.follow"
+      },
+      "objectives": [
+        {
+          "id": "cemetery",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 250,
+            "spawn": "my_girlfriends_mod:clue/moonlit_cemetery"
+          },
+          "time": {
+            "window": "midnight"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.follow.cemetery"
+          }
+        }
+      ],
+      "next": "reveal"
+    },
+    "reveal": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.reveal"
+      },
+      "objectives": [
+        {
+          "id": "confront",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "keep_secret",
+              "next": "end_secret",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.reveal.confront.keep_secret"
+              }
+            },
+            {
+              "id": "tell_town",
+              "next": "end_told",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.reveal.confront.tell_town"
+              }
+            },
+            {
+              "id": "ask_more",
+              "next": "end_confidant",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.reveal.confront.ask_more"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.reveal.confront"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_secret": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.ending.end_secret"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "kept_your_secret"
+        },
+        {
+          "type": "flag",
+          "flag": "knows_secret"
+        }
+      ]
+    },
+    "end_told": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.ending.end_told"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": -15
+        },
+        {
+          "type": "reputation",
+          "faction": "hunters",
+          "amount": 10
+        },
+        {
+          "type": "flag",
+          "flag": "knows_secret"
+        }
+      ]
+    },
+    "end_confidant": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.meet.something_different_vampire.ending.end_confidant"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "confidant"
+        },
+        {
+          "type": "memory",
+          "key": "the_reveal"
+        },
+        {
+          "type": "flag",
+          "flag": "knows_secret"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "reveal",
+    "human_player",
+    "vampire_partner"
+  ]
+}

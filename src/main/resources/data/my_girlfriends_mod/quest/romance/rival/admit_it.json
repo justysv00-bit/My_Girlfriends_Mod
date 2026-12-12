@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.rival.admit_it.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.rival.admit_it.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "faction_relation": "cross"
+    },
+    "flags": [
+      "respect"
+    ],
+    "relationship": {
+      "with": "giver",
+      "min_stage": "confidant",
+      "max_stage": "confidant"
+    }
+  },
+  "start": "again",
+  "stages": {
+    "again": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.admit_it.again"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "river",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 100
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.admit_it.again.river"
+          }
+        },
+        {
+          "id": "sit",
+          "type": "interact",
+          "interaction": "sit_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.admit_it.again.sit"
+          }
+        }
+      ],
+      "next": "admit"
+    },
+    "admit": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.rival.admit_it.admit"
+      },
+      "objectives": [
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "sincere",
+              "next": "end_sincere",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.admit_it.admit.answer.sincere"
+              }
+            },
+            {
+              "id": "tease",
+              "next": "end_tease",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.admit_it.admit.answer.tease"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_wait",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.rival.admit_it.admit.answer.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.rival.admit_it.admit.answer"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_sincere": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.admit_it.ending.end_sincere"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "flag",
+          "flag": "may_court"
+        },
+        {
+          "type": "memory",
+          "key": "by_the_river"
+        }
+      ]
+    },
+    "end_tease": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.admit_it.ending.end_tease"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "flag",
+          "flag": "may_court"
+        },
+        {
+          "type": "flag",
+          "flag": "banter"
+        },
+        {
+          "type": "memory",
+          "key": "by_the_river"
+        }
+      ]
+    },
+    "end_wait": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.rival.admit_it.ending.end_wait"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "may_court"
+        },
+        {
+          "type": "memory",
+          "key": "by_the_river"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "rival",
+    "cross_faction",
+    "confession"
+  ]
+}

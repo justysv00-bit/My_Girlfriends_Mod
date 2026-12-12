@@ -1,0 +1,180 @@
+{
+  "format": 1,
+  "category": "story",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "completed": [
+      "my_girlfriends_mod:romance/kingdom/neutral_haven"
+    ]
+  },
+  "start": "war_drums",
+  "stages": {
+    "war_drums": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.war_drums"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "partner",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.war_drums.partner"
+          }
+        },
+        {
+          "id": "steward",
+          "type": "talk_to",
+          "npc": {
+            "role": "steward",
+            "settlement": "vampire_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.war_drums.steward"
+          }
+        },
+        {
+          "id": "beta",
+          "type": "talk_to",
+          "npc": {
+            "role": "beta",
+            "settlement": "werewolf_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.war_drums.beta"
+          }
+        }
+      ],
+      "next": "evidence"
+    },
+    "evidence": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.evidence"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "clues",
+          "type": "collect",
+          "item": "my_girlfriends_mod:cult_evidence",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.evidence.clues"
+          }
+        },
+        {
+          "id": "shrine",
+          "type": "discover",
+          "location": {
+            "structure": "#my_girlfriends_mod:cult_shrines",
+            "nearest": true
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.evidence.shrine"
+          }
+        }
+      ],
+      "next": "expose"
+    },
+    "expose": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.expose"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "cultists",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:cult_leaders",
+          "count": 2,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.expose.cultists"
+          }
+        },
+        {
+          "id": "relic",
+          "type": "collect",
+          "item": "my_girlfriends_mod:stolen_relic",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.expose.relic"
+          }
+        }
+      ],
+      "next": "summit"
+    },
+    "summit": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.summit"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "haven",
+          "type": "go_to",
+          "location": {
+            "settlement": "neutral_haven"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.summit.haven"
+          }
+        },
+        {
+          "id": "summit",
+          "type": "custom",
+          "hook": "peace_summit",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.peacemaker.summit.summit"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "title",
+      "title": "Peacemaker"
+    },
+    {
+      "type": "flag",
+      "flag": "peacemaker"
+    },
+    {
+      "type": "reputation",
+      "faction": "vampire",
+      "amount": 30
+    },
+    {
+      "type": "reputation",
+      "faction": "werewolf",
+      "amount": 30
+    },
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 15
+    },
+    {
+      "type": "memory",
+      "key": "peacemaker"
+    }
+  ],
+  "tags": [
+    "kingdom",
+    "cross_faction"
+  ]
+}

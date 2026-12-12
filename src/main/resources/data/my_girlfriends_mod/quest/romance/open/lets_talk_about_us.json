@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "player_setting": "romance.allow_multiple",
+    "config": [
+      "romance.multiple_relationships"
+    ],
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "not_flags": [
+      "open_relationship"
+    ]
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ask"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "quiet",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 50
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ask.quiet"
+          }
+        },
+        {
+          "id": "talk",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ask.talk"
+          }
+        },
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_open",
+              "if": {
+                "giver_style": "open"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ask.answer.yes"
+              }
+            },
+            {
+              "id": "think",
+              "next": "think",
+              "if": {
+                "giver_style": "curious"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ask.answer.think"
+              }
+            },
+            {
+              "id": "no",
+              "next": "decide",
+              "if": {
+                "giver_style": "exclusive"
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ask.answer.no"
+              }
+            }
+          ],
+          "resolved_by": "game",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ask.answer"
+          }
+        }
+      ]
+    },
+    "think": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.think"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "time",
+          "type": "survive",
+          "seconds": 2400,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.think.time"
+          }
+        },
+        {
+          "id": "talk",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.think.talk"
+          }
+        },
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_open",
+              "if": {
+                "affection_min": 70
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.think.answer.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "decide",
+              "if": {
+                "affection_max": 69
+              },
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.think.answer.no"
+              }
+            }
+          ],
+          "resolved_by": "game",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.think.answer"
+          }
+        }
+      ]
+    },
+    "decide": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.decide"
+      },
+      "objectives": [
+        {
+          "id": "you",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "stay",
+              "next": "end_exclusive",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.decide.you.stay"
+              }
+            },
+            {
+              "id": "part",
+              "next": "end_part",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.decide.you.part"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.decide.you"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_open": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ending.end_open"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "open_relationship",
+          "with": "giver"
+        },
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        },
+        {
+          "type": "memory",
+          "key": "honest_talk"
+        }
+      ]
+    },
+    "end_exclusive": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ending.end_exclusive"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        }
+      ]
+    },
+    "end_part": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.open.lets_talk_about_us.ending.end_part"
+      },
+      "rewards": [
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/recovery/breakup_talk"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "open",
+    "consent"
+  ]
+}

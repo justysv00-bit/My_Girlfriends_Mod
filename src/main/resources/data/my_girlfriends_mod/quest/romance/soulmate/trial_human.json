@@ -1,0 +1,167 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.soulmate.trial_human.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.soulmate.trial_human.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "giver": {
+      "species": "human"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted",
+      "max_stage": "devoted"
+    }
+  },
+  "start": "keepsake",
+  "stages": {
+    "keepsake": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.soulmate.trial_human.keepsake"
+      },
+      "objectives": [
+        {
+          "id": "locket",
+          "type": "has_item",
+          "item": "my_girlfriends_mod:braided_locket",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.trial_human.keepsake.locket"
+          }
+        }
+      ],
+      "next": "taken"
+    },
+    "taken": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.soulmate.trial_human.taken"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "follow",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 1200,
+            "spawn": "my_girlfriends_mod:encounter/captors_camp"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.trial_human.taken.follow"
+          }
+        },
+        {
+          "id": "captors",
+          "type": "kill",
+          "entity": "#my_girlfriends_mod:bandits",
+          "count": 6,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.trial_human.taken.captors"
+          }
+        },
+        {
+          "id": "free",
+          "type": "interact",
+          "interaction": "free_from_trap",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.trial_human.taken.free"
+          }
+        }
+      ],
+      "next": "vow"
+    },
+    "vow": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.soulmate.trial_human.vow"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "listen",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.trial_human.vow.listen"
+          }
+        },
+        {
+          "id": "consent",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_soulmates",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.soulmate.trial_human.vow.consent.yes"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.soulmate.trial_human.vow.consent.not_yet"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.soulmate.trial_human.vow.consent"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_soulmates": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.soulmate.trial_human.ending.end_soulmates"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "soulmate"
+        },
+        {
+          "type": "unlock",
+          "unlock": "soulmate_abilities"
+        },
+        {
+          "type": "memory",
+          "key": "soulmate_vow",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.soulmate.trial_human.ending.end_not_yet"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 5
+        },
+        {
+          "type": "flag",
+          "flag": "soulmate_offered"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "soulmate",
+    "human_partner",
+    "consent"
+  ]
+}

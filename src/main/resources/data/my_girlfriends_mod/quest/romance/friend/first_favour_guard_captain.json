@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_guard_captain.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_guard_captain.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "guard_captain"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_guard_captain.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_guard_captain.ask.ask"
+          }
+        }
+      ],
+      "next": "watch"
+    },
+    "watch": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_guard_captain.watch"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "watch",
+          "type": "survive",
+          "seconds": 900,
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_guard_captain.watch.watch"
+          }
+        },
+        {
+          "id": "thief",
+          "type": "kill",
+          "entity": "my_girlfriends_mod:village_thief",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_guard_captain.watch.thief"
+          }
+        }
+      ],
+      "next": "dawn"
+    },
+    "dawn": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_guard_captain.dawn"
+      },
+      "objectives": [
+        {
+          "id": "breakfast",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_guard_captain.dawn.breakfast"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "human_partner",
+    "guard_captain"
+  ]
+}

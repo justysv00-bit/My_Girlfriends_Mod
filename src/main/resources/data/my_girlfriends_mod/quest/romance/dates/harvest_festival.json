@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.harvest_festival.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.harvest_festival.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": "human"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.harvest_festival.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "square",
+          "type": "go_to",
+          "location": {
+            "settlement": "nearest_human",
+            "district": "square"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.harvest_festival.date.square"
+          }
+        },
+        {
+          "id": "pie",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:desserts",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.harvest_festival.date.pie"
+          }
+        },
+        {
+          "id": "dance",
+          "type": "interact",
+          "interaction": "slow_dance",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.harvest_festival.date.dance"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "harvest_festival",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date",
+    "human_partner"
+  ]
+}

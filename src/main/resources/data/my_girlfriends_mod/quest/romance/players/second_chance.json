@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.second_chance.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.second_chance.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.player_romance"
+    ],
+    "former_partners": true,
+    "both_players": {
+      "can_take_partner": true,
+      "same_faction_as_partners": true
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.second_chance.ask"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "together",
+          "type": "together",
+          "radius": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.second_chance.ask.together"
+          }
+        },
+        {
+          "id": "vote",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_yes",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.second_chance.ask.vote.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.second_chance.ask.vote.no"
+              }
+            }
+          ],
+          "vote": "unanimous_yes_else_first_no",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.second_chance.ask.vote"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.second_chance.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "partner",
+          "stage": "courting"
+        },
+        {
+          "type": "memory",
+          "key": "second_chance",
+          "location": "here"
+        }
+      ]
+    },
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.second_chance.ending.end_no"
+      },
+      "rewards": [
+        {
+          "type": "relationship_stage",
+          "with": "partner",
+          "stage": "friend"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "player_romance",
+    "second_chance"
+  ]
+}

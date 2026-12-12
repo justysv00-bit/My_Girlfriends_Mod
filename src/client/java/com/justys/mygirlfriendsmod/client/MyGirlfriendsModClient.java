@@ -18,6 +18,8 @@ public class MyGirlfriendsModClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		MyGirlfriendsMod.LOGGER.info("My Girlfriend's Mod client is loading!");
 		FreshnessTooltip.initialize();
+		BackpackKey.initialize();
+		LineMiningKey.initialize();
 		DonenessTooltip.initialize();
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
 				ModMenuTypes.OVEN, OvenScreen::new);

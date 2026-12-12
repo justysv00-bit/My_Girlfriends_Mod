@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_melancholy_scholar.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_melancholy_scholar.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "melancholy_scholar"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_melancholy_scholar.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_melancholy_scholar.ask.ask"
+          }
+        }
+      ],
+      "next": "ruins"
+    },
+    "ruins": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_melancholy_scholar.ruins"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "ruins",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 600,
+            "spawn": "my_girlfriends_mod:ruin/scholars_old_house"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_melancholy_scholar.ruins.ruins"
+          }
+        },
+        {
+          "id": "page",
+          "type": "collect",
+          "item": "my_girlfriends_mod:faded_journal_page",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_melancholy_scholar.ruins.page"
+          }
+        }
+      ],
+      "next": "return"
+    },
+    "return": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_melancholy_scholar.return"
+      },
+      "objectives": [
+        {
+          "id": "page",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:faded_journal_page",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_melancholy_scholar.return.page"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "vampire_partner",
+    "melancholy_scholar"
+  ]
+}

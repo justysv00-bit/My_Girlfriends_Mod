@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.the_turning.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.the_turning.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.transformation"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "soulmate"
+    },
+    "player_species_mix": "human_and_supernatural",
+    "supernatural_player_min_level": 30
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.the_turning.ask"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "first",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "confirm",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.the_turning.ask.first.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.the_turning.ask.first.no"
+              }
+            }
+          ],
+          "voter": "human_player",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.the_turning.ask.first"
+          }
+        }
+      ]
+    },
+    "confirm": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.the_turning.confirm"
+      },
+      "objectives": [
+        {
+          "id": "second",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "sire",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.the_turning.confirm.second.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.the_turning.confirm.second.no"
+              }
+            }
+          ],
+          "voter": "human_player",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.the_turning.confirm.second"
+          }
+        }
+      ]
+    },
+    "sire": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.the_turning.sire"
+      },
+      "objectives": [
+        {
+          "id": "sire_ok",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "rite",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.the_turning.sire.sire_ok.yes"
+              }
+            },
+            {
+              "id": "no",
+              "next": "end_no",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.the_turning.sire.sire_ok.no"
+              }
+            }
+          ],
+          "voter": "supernatural_player",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.the_turning.sire.sire_ok"
+          }
+        }
+      ]
+    },
+    "rite": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.the_turning.rite"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "place",
+          "type": "go_to",
+          "location": {
+            "settlement": "sire_faction_capital",
+            "district": "rite_site"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.the_turning.rite.place"
+          }
+        },
+        {
+          "id": "together",
+          "type": "together",
+          "radius": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.the_turning.rite.together"
+          }
+        },
+        {
+          "id": "rite",
+          "type": "custom",
+          "hook": "transform_complete",
+          "species": "sire_species",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.the_turning.rite.rite"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_no": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.the_turning.ending.end_no"
+      },
+      "rewards": []
+    }
+  },
+  "rewards": [
+    {
+      "type": "transform",
+      "species": "sire_species",
+      "sire": "partner"
+    },
+    {
+      "type": "memory",
+      "key": "turned_by_you"
+    }
+  ],
+  "tags": [
+    "player_romance",
+    "turning",
+    "consent"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.dates.campfire_stories.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.dates.campfire_stories.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "giver": {
+      "species": "werewolf"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "date",
+  "stages": {
+    "date": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.dates.campfire_stories.date"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "fire",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "pack_fire"
+          },
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.campfire_stories.date.fire"
+          }
+        },
+        {
+          "id": "story",
+          "type": "interact",
+          "interaction": "tell_story",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.dates.campfire_stories.date.story"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 4
+    },
+    {
+      "type": "memory",
+      "key": "campfire_stories",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "date",
+    "werewolf_partner"
+  ]
+}

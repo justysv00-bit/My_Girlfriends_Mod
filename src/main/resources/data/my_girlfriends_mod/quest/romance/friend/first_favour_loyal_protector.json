@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "loyal_protector"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "curious",
+      "max_stage": "curious"
+    }
+  },
+  "start": "ask",
+  "stages": {
+    "ask": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.ask"
+      },
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.ask.ask"
+          }
+        }
+      ],
+      "next": "build"
+    },
+    "build": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.build"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "logs",
+          "type": "collect",
+          "item": "#minecraft:logs",
+          "count": 32,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.build.logs"
+          }
+        },
+        {
+          "id": "door",
+          "type": "collect",
+          "item": "#minecraft:wooden_doors",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.build.door"
+          }
+        },
+        {
+          "id": "build",
+          "type": "custom",
+          "hook": "build_together",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.build.build"
+          }
+        }
+      ],
+      "next": "supper"
+    },
+    "supper": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.supper"
+      },
+      "objectives": [
+        {
+          "id": "eat",
+          "type": "interact",
+          "interaction": "share_meal",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.friend.first_favour_loyal_protector.supper.eat"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "relationship_stage",
+      "with": "giver",
+      "stage": "friend"
+    },
+    {
+      "type": "memory",
+      "key": "first_favour"
+    }
+  ],
+  "tags": [
+    "friend",
+    "werewolf_partner",
+    "loyal_protector"
+  ]
+}

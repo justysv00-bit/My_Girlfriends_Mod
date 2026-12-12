@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.kingdom.neutral_haven.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.kingdom.neutral_haven.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "friend"
+    },
+    "giver": {
+      "species": [
+        "vampire",
+        "werewolf"
+      ]
+    }
+  },
+  "start": "arrive",
+  "stages": {
+    "arrive": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.neutral_haven.arrive"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "haven",
+          "type": "discover",
+          "location": {
+            "structure": "#my_girlfriends_mod:neutral_havens",
+            "nearest": true
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.neutral_haven.arrive.haven"
+          }
+        },
+        {
+          "id": "warden",
+          "type": "talk_to",
+          "npc": {
+            "role": "warden",
+            "settlement": "neutral_haven"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.neutral_haven.arrive.warden"
+          }
+        }
+      ],
+      "next": "keep_peace"
+    },
+    "keep_peace": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.kingdom.neutral_haven.keep_peace"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "student",
+          "type": "escort",
+          "npc": {
+            "spawned": "haven_student"
+          },
+          "location": {
+            "settlement": "neutral_haven"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.neutral_haven.keep_peace.student"
+          }
+        },
+        {
+          "id": "dorm",
+          "type": "custom",
+          "hook": "dispute_resolution",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.neutral_haven.keep_peace.dorm"
+          }
+        },
+        {
+          "id": "smuggler",
+          "type": "kill",
+          "entity": "my_girlfriends_mod:silver_smuggler",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.kingdom.neutral_haven.keep_peace.smuggler"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "reputation",
+      "faction": "vampire",
+      "amount": 5
+    },
+    {
+      "type": "reputation",
+      "faction": "werewolf",
+      "amount": 5
+    },
+    {
+      "type": "unlock",
+      "unlock": "haven_safe_passage"
+    },
+    {
+      "type": "memory",
+      "key": "neutral_haven"
+    }
+  ],
+  "tags": [
+    "kingdom"
+  ]
+}

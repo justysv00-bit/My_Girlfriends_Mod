@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.at_their_bedside.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.at_their_bedside.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "partner_gravely_wounded"
+  },
+  "start": "wounded",
+  "stages": {
+    "wounded": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.at_their_bedside.wounded"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "bed",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.at_their_bedside.wounded.bed"
+          }
+        },
+        {
+          "id": "healer",
+          "type": "talk_to",
+          "npc": {
+            "role": "healer",
+            "settlement": "giver_home"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.at_their_bedside.wounded.healer"
+          }
+        }
+      ],
+      "next": "watch"
+    },
+    "watch": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.at_their_bedside.watch"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "vigil",
+          "type": "survive",
+          "seconds": 1200,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.at_their_bedside.watch.vigil"
+          }
+        },
+        {
+          "id": "read",
+          "type": "interact",
+          "interaction": "read_aloud",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.at_their_bedside.watch.read"
+          }
+        },
+        {
+          "id": "broth",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:soups",
+          "count": 1,
+          "optional": true,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.at_their_bedside.watch.broth"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "memory",
+      "key": "at_their_bedside"
+    }
+  ],
+  "tags": [
+    "event"
+  ]
+}

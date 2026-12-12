@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.open.one_big_household.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.open.one_big_household.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "flags": [
+      "open_relationship",
+      "partners_friends"
+    ],
+    "relationship": {
+      "with": "giver",
+      "min_stage": "devoted"
+    },
+    "partners_min": 2
+  },
+  "start": "home",
+  "stages": {
+    "home": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.open.one_big_household.home"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "build",
+          "type": "custom",
+          "hook": "build_together",
+          "blueprint": "any_home_beds_for_all",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.one_big_household.home.build"
+          }
+        },
+        {
+          "id": "chest",
+          "type": "interact",
+          "interaction": "place_shared_chest",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.one_big_household.home.chest"
+          }
+        },
+        {
+          "id": "dinner",
+          "type": "bake",
+          "item": "#my_girlfriends_mod:savoury_pies",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.open.one_big_household.home.dinner"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "unlock",
+      "unlock": "shared_home_group"
+    },
+    {
+      "type": "flag",
+      "flag": "living_together"
+    },
+    {
+      "type": "memory",
+      "key": "one_big_household",
+      "location": "here"
+    }
+  ],
+  "tags": [
+    "open",
+    "home"
+  ]
+}

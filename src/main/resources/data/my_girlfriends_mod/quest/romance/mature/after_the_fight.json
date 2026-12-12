@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.after_the_fight.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.after_the_fight.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    },
+    "trigger": "survived_hard_battle_together"
+  },
+  "start": "after",
+  "stages": {
+    "after": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.after_the_fight.after"
+      },
+      "objectives": [
+        {
+          "id": "then",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "kiss",
+              "next": "end_kiss",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.after_the_fight.after.then.kiss"
+              }
+            },
+            {
+              "id": "more",
+              "next": "end_home",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.after_the_fight.after.then.more"
+              }
+            },
+            {
+              "id": "tend",
+              "next": "end_tend",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.after_the_fight.after.then.tend"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.after_the_fight.after.then"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_kiss": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.after_the_fight.ending.end_kiss"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "memory",
+          "key": "still_breathing"
+        }
+      ]
+    },
+    "end_home": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.after_the_fight.ending.end_home"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 10
+        },
+        {
+          "type": "memory",
+          "key": "still_breathing"
+        }
+      ]
+    },
+    "end_tend": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.after_the_fight.ending.end_tend"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "memory",
+          "key": "still_breathing"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "mature",
+    "intimacy",
+    "combat"
+  ]
+}

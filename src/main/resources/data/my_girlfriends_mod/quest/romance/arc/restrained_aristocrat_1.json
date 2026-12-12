@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_1.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_1.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "giver": {
+      "archetype": "restrained_aristocrat"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "confidant"
+    }
+  },
+  "start": "beat",
+  "stages": {
+    "beat": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_1.beat"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "gallery",
+          "type": "go_to",
+          "location": {
+            "settlement": "giver_home",
+            "district": "residence"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_1.beat.gallery"
+          }
+        },
+        {
+          "id": "listen",
+          "type": "interact",
+          "interaction": "deep_talk",
+          "target": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_1.beat.listen"
+          }
+        }
+      ],
+      "next": "end"
+    },
+    "end": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_1.end"
+      },
+      "objectives": [
+        {
+          "id": "close",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.arc.restrained_aristocrat_1.end.close"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 8
+    },
+    {
+      "type": "memory",
+      "key": "the_portrait"
+    },
+    {
+      "type": "badge",
+      "badge": "arc_1",
+      "with": "giver"
+    }
+  ],
+  "tags": [
+    "arc",
+    "vampire_partner",
+    "restrained_aristocrat"
+  ]
+}

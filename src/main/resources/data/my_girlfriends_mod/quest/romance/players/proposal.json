@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "category": "couple",
+  "scope": "couple",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.players.proposal.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.players.proposal.summary"
+  },
+  "giver": {
+    "game": "romance"
+  },
+  "requires": {
+    "partner": {
+      "kind": "player"
+    },
+    "config": [
+      "romance.marriage"
+    ],
+    "relationship": {
+      "with": "partner",
+      "min_stage": "soulmate"
+    },
+    "not_flags": [
+      "engaged",
+      "married"
+    ],
+    "both_players": {
+      "can_marry": true
+    }
+  },
+  "start": "ring",
+  "stages": {
+    "ring": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.players.proposal.ring"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "ring",
+          "type": "craft",
+          "item": "#my_girlfriends_mod:engagement_rings",
+          "count": 1,
+          "voter": "proposer",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.proposal.ring.ring"
+          }
+        },
+        {
+          "id": "together",
+          "type": "together",
+          "radius": 4,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.proposal.ring.together"
+          }
+        },
+        {
+          "id": "answer",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "yes",
+              "next": "end_yes",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.proposal.ring.answer.yes"
+              }
+            },
+            {
+              "id": "not_yet",
+              "next": "end_not_yet",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.players.proposal.ring.answer.not_yet"
+              }
+            }
+          ],
+          "voter": "proposed",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.players.proposal.ring.answer"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_yes": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.proposal.ending.end_yes"
+      },
+      "rewards": [
+        {
+          "type": "flag",
+          "flag": "engaged"
+        },
+        {
+          "type": "memory",
+          "key": "proposal",
+          "location": "here"
+        }
+      ]
+    },
+    "end_not_yet": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.players.proposal.ending.end_not_yet"
+      },
+      "rewards": []
+    }
+  },
+  "tags": [
+    "player_romance",
+    "marriage",
+    "consent"
+  ]
+}

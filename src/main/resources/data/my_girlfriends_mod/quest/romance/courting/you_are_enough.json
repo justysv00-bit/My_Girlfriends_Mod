@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.courting.you_are_enough.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.courting.you_are_enough.summary"
+  },
+  "giver": {
+    "npc": "romance_candidate"
+  },
+  "requires": {
+    "flags": [
+      "asked_once"
+    ],
+    "giver": {
+      "trait": "not_good_enough"
+    },
+    "relationship": {
+      "with": "giver",
+      "min_stage": "confidant",
+      "max_stage": "confidant"
+    }
+  },
+  "start": "show",
+  "stages": {
+    "show": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.courting.you_are_enough.show"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "compliment",
+          "type": "interact",
+          "interaction": "compliment",
+          "target": "giver",
+          "count": 3,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courting.you_are_enough.show.compliment"
+          }
+        },
+        {
+          "id": "letter",
+          "type": "craft",
+          "item": "my_girlfriends_mod:love_letter",
+          "count": 1,
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courting.you_are_enough.show.letter"
+          }
+        },
+        {
+          "id": "give_letter",
+          "type": "deliver",
+          "item": "my_girlfriends_mod:love_letter",
+          "count": 1,
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.courting.you_are_enough.show.give_letter"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "affection",
+      "with": "giver",
+      "amount": 10
+    },
+    {
+      "type": "start_quest",
+      "quest": "my_girlfriends_mod:romance/courting/ask_to_court"
+    }
+  ],
+  "tags": [
+    "courting",
+    "trait"
+  ]
+}

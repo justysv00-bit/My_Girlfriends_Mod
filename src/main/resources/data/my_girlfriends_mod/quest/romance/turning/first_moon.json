@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.turning.first_moon.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.turning.first_moon.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "player": {
+      "species": [
+        "werewolf"
+      ],
+      "max_species_level": 5
+    },
+    "giver": {
+      "species": "werewolf"
+    }
+  },
+  "start": "rage",
+  "stages": {
+    "rage": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.first_moon.rage"
+      },
+      "objectives": [
+        {
+          "id": "calm",
+          "type": "custom",
+          "hook": "self_rage_control",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.first_moon.rage.calm"
+          }
+        }
+      ],
+      "next": "silver"
+    },
+    "silver": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.first_moon.silver"
+      },
+      "objectives": [
+        {
+          "id": "smith",
+          "type": "talk_to",
+          "npc": {
+            "role": "smith",
+            "settlement": "werewolf_capital"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.first_moon.silver.smith"
+          }
+        }
+      ],
+      "next": "run"
+    },
+    "run": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.turning.first_moon.run"
+      },
+      "objectives": [
+        {
+          "id": "run",
+          "type": "interact",
+          "interaction": "run_together",
+          "target": "giver",
+          "time": {
+            "moon": "full",
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.turning.first_moon.run.run"
+          }
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "xp",
+      "amount": 300
+    },
+    {
+      "type": "memory",
+      "key": "first_moon"
+    }
+  ],
+  "tags": [
+    "turning",
+    "tutorial"
+  ]
+}

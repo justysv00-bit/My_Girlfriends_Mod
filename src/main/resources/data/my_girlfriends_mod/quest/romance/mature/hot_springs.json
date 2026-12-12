@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.mature.hot_springs.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.mature.hot_springs.summary"
+  },
+  "giver": {
+    "npc": "partner"
+  },
+  "requires": {
+    "config": [
+      "romance.mature"
+    ],
+    "player_setting": "romance.mature",
+    "relationship": {
+      "with": "giver",
+      "min_stage": "courting"
+    }
+  },
+  "repeatable": {
+    "cooldown_days": 7
+  },
+  "start": "find",
+  "stages": {
+    "find": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.mature.hot_springs.find"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "spring",
+          "type": "go_to",
+          "location": {
+            "near": "giver",
+            "radius": 1000,
+            "spawn": "my_girlfriends_mod:feature/hot_spring"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.hot_springs.find.spring"
+          }
+        },
+        {
+          "id": "soak",
+          "type": "interact",
+          "interaction": "swim_together",
+          "target": "giver",
+          "time": {
+            "window": "night"
+          },
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.hot_springs.find.soak"
+          }
+        },
+        {
+          "id": "then",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "tease",
+              "next": "end_tease",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.hot_springs.find.then.tease"
+              }
+            },
+            {
+              "id": "closer",
+              "next": "end_closer",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.mature.hot_springs.find.then.closer"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.mature.hot_springs.find.then"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_tease": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.hot_springs.ending.end_tease"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 6
+        },
+        {
+          "type": "memory",
+          "key": "hot_springs",
+          "location": "here"
+        }
+      ]
+    },
+    "end_closer": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.mature.hot_springs.ending.end_closer"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "giver",
+          "amount": 8
+        },
+        {
+          "type": "memory",
+          "key": "hot_springs",
+          "location": "here"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "mature",
+    "date",
+    "flirting"
+  ]
+}

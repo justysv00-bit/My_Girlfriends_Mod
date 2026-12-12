@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "category": "romance",
+  "scope": "solo",
+  "title": {
+    "translate": "quest.my_girlfriends_mod.events.two_suitors.title"
+  },
+  "summary": {
+    "translate": "quest.my_girlfriends_mod.events.two_suitors.summary"
+  },
+  "giver": {
+    "npc": "rival_suitor",
+    "species": "opposite_of_partner"
+  },
+  "requires": {
+    "relationship": {
+      "with": "partner",
+      "min_stage": "beloved"
+    },
+    "config": [
+      "romance.rival_suitors"
+    ],
+    "player_setting": "romance.rival_suitors"
+  },
+  "start": "gifts",
+  "stages": {
+    "gifts": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.two_suitors.gifts"
+      },
+      "mode": "all",
+      "objectives": [
+        {
+          "id": "suitor",
+          "type": "talk_to",
+          "npc": "giver",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.two_suitors.gifts.suitor"
+          }
+        },
+        {
+          "id": "partner",
+          "type": "talk_to",
+          "npc": "partner",
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.two_suitors.gifts.partner"
+          }
+        }
+      ],
+      "next": "standoff"
+    },
+    "standoff": {
+      "journal": {
+        "translate": "quest.my_girlfriends_mod.events.two_suitors.standoff"
+      },
+      "objectives": [
+        {
+          "id": "decide",
+          "type": "choice",
+          "npc": "giver",
+          "options": [
+            {
+              "id": "stay_kind",
+              "next": "end_kind",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.two_suitors.standoff.decide.stay_kind"
+              }
+            },
+            {
+              "id": "stay_cold",
+              "next": "end_cold",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.two_suitors.standoff.decide.stay_cold"
+              }
+            },
+            {
+              "id": "switch",
+              "next": "end_switch",
+              "label": {
+                "translate": "quest.my_girlfriends_mod.events.two_suitors.standoff.decide.switch"
+              }
+            }
+          ],
+          "text": {
+            "translate": "quest.my_girlfriends_mod.events.two_suitors.standoff.decide"
+          }
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end_kind": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.two_suitors.ending.end_kind"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "partner",
+          "amount": 10
+        },
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "friend"
+        },
+        {
+          "type": "memory",
+          "key": "two_suitors"
+        }
+      ]
+    },
+    "end_cold": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.two_suitors.ending.end_cold"
+      },
+      "rewards": [
+        {
+          "type": "affection",
+          "with": "partner",
+          "amount": 10
+        },
+        {
+          "type": "flag",
+          "flag": "bitter_rival",
+          "with": "giver"
+        }
+      ]
+    },
+    "end_switch": {
+      "outcome": {
+        "translate": "quest.my_girlfriends_mod.events.two_suitors.ending.end_switch"
+      },
+      "rewards": [
+        {
+          "type": "relationship_end",
+          "with": "partner",
+          "mode": "switched"
+        },
+        {
+          "type": "flag",
+          "flag": "heartbreak",
+          "with": "partner"
+        },
+        {
+          "type": "start_quest",
+          "quest": "my_girlfriends_mod:romance/recovery/mending_fences"
+        },
+        {
+          "type": "relationship_stage",
+          "with": "giver",
+          "stage": "confidant"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "event",
+    "rival_suitor",
+    "cross_faction"
+  ]
+}
