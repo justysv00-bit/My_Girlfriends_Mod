@@ -36,6 +36,8 @@ public final class VeinMiner {
 
 	/** Most blocks one break will mine. A big vanilla ore vein is about 20. */
 	public static final int MAX_ORES = 64;
+	/** Shovel veins are smaller: 10 blocks in total, counting the one you mine. */
+	public static final int MAX_SHOVEL_BLOCKS = 9;
 	/** How far (in blocks, any direction) from the first ore we follow the vein. */
 	public static final int MAX_REACH = 8;
 
@@ -88,7 +90,8 @@ public final class VeinMiner {
 		// Only chain if this tool could actually harvest the block; otherwise we'd just destroy the vein.
 		if (!player.hasCorrectToolForDrops(state)) return;
 
-		List<BlockPos> blocks = findVein(level, origin, sameVein);
+		int max = tool == MiningTool.SHOVEL ? MAX_SHOVEL_BLOCKS : MAX_ORES;
+		List<BlockPos> blocks = findVein(level, origin, sameVein, max);
 		if (blocks.isEmpty()) return;
 
 		BulkBreak.breakAll(level, player, blocks, sameVein, tool.items, origin);
@@ -103,14 +106,14 @@ public final class VeinMiner {
 	}
 
 	/** Every matching ore touching the first one (corners count), nearest first. */
-	private static List<BlockPos> findVein(ServerLevel level, BlockPos origin, Predicate<BlockState> sameVein) {
+	private static List<BlockPos> findVein(ServerLevel level, BlockPos origin, Predicate<BlockState> sameVein, int max) {
 		List<BlockPos> ores = new ArrayList<>();
 		Set<BlockPos> seen = new HashSet<>();
 		ArrayDeque<BlockPos> queue = new ArrayDeque<>();
 		seen.add(origin);
 		queue.add(origin);
 
-		while (!queue.isEmpty() && ores.size() < MAX_ORES) {
+		while (!queue.isEmpty() && ores.size() < max) {
 			BlockPos current = queue.poll();
 			for (int dx = -1; dx <= 1; dx++) {
 				for (int dy = -1; dy <= 1; dy++) {
@@ -121,7 +124,7 @@ public final class VeinMiner {
 								|| Math.abs(next.getY() - origin.getY()) > MAX_REACH
 								|| Math.abs(next.getZ() - origin.getZ()) > MAX_REACH) continue;
 						if (!seen.add(next)) continue;
-						if (ores.size() < MAX_ORES && sameVein.test(level.getBlockState(next))) {
+						if (ores.size() < max && sameVein.test(level.getBlockState(next))) {
 							ores.add(next);
 							queue.add(next);
 						}
