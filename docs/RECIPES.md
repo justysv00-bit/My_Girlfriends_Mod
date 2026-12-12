@@ -95,8 +95,10 @@ You **upgrade the tool you already have**, so enchantments and wear carry over.
 |---|---|
 | Iron Hammer | `B` = iron block, `I` = iron ingot, `S` = stick (shaped, below) |
 | Iron Excavator | `B` = iron block, `S` = stick (shaped, below) |
-| Diamond Hammer | Iron Hammer + 6 diamonds in a crafting table |
-| Diamond Excavator | Iron Excavator + 3 diamonds in a crafting table |
+| Gold Hammer | Iron Hammer + 6 gold ingots in a crafting table |
+| Gold Excavator | Iron Excavator + 3 gold ingots in a crafting table |
+| Diamond Hammer | Gold Hammer + 6 diamonds in a crafting table |
+| Diamond Excavator | Gold Excavator + 3 diamonds in a crafting table |
 | Netherite Hammer / Excavator | Smithing table: netherite upgrade template + the diamond one + netherite ingot. Doesn't burn in lava. |
 
 **Iron Hammer**

@@ -8,8 +8,12 @@ you hit. Hit a wall and you dig a 3x3 tunnel face; hit the floor and you dig a 3
 | Hammer | stone, ores, deepslate, netherrack, end stone... | pickaxe |
 | Excavator | dirt, grass, sand, gravel, clay, snow, soul sand... | shovel (right-click still makes paths) |
 
-Tiers: **Iron → Diamond → Netherite**. You upgrade the tool you already have, so its enchantments
-and wear come with it (recipes in `RECIPES.md`).
+Tiers: **Iron → Gold → Diamond → Netherite** (same order as the backpacks). You upgrade the tool you
+already have, so its enchantments and wear come with it (recipes in `RECIPES.md`).
+
+Gold here isn't vanilla gold (which is weaker than stone). It mines what iron can, is a bit faster and
+tougher than iron (905 base durability, speed 7), and keeps gold's high enchantability, so it gets
+better enchantments at the table. Repaired with gold ingots.
 
 ## Rules
 - **Sneak to mine just one block.** With a hammer, sneaking on an ore vein-mines instead (if vein mining is in).

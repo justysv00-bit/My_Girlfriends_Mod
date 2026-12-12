@@ -25,9 +25,22 @@ public final class ModTools {
 	/** They're heavy: they dig at 60% of the speed of a normal pickaxe or shovel. */
 	public static final float SPEED_MULTIPLIER = 0.6f;
 
+	/**
+	 * Gold sits between iron and diamond, like the backpacks. Vanilla gold tools are weaker than
+	 * stone, so this isn't vanilla gold: it mines what iron can, is faster and tougher than iron,
+	 * and keeps gold's high enchantability. Repaired with gold ingots.
+	 */
+	public static final ToolMaterial GOLD = new ToolMaterial(ToolMaterial.IRON.incorrectBlocksForDrops(),
+			(ToolMaterial.IRON.durability() + ToolMaterial.DIAMOND.durability()) / 2, // 905
+			7.0f, // iron 6, diamond 8
+			2.5f, // iron 2, diamond 3
+			ToolMaterial.GOLD.enchantmentValue(),
+			ToolMaterial.GOLD.repairItems());
+
 	// ---------- Hammers (3x3, like a pickaxe) ----------
 
 	public static final Item IRON_HAMMER = hammer("iron_hammer", ToolMaterial.IRON, new Item.Properties());
+	public static final Item GOLD_HAMMER = hammer("gold_hammer", GOLD, new Item.Properties());
 	public static final Item DIAMOND_HAMMER = hammer("diamond_hammer", ToolMaterial.DIAMOND, new Item.Properties());
 	/** Like netherite gear, it doesn't burn up in lava or fire. */
 	public static final Item NETHERITE_HAMMER = hammer("netherite_hammer", ToolMaterial.NETHERITE,
@@ -36,6 +49,7 @@ public final class ModTools {
 	// ---------- Excavators (3x3, like a shovel) ----------
 
 	public static final Item IRON_EXCAVATOR = excavator("iron_excavator", ToolMaterial.IRON, new Item.Properties());
+	public static final Item GOLD_EXCAVATOR = excavator("gold_excavator", GOLD, new Item.Properties());
 	public static final Item DIAMOND_EXCAVATOR = excavator("diamond_excavator", ToolMaterial.DIAMOND, new Item.Properties());
 	public static final Item NETHERITE_EXCAVATOR = excavator("netherite_excavator", ToolMaterial.NETHERITE,
 			new Item.Properties().fireResistant());
@@ -73,9 +87,11 @@ public final class ModTools {
 	public static void initialize() {
 		CreativeModeTabEvents.modifyOutputEvent(ModCreativeTabs.MAIN_TAB_KEY).register(output -> {
 			output.accept(IRON_HAMMER);
+			output.accept(GOLD_HAMMER);
 			output.accept(DIAMOND_HAMMER);
 			output.accept(NETHERITE_HAMMER);
 			output.accept(IRON_EXCAVATOR);
+			output.accept(GOLD_EXCAVATOR);
 			output.accept(DIAMOND_EXCAVATOR);
 			output.accept(NETHERITE_EXCAVATOR);
 		});
