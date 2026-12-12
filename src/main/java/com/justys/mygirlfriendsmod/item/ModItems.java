@@ -1,8 +1,11 @@
 package com.justys.mygirlfriendsmod.item;
 
 import com.justys.mygirlfriendsmod.MyGirlfriendsMod;
+import com.justys.mygirlfriendsmod.backpack.BackpackItem;
+import com.justys.mygirlfriendsmod.backpack.BackpackTier;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -13,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 /**
@@ -71,6 +75,25 @@ public final class ModItems {
 	public static final Item SPOILED_BATTER = register("spoiled_batter", Item::new, new Item.Properties());
 	public static final Item MOLDY_FOOD = register("moldy_food", Item::new,
 			new Item.Properties().food(SPOILED_FOOD, SPOILED_FOOD_EFFECT));
+
+	// ---------- Backpacks ----------
+	// Extra inventory you carry around. Each tier has one more row (18 -> 54 slots),
+	// and you upgrade by crafting your current backpack with better materials.
+	// The items inside come along. See backpack/BackpackItem.java and docs/RECIPES.md.
+
+	public static final Item LEATHER_BACKPACK = registerBackpack("leather_backpack", BackpackTier.LEATHER, new Item.Properties());
+	public static final Item IRON_BACKPACK = registerBackpack("iron_backpack", BackpackTier.IRON, new Item.Properties());
+	public static final Item GOLD_BACKPACK = registerBackpack("gold_backpack", BackpackTier.GOLD, new Item.Properties());
+	public static final Item DIAMOND_BACKPACK = registerBackpack("diamond_backpack", BackpackTier.DIAMOND, new Item.Properties());
+	/** Like netherite gear, it doesn't burn up in lava or fire. */
+	public static final Item NETHERITE_BACKPACK = registerBackpack("netherite_backpack", BackpackTier.NETHERITE,
+			new Item.Properties().fireResistant());
+
+	/** Backpacks don't stack, and start with an empty "container" component like a shulker box. */
+	private static Item registerBackpack(String name, BackpackTier tier, Item.Properties settings) {
+		return register(name, props -> new BackpackItem(tier, props),
+				settings.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+	}
 
 	// ---------- Registration helper ----------
 

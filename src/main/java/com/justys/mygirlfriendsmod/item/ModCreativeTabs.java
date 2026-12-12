@@ -39,6 +39,11 @@ public final class ModCreativeTabs {
 				output.accept(ModItems.RANCID_BUTTER);
 				output.accept(ModItems.SPOILED_BATTER);
 				output.accept(ModItems.MOLDY_FOOD);
+				output.accept(ModItems.LEATHER_BACKPACK);
+				output.accept(ModItems.IRON_BACKPACK);
+				output.accept(ModItems.GOLD_BACKPACK);
+				output.accept(ModItems.DIAMOND_BACKPACK);
+				output.accept(ModItems.NETHERITE_BACKPACK);
 			})
 			.build();
 
