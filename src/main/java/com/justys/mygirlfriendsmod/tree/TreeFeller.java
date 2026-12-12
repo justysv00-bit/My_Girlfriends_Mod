@@ -23,8 +23,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Tree felling: break the bottom log of a natural tree with an axe and the rest of the
- * tree comes down with it.
+ * Tree felling: hold Shift and break the bottom log of a natural tree with an axe, and the
+ * rest of the tree comes down with it.
  *
  * <p>Runs on the server only. Every extra log is broken through the player's own
  * {@code gameMode.destroyBlock}, the same path as a normal left-click break, so tool
@@ -55,8 +55,9 @@ public final class TreeFeller {
 	private static void onLogBroken(ServerLevel level, ServerPlayer player, BlockPos stump, BlockState state) {
 		if (felling) return;
 		if (!state.is(BlockTags.LOGS)) return;
-		// Sneak to break just one log. Creative and spectator are left alone so builds are safe.
-		if (player.isShiftKeyDown() || player.isCreative() || player.isSpectator()) return;
+		// Only while holding Shift (sneaking), so normal chopping stays one log at a time.
+		// Creative and spectator are left alone so builds are safe.
+		if (!player.isShiftKeyDown() || player.isCreative() || player.isSpectator()) return;
 		if (!player.getMainHandItem().is(ItemTags.AXES)) return;
 		// Only from the bottom: if there's a log underneath, this was a log in the middle of the trunk.
 		if (level.getBlockState(stump.below()).is(BlockTags.LOGS)) return;

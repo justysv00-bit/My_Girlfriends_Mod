@@ -1,6 +1,6 @@
 # Tree felling
 
-Break the **bottom log** of a tree with an **axe** and the whole tree comes down at once.
+Hold **Shift** and break the **bottom log** of a tree with an **axe**, and the whole tree comes down at once.
 Tracked in issue #36 (milestone 0.3.0). Code: `src/main/java/com/justys/mygirlfriendsmod/tree/TreeFeller.java`.
 
 ## Rules
@@ -8,7 +8,7 @@ Tracked in issue #36 (milestone 0.3.0). Code: `src/main/java/com/justys/mygirlfr
 |---|---|
 | Needs an axe in your main hand | Feels earned, and you can still punch single logs |
 | Only from the bottom log (no log directly underneath) | Breaking a log in the middle of a trunk stays normal |
-| Sneak to break just one log | Easy way to opt out |
+| Only while holding Shift (sneaking) | Normal chopping stays one log at a time; Shift is the only key the server can see without extra client code |
 | Survival and adventure only | Creative builders never lose a build by accident |
 | Each log costs 1 durability (Unbreaking works) | Same as mining by hand |
 | Stops before your axe would break | Never lose a favourite axe to a big tree |
@@ -27,9 +27,10 @@ and land-claim mods apply to every log, not just the first.
 
 ## Known limits
 - If a player builds right against a natural tree using the **same** log type and the logs touch,
-  the build's logs can come down with the tree. Sneak when chopping next to a build.
+  the build's logs can come down with the tree. Don't hold Shift when chopping next to a build.
 - Two trees of the same wood whose logs touch (big dark oak forests) can fall together.
 
 ## Possible later
-- Server config: turn on/off, max logs, require sneaking instead of not sneaking.
+- Server config: turn on/off, max logs.
+- A rebindable "Fell tree" key (e.g. Ctrl) instead of Shift. Needs a client keybind plus a network packet, and Ctrl clashes with sprint by default.
 - Fast leaf decay after felling.
