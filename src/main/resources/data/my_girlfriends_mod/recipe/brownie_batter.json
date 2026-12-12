@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "food",
+  "category": "misc",
   "ingredients": [
     "my_girlfriends_mod:mixing_bowl",
     "my_girlfriends_mod:chocolate",

@@ -223,7 +223,7 @@ open(f"{A}/lang/en_us.json", "a").write("\n")
 for rid, ings, count in RECIPES:
     assert len(ings) <= 9, rid
     ing = [i if i.startswith("#") else M(i) for i in ings]
-    json.dump({"type": "minecraft:crafting_shapeless", "category": "food", "ingredients": ing,
+    json.dump({"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ing,
                "result": {"count": count, "id": M(rid)}}, open(f"{D}/{rid}.json", "w"), indent=2)
 
 # Java

@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "food",
+  "category": "misc",
   "ingredients": [
     "my_girlfriends_mod:cupcake_batter",
     "minecraft:sweet_berries",

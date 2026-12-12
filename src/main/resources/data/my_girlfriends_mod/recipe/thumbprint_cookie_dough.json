@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "food",
+  "category": "misc",
   "ingredients": [
     "my_girlfriends_mod:cookie_dough",
     "my_girlfriends_mod:sweet_berry_jam"
