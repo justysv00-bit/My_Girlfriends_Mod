@@ -5,7 +5,9 @@ import com.justys.mygirlfriendsmod.block.ModBlocks;
 import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
 import com.justys.mygirlfriendsmod.villager.ModVillagers;
 import com.justys.mygirlfriendsmod.component.ModComponents;
+import com.justys.mygirlfriendsmod.food.BakingRecipes;
 import com.justys.mygirlfriendsmod.food.Freshness;
+import com.justys.mygirlfriendsmod.menu.ModMenuTypes;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
 import com.justys.mygirlfriendsmod.item.ModTools;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
@@ -38,6 +40,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
 		ModVillagers.initialize(); // Baker villager, needs the oven
+		ModMenuTypes.initialize();
 		ModCreativeTabs.initialize();
 
 		// Food spoilage (0.3.0)
@@ -52,6 +55,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		VeinMiner.initialize();
 		LineMiner.initialize(); // Ctrl toggles straight-line mining with a pickaxe
 		LOGGER.info("Tree felling and vein mining are on (hold Shift); line mining toggles with Ctrl");
+		BakingRecipes.initialize();
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */

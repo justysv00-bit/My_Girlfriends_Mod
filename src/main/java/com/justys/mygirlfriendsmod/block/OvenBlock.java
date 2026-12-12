@@ -3,45 +3,72 @@ package com.justys.mygirlfriendsmod.block;
 import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
 import com.justys.mygirlfriendsmod.block.entity.OvenBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.MenuProvider;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.AbstractFurnaceBlock;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The oven block. AbstractFurnaceBlock already gives us everything a furnace has:
- * facing direction, the LIT state, fuel and cooking, and hopper support.
- * We only say which block entity to use and how to open its screen.
+ * The oven block: faces the player, glows while LIT, and opens the oven screen.
+ * All the baking happens in {@link OvenBlockEntity}.
  */
-public class OvenBlock extends AbstractFurnaceBlock {
+public class OvenBlock extends BaseEntityBlock {
+	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+	public static final BooleanProperty LIT = BlockStateProperties.LIT;
+
 	public OvenBlock(Properties properties) {
 		super(properties);
+		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
 	}
 
-	/** Each placed oven gets its own block entity, which stores its items, fuel and bake progress. */
+	@Override
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		builder.add(FACING, LIT);
+	}
+
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+	}
+
+	// No @Override on purpose (see IceboxBlock).
+	protected RenderShape getRenderShape(BlockState state) {
+		return RenderShape.MODEL;
+	}
+
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return new OvenBlockEntity(pos, state);
 	}
 
-	/** Makes the oven "tick" (update every game tick) on the server, which is where baking happens. */
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		return createFurnaceTicker(level, type, ModBlockEntities.OVEN);
+		if (!(level instanceof ServerLevel)) return null;
+		return createTickerHelper(type, ModBlockEntities.OVEN, (l, pos, s, oven) -> oven.serverTick((ServerLevel) l, pos, s));
 	}
 
-	/** Right-clicking opens the oven screen. */
 	@Override
-	protected void openContainer(Level level, BlockPos pos, Player player) {
-		if (level.getBlockEntity(pos) instanceof OvenBlockEntity oven) {
-			player.openMenu((MenuProvider) oven);
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof OvenBlockEntity oven) {
+			player.openMenu(oven);
 		}
+		return InteractionResult.SUCCESS;
 	}
 
 	/** Client-only visuals: a little steam rises from the top while the oven is on. */

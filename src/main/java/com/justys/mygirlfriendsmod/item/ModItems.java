@@ -94,6 +94,8 @@ public final class ModItems {
 		return register(name, props -> new BackpackItem(tier, props),
 				settings.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
 	}
+	/** What you get if you leave food in the oven far too long. */
+	public static final Item BURNT_LUMP = register("burnt_lump", Item::new, new Item.Properties());
 
 	// ---------- Registration helper ----------
 

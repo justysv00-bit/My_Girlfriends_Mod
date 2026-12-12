@@ -44,6 +44,7 @@ public final class ModCreativeTabs {
 				output.accept(ModItems.GOLD_BACKPACK);
 				output.accept(ModItems.DIAMOND_BACKPACK);
 				output.accept(ModItems.NETHERITE_BACKPACK);
+				output.accept(ModItems.BURNT_LUMP);
 			})
 			.build();
 
