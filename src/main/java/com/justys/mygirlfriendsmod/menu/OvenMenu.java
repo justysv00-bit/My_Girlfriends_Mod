@@ -49,14 +49,14 @@ public class OvenMenu extends AbstractContainerMenu {
 		container.startOpen(inventory.player);
 
 		for (int tray = 0; tray < OvenBlockEntity.TRAYS; tray++) {
-			addSlot(new Slot(container, tray, TRAY_X + tray * SLOT_SIZE, TRAY_Y) {
+			addSlot(new Slot(container, tray, TRAY_X + tray * SLOT_SIZE, TRAY_Y, Slot.Section.INPUT) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return BakingRecipes.forInput(stack.getItem()) != null;
 				}
 			});
 		}
-		addSlot(new Slot(container, OvenBlockEntity.FUEL_SLOT, FUEL_X, FUEL_Y) {
+		addSlot(new Slot(container, OvenBlockEntity.FUEL_SLOT, FUEL_X, FUEL_Y, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return isFuel(stack);
