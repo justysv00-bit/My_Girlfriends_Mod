@@ -14,6 +14,9 @@ import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
 import com.justys.mygirlfriendsmod.harvest.LineMiner;
 import com.justys.mygirlfriendsmod.harvest.VeinMiner;
 import com.justys.mygirlfriendsmod.item.BakeryItems;
+import com.justys.mygirlfriendsmod.item.KitchenItems;
+import com.justys.mygirlfriendsmod.food.HotFood;
+import com.justys.mygirlfriendsmod.food.Proofing;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import com.justys.mygirlfriendsmod.tree.TreeFeller;
 import net.fabricmc.api.ModInitializer;
@@ -38,6 +41,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModComponents.initialize();
 		ModItems.initialize();
 		BakeryItems.initialize();
+		KitchenItems.initialize();
 		ModTools.initialize(); // hammers and excavators (3x3 mining)
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
@@ -58,6 +62,8 @@ public class MyGirlfriendsMod implements ModInitializer {
 		LineMiner.initialize(); // Ctrl toggles straight-line mining with a pickaxe
 		LOGGER.info("Tree felling and vein mining are on (hold Shift); line mining toggles with Ctrl");
 		BakingRecipes.initialize();
+		Proofing.initialize();
+		HotFood.initialize();
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */

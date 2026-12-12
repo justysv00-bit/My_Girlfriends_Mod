@@ -30,6 +30,24 @@ public final class ModComponents {
 			MyGirlfriendsMod.id("doneness"),
 			DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
+	/** When this dough started rising, in game time (see food/Proofing). */
+	public static final DataComponentType<Long> PROOF_START = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			MyGirlfriendsMod.id("proof_start"),
+			DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
+
+	/** How well a baked bread rose: 0 dense (not proofed), 1 well risen, 2 flat (overproofed). */
+	public static final DataComponentType<Integer> RISE = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			MyGirlfriendsMod.id("rise"),
+			DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+	/** Fresh out of the oven or pan: too hot to eat until this game time. */
+	public static final DataComponentType<Long> HOT_UNTIL = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			MyGirlfriendsMod.id("hot_until"),
+			DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
+
 	public static void initialize() {
 		MyGirlfriendsMod.LOGGER.info("Registered data components");
 	}

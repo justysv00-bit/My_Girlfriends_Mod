@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "contents=0,facing=north": {
+      "model": "my_girlfriends_mod:block/frying_pan_empty"
+    },
+    "contents=0,facing=east": {
+      "model": "my_girlfriends_mod:block/frying_pan_empty",
+      "y": 90
+    },
+    "contents=0,facing=south": {
+      "model": "my_girlfriends_mod:block/frying_pan_empty",
+      "y": 180
+    },
+    "contents=0,facing=west": {
+      "model": "my_girlfriends_mod:block/frying_pan_empty",
+      "y": 270
+    },
+    "contents=1,facing=north": {
+      "model": "my_girlfriends_mod:block/frying_pan_cooking"
+    },
+    "contents=1,facing=east": {
+      "model": "my_girlfriends_mod:block/frying_pan_cooking",
+      "y": 90
+    },
+    "contents=1,facing=south": {
+      "model": "my_girlfriends_mod:block/frying_pan_cooking",
+      "y": 180
+    },
+    "contents=1,facing=west": {
+      "model": "my_girlfriends_mod:block/frying_pan_cooking",
+      "y": 270
+    },
+    "contents=2,facing=north": {
+      "model": "my_girlfriends_mod:block/frying_pan_done"
+    },
+    "contents=2,facing=east": {
+      "model": "my_girlfriends_mod:block/frying_pan_done",
+      "y": 90
+    },
+    "contents=2,facing=south": {
+      "model": "my_girlfriends_mod:block/frying_pan_done",
+      "y": 180
+    },
+    "contents=2,facing=west": {
+      "model": "my_girlfriends_mod:block/frying_pan_done",
+      "y": 270
+    }
+  }
+}

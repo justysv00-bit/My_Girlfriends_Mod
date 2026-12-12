@@ -6,6 +6,7 @@ import com.justys.mygirlfriendsmod.food.BakingRecipes;
 import com.justys.mygirlfriendsmod.food.Doneness;
 import com.justys.mygirlfriendsmod.food.OvenFuel;
 import com.justys.mygirlfriendsmod.food.OvenTemperature;
+import com.justys.mygirlfriendsmod.food.Proofing;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import com.justys.mygirlfriendsmod.menu.OvenMenu;
 import net.minecraft.core.BlockPos;
@@ -25,6 +26,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -53,6 +55,8 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
 	public static final float ROOM_TEMP = 20f;
 	/** Food doesn't bake at all below this. */
 	public static final float MIN_BAKE_TEMP = 100f;
+	/** Baked food stays hot for 1 minute. */
+	public static final int HOT_TICKS = 1200;
 
 	// ContainerData indexes, shared with OvenMenu and OvenScreen.
 	public static final int DATA_TEMP = 0;
@@ -74,6 +78,8 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
 	private int burnTotal;
 	/** Baking progress per tray, in "ticks at the right temperature". */
 	private final float[] progress = new float[TRAYS];
+	/** How well the dough in each tray had risen when it went in (Proofing.Rise ordinal), or -1. */
+	private final int[] rise = {-1, -1, -1, -1};
 
 	/** Lets the screen read (and the dial button change) the oven's numbers. */
 	private final ContainerData data = new ContainerData() {
@@ -174,7 +180,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
 	}
 
 	/** Builds the item for a doneness stage, with its food value adjusted. */
-	private static ItemStack bakedStack(BakingRecipes.Bake bake, Doneness doneness, int count) {
+	private static ItemStack bakedStack(BakingRecipes.Bake bake, Doneness doneness, int count, int rise, long now) {
 		if (doneness == Doneness.BURNT) {
 			return new ItemStack(ModItems.BURNT_LUMP, count);
 		}
@@ -190,8 +196,20 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
 				case PERFECT -> new FoodProperties(food.nutrition(), food.saturation() + 2f, food.canAlwaysEat());
 				default -> food;
 			};
+			// How well the dough rose before baking
+			if (rise >= 0) {
+				out.set(ModComponents.RISE, rise);
+				adjusted = switch (Proofing.Rise.values()[rise]) {
+					case DENSE -> new FoodProperties(Math.max(1, Math.round(adjusted.nutrition() * 0.75f)),
+							adjusted.saturation(), adjusted.canAlwaysEat());
+					case RISEN -> new FoodProperties(adjusted.nutrition() + 1, adjusted.saturation(), adjusted.canAlwaysEat());
+					case FLAT -> new FoodProperties(adjusted.nutrition(), adjusted.saturation() * 0.5f, adjusted.canAlwaysEat());
+				};
+			}
 			out.set(DataComponents.FOOD, adjusted);
 		}
+		// Fresh from the oven: too hot to eat for a minute (faster on a cooling rack)
+		out.set(ModComponents.HOT_UNTIL, now + HOT_TICKS);
 		return out;
 	}
 
@@ -243,7 +261,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
 			if (after != before) {
 				items.set(tray, after == Doneness.RAW
 						? new ItemStack(bake.input(), stack.getCount())
-						: bakedStack(bake, after, stack.getCount()));
+						: bakedStack(bake, after, stack.getCount(), rise[tray], level.getGameTime()));
 				changed = true;
 				if (after == Doneness.PERFECT) {
 					level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 1f, 1.5f);
@@ -275,6 +293,9 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
 			ItemStack old = items.get(slot);
 			if (!ItemStack.isSameItemSameComponents(old, stack)) {
 				progress[slot] = startProgressFor(stack);
+				Level level = getLevel();
+				rise[slot] = Proofing.isProofable(stack) && level != null
+						? Proofing.rise(stack, level.getGameTime()).ordinal() : -1;
 			}
 		}
 		super.setItem(slot, stack);
@@ -349,6 +370,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
 		burnTotal = input.getIntOr("BurnTotal", 0);
 		for (int i = 0; i < TRAYS; i++) {
 			progress[i] = input.getIntOr("Progress" + i, 0) / 10f;
+			rise[i] = input.getIntOr("Rise" + i, -1);
 		}
 	}
 
@@ -362,6 +384,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
 		output.putInt("BurnTotal", burnTotal);
 		for (int i = 0; i < TRAYS; i++) {
 			output.putInt("Progress" + i, Math.round(progress[i] * 10));
+			output.putInt("Rise" + i, rise[i]);
 		}
 	}
 }

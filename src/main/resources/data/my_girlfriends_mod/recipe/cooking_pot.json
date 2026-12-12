@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "minecraft:stick",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "S S",
+    "I I",
+    "III"
+  ],
+  "result": {
+    "id": "my_girlfriends_mod:cooking_pot"
+  }
+}

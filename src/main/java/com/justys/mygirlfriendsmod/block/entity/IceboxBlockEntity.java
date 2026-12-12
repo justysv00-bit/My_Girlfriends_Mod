@@ -3,6 +3,7 @@ package com.justys.mygirlfriendsmod.block.entity;
 import com.justys.mygirlfriendsmod.block.IceboxBlock;
 import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.food.Perishable;
+import com.justys.mygirlfriendsmod.food.Proofing;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -126,6 +127,7 @@ public class IceboxBlockEntity extends BaseContainerBlockEntity {
 			if (p != null) {
 				Freshness.age(stack, coldTime, p.iceboxRate());
 			}
+			Proofing.age(stack, coldTime, 0.25); // dough rises 4x slower in the cold
 		}
 		lastAgedAt = now;
 		Freshness.update(this, now);

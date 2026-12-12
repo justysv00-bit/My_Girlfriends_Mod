@@ -1,6 +1,7 @@
 package com.justys.mygirlfriendsmod.food;
 
 import com.justys.mygirlfriendsmod.item.BakeryItems;
+import com.justys.mygirlfriendsmod.item.KitchenItems;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import java.util.HashMap;
 import java.util.Map;
@@ -28,6 +29,7 @@ public final class BakingRecipes {
 	public static void initialize() {
 		add(new Bake(ModItems.CUPCAKE_BATTER, ModItems.VANILLA_CUPCAKE, OvenTemperature.MEDIUM, minutes(20), 1f));
 		BakeryItems.registerBakes();
+		KitchenItems.registerBakes();
 		add(new Bake(ModItems.DOUGH, Items.BREAD, OvenTemperature.HIGH, minutes(25), 1f));
 	}
 

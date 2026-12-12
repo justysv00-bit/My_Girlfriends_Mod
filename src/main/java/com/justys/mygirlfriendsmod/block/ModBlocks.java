@@ -62,6 +62,32 @@ public final class ModBlocks {
 					.strength(1.5f)
 					.noOcclusion());
 
+	/** Wood/coal stove: right-click with fuel to light it. Heats a pot or pan on top. */
+	public static final Block STOVE = register("stove", StoveBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.METAL)
+					.strength(3.5f)
+					.requiresCorrectToolForDrops()
+					.lightLevel(state -> state.getValue(StoveBlock.LIT) ? 10 : 0));
+
+	public static final Block COOKING_POT = register("cooking_pot", CookingPotBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.METAL)
+					.strength(2.0f)
+					.noOcclusion());
+
+	public static final Block FRYING_PAN = register("frying_pan", FryingPanBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.METAL)
+					.strength(1.0f)
+					.noOcclusion());
+
+	public static final Block COOLING_RACK = register("cooling_rack", CoolingRackBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.METAL)
+					.strength(1.0f)
+					.noOcclusion());
+
 	// ---------- Registration helper ----------
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
