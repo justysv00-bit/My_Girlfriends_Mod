@@ -29,6 +29,7 @@
   "item.my_girlfriends_mod.gold_backpack": "Gold Backpack",
   "item.my_girlfriends_mod.diamond_backpack": "Diamond Backpack",
   "item.my_girlfriends_mod.netherite_backpack": "Netherite Backpack",
+  "key.my_girlfriends_mod.open_backpack": "Open Backpack",
   "tooltip.my_girlfriends_mod.perishable": "Perishable",
   "tooltip.my_girlfriends_mod.freshness.fresh": "Fresh (spoils in ~%s min)",
   "tooltip.my_girlfriends_mod.freshness.good": "Good (spoils in ~%s min)",
