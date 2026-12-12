@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:iron_block",
+    "I": "#minecraft:iron_tool_materials",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "BIB",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "id": "my_girlfriends_mod:iron_hammer"
+  }
+}

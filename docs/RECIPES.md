@@ -87,6 +87,32 @@ Vanilla Cupcake restores 5 hunger (same as bread) with a little more saturation.
 ## From wheat to cupcakes (shopping list for 4 cupcakes)
 2 wheat → 2 flour (1 for batter, keep 1), 1 sugar cane, 1 egg, 2 milk buckets (1 for butter, 1 for batter).
 
+## Hammers and excavators (3x3 mining)
+Mine a **3x3 area, 1 block deep**, facing the side you hit. **Sneak** to mine one block. See `AREA_MINING.md`.
+You **upgrade the tool you already have**, so enchantments and wear carry over.
+
+| Tool | How to make it |
+|---|---|
+| Iron Hammer | `B` = iron block, `I` = iron ingot, `S` = stick (shaped, below) |
+| Iron Excavator | `B` = iron block, `S` = stick (shaped, below) |
+| Diamond Hammer | Iron Hammer + 6 diamonds in a crafting table |
+| Diamond Excavator | Iron Excavator + 3 diamonds in a crafting table |
+| Netherite Hammer / Excavator | Smithing table: netherite upgrade template + the diamond one + netherite ingot. Doesn't burn in lava. |
+
+**Iron Hammer**
+```
+B I B
+  S
+  S
+```
+
+**Iron Excavator**
+```
+B
+S
+S
+```
+
 ## Spoilage (0.3.0)
 Food now goes off. Hover over food to see how fresh it is.
 
