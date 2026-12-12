@@ -5,6 +5,7 @@ import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
 import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
+import com.justys.mygirlfriendsmod.item.ModTools;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import net.fabricmc.api.ModInitializer;
@@ -28,6 +29,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		// and everything before the creative tab lists it.
 		ModComponents.initialize();
 		ModItems.initialize();
+		ModTools.initialize(); // hammers and excavators (3x3 mining)
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
 		ModCreativeTabs.initialize();

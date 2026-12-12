@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "group": "my_girlfriends_mod_hammer_upgrade",
+  "input": "my_girlfriends_mod:iron_hammer",
+  "material": "#minecraft:diamond_tool_materials",
+  "material_count": 6,
+  "result": {
+    "id": "my_girlfriends_mod:diamond_hammer"
+  }
+}
