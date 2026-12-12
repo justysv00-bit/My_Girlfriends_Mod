@@ -26,7 +26,7 @@ public class BackpackSlot extends Slot {
 	public static final Identifier EMPTY_ICON = MyGirlfriendsMod.id("container/slot/backpack");
 
 	public BackpackSlot(Inventory inventory) {
-		super(inventory, INVENTORY_SLOT, X, Y);
+		super(inventory, INVENTORY_SLOT, X, Y, Slot.Section.EQUIPMENT);
 	}
 
 	@Override
