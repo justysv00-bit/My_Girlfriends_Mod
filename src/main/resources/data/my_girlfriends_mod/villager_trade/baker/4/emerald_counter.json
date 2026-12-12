@@ -1,0 +1,13 @@
+{
+  "gives": {
+    "id": "my_girlfriends_mod:counter",
+    "count": 3
+  },
+  "max_uses": 12,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 3
+  },
+  "xp": 15
+}

@@ -1,0 +1,13 @@
+{
+  "gives": {
+    "id": "my_girlfriends_mod:cupcake_batter",
+    "count": 4
+  },
+  "max_uses": 12,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "xp": 10
+}
