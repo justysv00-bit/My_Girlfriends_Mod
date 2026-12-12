@@ -102,3 +102,28 @@ Food now goes off. Hover over food to see how fresh it is.
 
 1 Minecraft day = 20 real minutes. Food is checked once a second in your inventory and every
 5 seconds in an icebox or cupboard. Food in ordinary chests isn't checked until you pick it up.
+
+## Backpacks
+Extra inventory you carry with you. **Right-click** a backpack in your hand to open it.
+Each tier has one more row, and you **upgrade the backpack you already have**: everything inside comes with it.
+
+| Tier | Slots | How to make it |
+|---|---|---|
+| Leather Backpack | 18 (2 rows) | `L` = leather, `S` = string, `C` = chest (shaped, below) |
+| Iron Backpack | 27 (3 rows) | Leather Backpack + 8 iron ingots in a crafting table |
+| Gold Backpack | 36 (4 rows) | Iron Backpack + 8 gold ingots in a crafting table |
+| Diamond Backpack | 45 (5 rows) | Gold Backpack + 8 diamonds in a crafting table |
+| Netherite Backpack | 54 (6 rows) | Smithing table: netherite upgrade template + Diamond Backpack + netherite ingot. Doesn't burn in lava. |
+
+**Leather Backpack** (shaped)
+```
+L S L
+L C L
+L L L
+```
+
+Rules (these keep it fair and dupe-free on a server):
+- Backpacks don't stack, and you can't put a backpack or shulker box inside a backpack.
+- While a backpack is open, its own slot is locked (no moving, dropping or swapping it).
+- Items stay inside the backpack when you drop it, store it, or die with it.
+- Food inside a backpack spoils at the normal rate.

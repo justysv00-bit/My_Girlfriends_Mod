@@ -30,6 +30,7 @@ Justys and Emilie move ideas between the sections below.
 - Twilight/Vampire Diaries/Vampire Knights -style vampires and werewolves - handsome and romanceable (Emilie)
 - Baking - new foods, oven, fridge, cupboards and baking tools (Emilie)
 - Multiplayer romance - players can date, marry and share homes (Justys)
+- Backpacks - tiered backpacks for extra inventory, upgraded with better materials (Justys)
 
 ## 🤔 Maybe later
 *Good ideas that aren't a priority yet.*
