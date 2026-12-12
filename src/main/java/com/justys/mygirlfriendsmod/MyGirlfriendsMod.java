@@ -8,6 +8,7 @@ import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
+import com.justys.mygirlfriendsmod.harvest.LineMiner;
 import com.justys.mygirlfriendsmod.harvest.VeinMiner;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import com.justys.mygirlfriendsmod.tree.TreeFeller;
@@ -47,7 +48,8 @@ public class MyGirlfriendsMod implements ModInitializer {
 		// Hold Shift: axe fells the whole tree, pickaxe mines the whole ore vein
 		TreeFeller.initialize();
 		VeinMiner.initialize();
-		LOGGER.info("Tree felling and vein mining are on (hold Shift)");
+		LineMiner.initialize(); // Ctrl toggles straight-line mining with a pickaxe
+		LOGGER.info("Tree felling and vein mining are on (hold Shift); line mining toggles with Ctrl");
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */
