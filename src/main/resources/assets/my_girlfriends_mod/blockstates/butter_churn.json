@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "my_girlfriends_mod:block/butter_churn_empty"
+    },
+    "stage=1": {
+      "model": "my_girlfriends_mod:block/butter_churn_milk"
+    },
+    "stage=2": {
+      "model": "my_girlfriends_mod:block/butter_churn_cream"
+    },
+    "stage=3": {
+      "model": "my_girlfriends_mod:block/butter_churn_butter"
+    }
+  }
+}

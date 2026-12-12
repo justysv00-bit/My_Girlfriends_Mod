@@ -65,23 +65,123 @@ S S
 Decoration for now. Chopping and cutting recipes come in 0.3.0.
 
 ## Ingredients (shapeless: any arrangement)
-| Result | Ingredients |
+| Result | How |
 |---|---|
-| 1 Flour | Rolling Pin + Wheat |
-| 2 Butter | Mixing Bowl + Milk Bucket |
+| 1 Flour | Roll Wheat on a **Counter** with the Rolling Pin (3 rolls) |
+| 2 Butter, 2 Cream | Churn milk in the **Butter Churn** (see below) |
 | 3 Dough | Mixing Bowl + 2 Flour + Egg + Water Bucket |
 | 4 Cupcake Batter | Mixing Bowl + Flour + Sugar + Egg + Milk Bucket + Butter |
+| 2 Salt | Mixing Bowl + Water Bucket |
+| 3 Chocolate Bar | Mixing Bowl + 2 Cocoa Beans + Sugar + Milk Bucket |
+| 2 Cream Cheese | Mixing Bowl + 2 Cream + Salt |
+| 4 Frosting | Mixing Bowl + 2 Sugar + Butter + Cream |
+| 1 Sweet Berry Jam | 3 Sweet Berries + Sugar + Glass Bottle |
+| 3 Pastry Dough | Mixing Bowl + 2 Flour + Butter + Water Bucket |
+| 4 Cookie Dough | Mixing Bowl + 2 Flour + Butter + Sugar + Egg |
+| 2 Sweet Dough | Mixing Bowl + Dough + Egg + Butter + Sugar |
+| 1 Rolled Pastry | Roll Pastry Dough on a **Counter** (3 rolls) |
 
-Any egg works (white, brown or blue).
+Any egg works (white, brown or blue). Jam gives the glass bottle back when you use it.
+
+## Butter Churn
+Shaped: `S` stick, `P` any planks, `I` iron ingot.
+```
+ S
+P I P
+P P P
+```
+1. Right-click with a **Milk Bucket** to pour it in (you keep the bucket).
+2. Right-click with an empty hand to churn. Each churn makes you a tiny bit hungry.
+3. After **8** churns it's **Cream**: sneak + right-click to scoop out 2 Cream.
+4. Or keep going: after **20** churns it's **Butter**. Right-click to take 2 Butter.
+
+## Rolling on the counter
+1. Right-click a **Counter** with the base (Wheat, Dough, Pastry Dough or Cookie Dough) to put it down.
+2. Right-click with any extras to add them on top.
+3. Right-click with the **Rolling Pin** until it's done (the action bar counts the rolls). Each finished roll costs the pin 1 durability.
+4. Right-click with an empty hand to pick it up. This also gives back unfinished work.
+
+| Result | Base | Extras | Rolls |
+|---|---|---|---|
+| 1 Flour | Wheat | none | 3 |
+| 1 Rolled Pastry | Pastry Dough | none | 3 |
+| 1 Baguette Dough | Dough | Salt | 4 |
+| 2 Pretzel Dough | Dough | 2 Salt | 4 |
+| 2 Unbaked Croissant | Dough | 2 Butter (the "folds") | 3 |
+| 4 Cut Sugar Cookies | Cookie Dough | Sugar | 2 |
 
 ## Baking (0.3.0 oven)
 Put raw food in the trays, fuel in the fuel slot, and click the dial button to pick a temperature.
 The oven preheats about 1 °C per tick, then bakes. Take food out when you hear the **ding**.
+All baked goods (and their raw versions) are in the **My Girlfriend's Bakery** creative tab.
 
-| Result | From | Dial | Time to Perfect |
+### Classics
+| Baked good | Raw item | Dial | Time to Perfect |
 |---|---|---|---|
 | Vanilla Cupcake | Cupcake Batter | Medium 180° | ~17 s |
 | Bread | Dough | High 220° | ~21 s |
+
+### Breads
+| Baked good | Raw item (how to make it) | Dial | Time to Perfect | Hunger | Keeps (room / icebox / cupboard days) |
+|---|---|---|---|---|---|
+| Baguette | Baguette Dough: rolled on the counter | High 220° | ~21 s | 6 | 2 / 1 / 3 |
+| Brioche | Brioche Dough: 1 from Sweet Dough + Egg | Medium 180° | ~25 s | 6 | 3 / 5 / 4 |
+| Butter Croissant | Unbaked Croissant: rolled on the counter | High 220° | ~15 s | 4 | 2 / 4 / 3 |
+| Honey Sticky Bun | Unbaked Sticky Buns: 2 from Sweet Dough + Honey Bottle | Medium 180° | ~21 s | 5 | 3 / 5 / 4 |
+| Soft Pretzel | Pretzel Dough: rolled on the counter | High 220° | ~10 s | 4 | 2 / 3 / 3 |
+| Dinner Roll | Dinner Roll Dough: 3 from Dough + Butter | Medium 180° | ~12 s | 3 | 3 / 5 / 4 |
+| Pumpkin Bread | Pumpkin Bread Batter: 1 from Mixing Bowl + Cupcake Batter + Pumpkin | Medium 180° | ~50 s | 7 | 4 / 7 / 5 |
+| Hardtack | Hardtack Dough: 4 from Mixing Bowl + 2 Flour + Salt + Water Bucket | Low 160° | ~50 s | 3 | never spoils |
+
+### Cookies
+| Baked good | Raw item (how to make it) | Dial | Time to Perfect | Hunger | Keeps (room / icebox / cupboard days) |
+|---|---|---|---|---|---|
+| Sugar Cookie | Cut Sugar Cookies: rolled on the counter | Medium 180° | ~8 s | 2 | 7 / 10 / 10 |
+| Chocolate Chip Cookie | Chocolate Chip Cookie Dough: 4 from Cookie Dough + Chocolate Bar | Medium 180° | ~9 s | 2 | 5 / 8 / 8 |
+| Shortbread | Shortbread Dough: 4 from Mixing Bowl + 2 Flour + 2 Butter + Sugar | Low 160° | ~17 s | 2 | 14 / 20 / 20 |
+| Jam Thumbprint Cookie | Jam Thumbprint Dough: 4 from Cookie Dough + Sweet Berry Jam | Medium 180° | ~10 s | 2 | 5 / 8 / 8 |
+| Honey Cookie | Honey Cookie Dough: 4 from Cookie Dough + Honey Bottle | Medium 180° | ~8 s | 2 | 7 / 10 / 10 |
+| Pink Macaron | Macaron Batter: 4 from Mixing Bowl + 2 Sugar + Egg + Flour + Pink Dye | Low 160° | ~12 s (narrow Perfect window!) | 2 | 3 / 7 / 5 |
+
+### Desserts
+| Baked good | Raw item (how to make it) | Dial | Time to Perfect | Hunger | Keeps (room / icebox / cupboard days) |
+|---|---|---|---|---|---|
+| Chocolate Cupcake | Chocolate Cupcake Batter: 1 from Cupcake Batter + Chocolate Bar | Medium 180° | ~17 s | 5 | 3 / 6 / 6 |
+| Sweet Berry Muffin | Sweet Berry Muffin Batter: 1 from Cupcake Batter + 2 Sweet Berries | Medium 180° | ~18 s | 5 | 3 / 5 / 5 |
+| Fudge Brownie | Brownie Batter: 4 from Mixing Bowl + 2 Chocolate Bar + Butter + Egg + Flour + Sugar | Medium 180° | ~21 s | 4 | 4 / 7 / 6 |
+| Carrot Cake | Carrot Cake Batter: 1 from Mixing Bowl + Cupcake Batter + 2 Carrot + Cream Cheese | Medium 180° | ~29 s | 8 | 2 / 6 / 4 |
+| Cheesecake | Unbaked Cheesecake: 1 from 2 Cream Cheese + Egg + Sugar + Shortbread | Low 160° | ~50 s | 8 | 1 / 5 / 2 |
+| Cream Puff | Choux Pastry: 4 from Mixing Bowl + Butter + Flour + Egg + Water Bucket | High 220° | ~25 s | 3 | 1 / 3 / 2 |
+| Scone | Scone Dough: 4 from Mixing Bowl + 2 Flour + Butter + Milk Bucket | High 220° | ~12 s | 3 | 2 / 3 / 3 |
+| Glow Berry Tart | Unbaked Glow Berry Tart: 1 from Rolled Pastry + 2 Glow Berries + Cream | Medium 180° | ~21 s | 5 | 1 / 4 / 2 |
+
+### Pies
+| Baked good | Raw item (how to make it) | Dial | Time to Perfect | Hunger | Keeps (room / icebox / cupboard days) |
+|---|---|---|---|---|---|
+| Apple Pie | Unbaked Apple Pie: 1 from 2 Rolled Pastry + 2 Apple + Sugar | High 220° | ~42 s | 8 | 2 / 5 / 3 |
+| Sweet Berry Pie | Unbaked Sweet Berry Pie: 1 from 2 Rolled Pastry + 3 Sweet Berries + Sugar | Medium 180° | ~38 s | 8 | 2 / 5 / 3 |
+| Honey Custard Pie | Unbaked Honey Custard Pie: 1 from Rolled Pastry + Honey Bottle + Egg + Milk Bucket | Medium 180° | ~33 s | 8 | 2 / 5 / 3 |
+| Chocolate Cream Pie | Unbaked Chocolate Cream Pie: 1 from Rolled Pastry + 2 Chocolate Bar + Cream | Medium 180° | ~29 s | 8 | 1 / 5 / 2 |
+
+### Treats made from baked goods (crafting)
+| Result | Ingredients |
+|---|---|
+| Scone with Jam & Cream | Scone + Sweet Berry Jam + Cream |
+| Frosted Cupcake | Vanilla Cupcake + Frosting |
+
+## Drinks (crafting, you get the glass bottle back when you drink)
+| Drink | Ingredients | Hunger | Effect |
+|---|---|---|---|
+| Hot Cocoa | Glass Bottle + Milk Bucket + Chocolate Bar + Sugar | 3 | Regeneration 5 s |
+| Apple Juice | Glass Bottle + 2 Apple + Sugar | 3 | none |
+| Sweet Berry Juice | Glass Bottle + 3 Sweet Berries | 2 | none |
+| Glow Berry Fizz | Glass Bottle + 2 Glow Berries + Sugar | 2 | Night Vision 90 s |
+| Melon Juice | Glass Bottle + 3 Melon Slice | 2 | none |
+| Carrot Juice | Glass Bottle + 2 Carrot | 3 | none |
+| Honey Milk | Glass Bottle + Milk Bucket + Honey Bottle | 4 | Regeneration 3 s |
+| Pumpkin Spice Latte | Glass Bottle + Pumpkin + Milk Bucket + Sugar + Cocoa Beans | 4 | Speed 60 s |
+
+Drinks spoil into **Spoiled Juice** (can make you queasy). Cream, cream cheese and frosting spoil into **Curdled Cream**.
 
 Doneness: Raw → **Underbaked** (70%) → **Perfect** (100%, ding!) → **Overbaked** → **Burnt Lump**.
 Perfect lasts 30% of the bake time (at least 15 s), Overbaked another 50% (at least 20 s).
@@ -92,6 +192,7 @@ Perfect lasts 30% of the bake time (at least 15 s), Overbaked another 50% (at le
 - Fuel: coal, charcoal, coal blocks, lava buckets (you get the bucket back), blaze rods, wood, sticks.
 
 Cupcakes no longer bake in a furnace or smoker. Use the oven.
+
 Vanilla Cupcake restores 5 hunger (same as bread) with a little more saturation.
 
 ## Baker villager
@@ -100,7 +201,7 @@ butter, cupcakes, kitchen tools and kitchen blocks for emeralds, and buy flour, 
 cocoa, honey and cupcakes back. Full trade list in `BAKER_VILLAGER.md`.
 
 ## From wheat to cupcakes (shopping list for 4 cupcakes)
-2 wheat → 2 flour (1 for batter, keep 1), 1 sugar cane, 1 egg, 2 milk buckets (1 for butter, 1 for batter).
+2 wheat → 2 flour on the counter (1 for batter, keep 1), 1 sugar cane, 1 egg, 2 milk buckets (1 churned into butter, 1 for batter).
 
 ## Hammers and excavators (3x3 mining)
 Mine a **3x3 area, 1 block deep**, facing the side you hit. **Sneak** to mine one block. See `AREA_MINING.md`.

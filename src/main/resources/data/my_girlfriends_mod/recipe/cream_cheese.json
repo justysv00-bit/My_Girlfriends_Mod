@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "my_girlfriends_mod:mixing_bowl",
+    "my_girlfriends_mod:cream",
+    "my_girlfriends_mod:cream",
+    "my_girlfriends_mod:salt"
+  ],
+  "result": {
+    "count": 2,
+    "id": "my_girlfriends_mod:cream_cheese"
+  }
+}

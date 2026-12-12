@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "my_girlfriends_mod:cookie_dough",
+    "my_girlfriends_mod:sweet_berry_jam"
+  ],
+  "result": {
+    "count": 4,
+    "id": "my_girlfriends_mod:thumbprint_cookie_dough"
+  }
+}

@@ -43,7 +43,7 @@ public final class ModBlocks {
 					.strength(2.5f));
 
 	/** Kitchen counter with a stone top. Same on every side so rows of counters join up seamlessly. */
-	public static final Block COUNTER = register("counter", Block::new,
+	public static final Block COUNTER = register("counter", CounterBlock::new,
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.WOOD)
 					.strength(2.5f));
@@ -53,6 +53,13 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.WOOD)
 					.strength(0.5f)
+					.noOcclusion());
+
+	/** Hand-cranked butter churn: pour in milk, churn into cream, keep churning for butter. */
+	public static final Block BUTTER_CHURN = register("butter_churn", ButterChurnBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.WOOD)
+					.strength(1.5f)
 					.noOcclusion());
 
 	// ---------- Registration helper ----------

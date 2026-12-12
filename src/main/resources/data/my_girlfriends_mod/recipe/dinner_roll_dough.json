@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "my_girlfriends_mod:dough",
+    "my_girlfriends_mod:butter"
+  ],
+  "result": {
+    "count": 3,
+    "id": "my_girlfriends_mod:dinner_roll_dough"
+  }
+}

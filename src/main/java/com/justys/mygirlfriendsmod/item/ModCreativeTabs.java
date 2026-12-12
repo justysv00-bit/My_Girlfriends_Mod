@@ -27,6 +27,7 @@ public final class ModCreativeTabs {
 				output.accept(ModBlocks.CUPBOARD);
 				output.accept(ModBlocks.COUNTER);
 				output.accept(ModBlocks.CUTTING_BOARD);
+				output.accept(ModBlocks.BUTTER_CHURN);
 				output.accept(ModItems.MIXING_BOWL);
 				output.accept(ModItems.ROLLING_PIN);
 				output.accept(ModItems.FLOUR);
@@ -48,7 +49,27 @@ public final class ModCreativeTabs {
 			})
 			.build();
 
+	public static final ResourceKey<CreativeModeTab> BAKERY_TAB_KEY = ResourceKey.create(
+			BuiltInRegistries.CREATIVE_MODE_TAB.key(), MyGirlfriendsMod.id("bakery"));
+
+	/** Everything from the bakery: ingredients, breads, cookies, desserts, pies, drinks, then raw doughs. */
+	public static final CreativeModeTab BAKERY_TAB = FabricCreativeModeTab.builder()
+			.icon(() -> new ItemStack(BakeryItems.APPLE_PIE))
+			.title(Component.translatable("itemGroup.my_girlfriends_mod.bakery"))
+			.displayItems((params, output) -> {
+				BakeryItems.INGREDIENTS.forEach(output::accept);
+				BakeryItems.BREADS.forEach(output::accept);
+				BakeryItems.COOKIES.forEach(output::accept);
+				BakeryItems.DESSERTS.forEach(output::accept);
+				BakeryItems.PIES.forEach(output::accept);
+				BakeryItems.DRINKS.forEach(output::accept);
+				BakeryItems.RAW.forEach(output::accept);
+				BakeryItems.SPOILED.forEach(output::accept);
+			})
+			.build();
+
 	public static void initialize() {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, MAIN_TAB_KEY, MAIN_TAB);
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BAKERY_TAB_KEY, BAKERY_TAB);
 	}
 }

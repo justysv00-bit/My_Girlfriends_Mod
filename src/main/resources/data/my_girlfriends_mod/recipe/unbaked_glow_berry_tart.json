@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "my_girlfriends_mod:rolled_pastry",
+    "minecraft:glow_berries",
+    "minecraft:glow_berries",
+    "my_girlfriends_mod:cream"
+  ],
+  "result": {
+    "count": 1,
+    "id": "my_girlfriends_mod:unbaked_glow_berry_tart"
+  }
+}

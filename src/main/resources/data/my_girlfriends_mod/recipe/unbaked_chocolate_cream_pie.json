@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "my_girlfriends_mod:rolled_pastry",
+    "my_girlfriends_mod:chocolate",
+    "my_girlfriends_mod:chocolate",
+    "my_girlfriends_mod:cream"
+  ],
+  "result": {
+    "count": 1,
+    "id": "my_girlfriends_mod:unbaked_chocolate_cream_pie"
+  }
+}

@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
+    "work=0": {
       "model": "my_girlfriends_mod:block/counter"
+    },
+    "work=1": {
+      "model": "my_girlfriends_mod:block/counter_lump"
+    },
+    "work=2": {
+      "model": "my_girlfriends_mod:block/counter_rolled"
     }
   }
 }

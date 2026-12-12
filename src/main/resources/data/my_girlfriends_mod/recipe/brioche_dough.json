@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "my_girlfriends_mod:sweet_dough",
+    "#c:eggs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "my_girlfriends_mod:brioche_dough"
+  }
+}

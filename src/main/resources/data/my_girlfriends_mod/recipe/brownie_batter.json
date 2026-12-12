@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "my_girlfriends_mod:mixing_bowl",
+    "my_girlfriends_mod:chocolate",
+    "my_girlfriends_mod:chocolate",
+    "my_girlfriends_mod:butter",
+    "#c:eggs",
+    "my_girlfriends_mod:flour",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "count": 4,
+    "id": "my_girlfriends_mod:brownie_batter"
+  }
+}
