@@ -6,7 +6,9 @@ import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
+import com.justys.mygirlfriendsmod.harvest.VeinMiner;
 import com.justys.mygirlfriendsmod.item.ModItems;
+import com.justys.mygirlfriendsmod.tree.TreeFeller;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -35,6 +37,10 @@ public class MyGirlfriendsMod implements ModInitializer {
 		// Food spoilage (0.3.0)
 		Freshness.initialize();
 		SpoilageTicker.initialize();
+
+		// Hold Shift: axe fells the whole tree, pickaxe mines the whole ore vein
+		TreeFeller.initialize();
+		VeinMiner.initialize();
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */
