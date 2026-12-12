@@ -1,19 +1,16 @@
 package com.justys.mygirlfriendsmod.tree;
 
+import com.justys.mygirlfriendsmod.harvest.BulkBreak;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -26,10 +23,8 @@ import java.util.Set;
  * Tree felling: hold Shift and break the bottom log of a natural tree with an axe, and the
  * rest of the tree comes down with it.
  *
- * <p>Runs on the server only. Every extra log is broken through the player's own
- * {@code gameMode.destroyBlock}, the same path as a normal left-click break, so tool
- * durability, enchantments, hunger, stats, spawn protection and claim mods all behave
- * exactly as if the player had mined each log by hand.
+ * <p>Runs on the server only. Logs are broken with {@link BulkBreak}, the same path as a
+ * normal left-click break, so everything behaves as if each log was mined by hand.
  */
 public final class TreeFeller {
 	private TreeFeller() {}
@@ -41,9 +36,6 @@ public final class TreeFeller {
 	/** How many natural leaf / wart blocks must touch the logs before we call it a tree. */
 	public static final int MIN_NATURAL_FOLIAGE = 3;
 
-	/** True while we are breaking logs ourselves, so our own breaks don't start a new felling. */
-	private static boolean felling = false;
-
 	public static void initialize() {
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
 			if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
@@ -53,33 +45,20 @@ public final class TreeFeller {
 	}
 
 	private static void onLogBroken(ServerLevel level, ServerPlayer player, BlockPos stump, BlockState state) {
-		if (felling) return;
+		if (BulkBreak.isBreaking()) return;
 		if (!state.is(BlockTags.LOGS)) return;
 		// Only while holding Shift (sneaking), so normal chopping stays one log at a time.
 		// Creative and spectator are left alone so builds are safe.
 		if (!player.isShiftKeyDown() || player.isCreative() || player.isSpectator()) return;
-		if (!player.getMainHandItem().is(ItemTags.AXES)) return;
+		if (!BulkBreak.canKeepUsing(player.getMainHandItem(), ItemTags.AXES)) return;
 		// Only from the bottom: if there's a log underneath, this was a log in the middle of the trunk.
 		if (level.getBlockState(stump.below()).is(BlockTags.LOGS)) return;
 
 		List<BlockPos> logs = findTree(level, stump, state.getBlock());
 		if (logs.isEmpty()) return;
 
-		AABB area = new AABB(stump);
-		felling = true;
-		try {
-			for (BlockPos log : logs) {
-				if (!canKeepCutting(player.getMainHandItem())) break;
-				if (!level.getBlockState(log).is(state.getBlock())) continue;
-				if (player.gameMode.destroyBlock(log)) {
-					area = area.minmax(new AABB(log));
-				}
-			}
-		} finally {
-			felling = false;
-		}
-
-		gatherDrops(level, area.inflate(1.0), stump);
+		Block wood = state.getBlock();
+		BulkBreak.breakAll(level, player, logs, s -> s.is(wood), ItemTags.AXES, stump);
 	}
 
 	/**
@@ -138,21 +117,5 @@ public final class TreeFeller {
 			}
 		}
 		return count;
-	}
-
-	/** Keep going only while an axe is in hand and it has more than 1 use left (we never break her axe). */
-	private static boolean canKeepCutting(ItemStack tool) {
-		if (tool.isEmpty() || !tool.is(ItemTags.AXES)) return false;
-		if (!tool.isDamageableItem()) return true;
-		return tool.getMaxDamage() - tool.getDamageValue() > 1;
-	}
-
-	/** Moves the logs (and apples/sticks) that just dropped from up in the canopy down to the stump. */
-	private static void gatherDrops(ServerLevel level, AABB area, BlockPos stump) {
-		Vec3 target = Vec3.atBottomCenterOf(stump).add(0, 0.25, 0);
-		for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, area, e -> e.getAge() == 0)) {
-			item.setPos(target.x, target.y, target.z);
-			item.setDeltaMovement(Vec3.ZERO);
-		}
 	}
 }

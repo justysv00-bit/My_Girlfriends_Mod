@@ -31,6 +31,7 @@ Justys and Emilie move ideas between the sections below.
 - Baking - new foods, oven, fridge, cupboards and baking tools (Emilie)
 - Multiplayer romance - players can date, marry and share homes (Justys)
 - Tree felling - hold Shift and break the bottom log with an axe and the whole tree comes down (Justys)
+- Vein mining - hold Shift and mine an ore with a pickaxe to mine the whole vein (Justys)
 
 ## 🤔 Maybe later
 *Good ideas that aren't a priority yet.*

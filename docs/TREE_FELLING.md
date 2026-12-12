@@ -2,6 +2,7 @@
 
 Hold **Shift** and break the **bottom log** of a tree with an **axe**, and the whole tree comes down at once.
 Tracked in issue #36 (milestone 0.3.0). Code: `src/main/java/com/justys/mygirlfriendsmod/tree/TreeFeller.java`.
+See also [vein mining](VEIN_MINING.md), which works the same way with a pickaxe.
 
 ## Rules
 | Rule | Why |
