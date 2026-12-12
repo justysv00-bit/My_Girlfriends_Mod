@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:cupcake_batter",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "count": 1,
+    "id": "my_girlfriends_mod:sweet_berry_muffin_batter"
+  }
+}

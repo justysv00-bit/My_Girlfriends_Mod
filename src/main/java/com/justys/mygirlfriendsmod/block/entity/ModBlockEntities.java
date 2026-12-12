@@ -22,6 +22,9 @@ public final class ModBlockEntities {
 	public static final BlockEntityType<CupboardBlockEntity> CUPBOARD =
 			register("cupboard", CupboardBlockEntity::new, ModBlocks.CUPBOARD);
 
+	public static final BlockEntityType<CounterBlockEntity> COUNTER =
+			register("counter", CounterBlockEntity::new, ModBlocks.COUNTER);
+
 	private static <T extends BlockEntity> BlockEntityType<T> register(String name,
 			FabricBlockEntityTypeBuilder.Factory<? extends T> factory, Block... blocks) {
 		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, MyGirlfriendsMod.id(name),

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:mixing_bowl",
+    "my_girlfriends_mod:cupcake_batter",
+    "minecraft:carrot",
+    "minecraft:carrot",
+    "my_girlfriends_mod:cream_cheese"
+  ],
+  "result": {
+    "count": 1,
+    "id": "my_girlfriends_mod:carrot_cake_batter"
+  }
+}

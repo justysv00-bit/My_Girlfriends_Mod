@@ -13,6 +13,7 @@ import com.justys.mygirlfriendsmod.item.ModTools;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
 import com.justys.mygirlfriendsmod.harvest.LineMiner;
 import com.justys.mygirlfriendsmod.harvest.VeinMiner;
+import com.justys.mygirlfriendsmod.item.BakeryItems;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import com.justys.mygirlfriendsmod.tree.TreeFeller;
 import net.fabricmc.api.ModInitializer;
@@ -36,6 +37,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		// and everything before the creative tab lists it.
 		ModComponents.initialize();
 		ModItems.initialize();
+		BakeryItems.initialize();
 		ModTools.initialize(); // hammers and excavators (3x3 mining)
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();

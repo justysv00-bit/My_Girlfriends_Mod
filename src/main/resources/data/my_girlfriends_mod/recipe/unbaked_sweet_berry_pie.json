@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:rolled_pastry",
+    "my_girlfriends_mod:rolled_pastry",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "count": 1,
+    "id": "my_girlfriends_mod:unbaked_sweet_berry_pie"
+  }
+}

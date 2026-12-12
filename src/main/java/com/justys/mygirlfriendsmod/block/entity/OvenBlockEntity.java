@@ -122,7 +122,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
 
 	/** How long the Perfect window lasts: 30% of the bake, at least 15 seconds. Half that if too hot. */
 	private static float perfectWindow(BakingRecipes.Bake bake, boolean tooHot) {
-		float window = Math.max(bake.ticks() * 0.3f, 300f);
+		float window = Math.max(bake.ticks() * 0.3f, 300f) * bake.perfectScale();
 		return tooHot ? window / 2 : window;
 	}
 

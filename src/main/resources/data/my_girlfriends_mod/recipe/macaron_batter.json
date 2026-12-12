@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:mixing_bowl",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "#c:eggs",
+    "my_girlfriends_mod:flour",
+    "minecraft:pink_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "my_girlfriends_mod:macaron_batter"
+  }
+}

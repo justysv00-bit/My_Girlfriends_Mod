@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:mixing_bowl",
+    "my_girlfriends_mod:flour",
+    "my_girlfriends_mod:flour",
+    "my_girlfriends_mod:butter",
+    "minecraft:sugar",
+    "#c:eggs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "my_girlfriends_mod:cookie_dough"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:mixing_bowl",
+    "my_girlfriends_mod:cupcake_batter",
+    "minecraft:pumpkin"
+  ],
+  "result": {
+    "count": 1,
+    "id": "my_girlfriends_mod:pumpkin_bread_batter"
+  }
+}

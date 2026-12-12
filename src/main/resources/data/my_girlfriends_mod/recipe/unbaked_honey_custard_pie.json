@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:rolled_pastry",
+    "minecraft:honey_bottle",
+    "#c:eggs",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "count": 1,
+    "id": "my_girlfriends_mod:unbaked_honey_custard_pie"
+  }
+}

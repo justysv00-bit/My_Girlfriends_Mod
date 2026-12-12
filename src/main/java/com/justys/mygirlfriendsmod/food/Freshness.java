@@ -1,6 +1,7 @@
 package com.justys.mygirlfriendsmod.food;
 
 import com.justys.mygirlfriendsmod.component.ModComponents;
+import com.justys.mygirlfriendsmod.item.BakeryItems;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import java.util.HashMap;
 import java.util.Map;
@@ -48,6 +49,14 @@ public final class Freshness {
 
 		// Baked goods go moldy. Cupcakes: 3 days, 6 in the icebox or cupboard.
 		TABLE.put(ModItems.VANILLA_CUPCAKE, new Perishable(3, 6, 6, ModItems.MOLDY_FOOD));
+
+		// Everything from the bakery (breads, cookies, desserts, pies, drinks, doughs)
+		BakeryItems.registerFreshness();
+	}
+
+	/** Adds a food to the spoilage table (used by BakeryItems). */
+	public static void register(Item item, Perishable perishable) {
+		TABLE.put(item, perishable);
 	}
 
 	public static Perishable get(ItemStack stack) {

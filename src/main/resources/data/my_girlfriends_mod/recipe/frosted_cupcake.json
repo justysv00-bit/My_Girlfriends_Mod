@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:vanilla_cupcake",
+    "my_girlfriends_mod:frosting"
+  ],
+  "result": {
+    "count": 1,
+    "id": "my_girlfriends_mod:frosted_cupcake"
+  }
+}
