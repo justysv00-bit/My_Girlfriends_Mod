@@ -25,6 +25,18 @@ public final class ModBlockEntities {
 	public static final BlockEntityType<CounterBlockEntity> COUNTER =
 			register("counter", CounterBlockEntity::new, ModBlocks.COUNTER);
 
+	public static final BlockEntityType<StoveBlockEntity> STOVE =
+			register("stove", StoveBlockEntity::new, ModBlocks.STOVE);
+
+	public static final BlockEntityType<CookingPotBlockEntity> COOKING_POT =
+			register("cooking_pot", CookingPotBlockEntity::new, ModBlocks.COOKING_POT);
+
+	public static final BlockEntityType<FryingPanBlockEntity> FRYING_PAN =
+			register("frying_pan", FryingPanBlockEntity::new, ModBlocks.FRYING_PAN);
+
+	public static final BlockEntityType<CoolingRackBlockEntity> COOLING_RACK =
+			register("cooling_rack", CoolingRackBlockEntity::new, ModBlocks.COOLING_RACK);
+
 	private static <T extends BlockEntity> BlockEntityType<T> register(String name,
 			FabricBlockEntityTypeBuilder.Factory<? extends T> factory, Block... blocks) {
 		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, MyGirlfriendsMod.id(name),

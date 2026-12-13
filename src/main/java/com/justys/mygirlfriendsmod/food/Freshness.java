@@ -2,6 +2,7 @@ package com.justys.mygirlfriendsmod.food;
 
 import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.item.BakeryItems;
+import com.justys.mygirlfriendsmod.item.KitchenItems;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import java.util.HashMap;
 import java.util.Map;
@@ -52,6 +53,7 @@ public final class Freshness {
 
 		// Everything from the bakery (breads, cookies, desserts, pies, drinks, doughs)
 		BakeryItems.registerFreshness();
+		KitchenItems.registerFreshness();
 	}
 
 	/** Adds a food to the spoilage table (used by BakeryItems). */
@@ -88,6 +90,18 @@ public final class Freshness {
 	public static void update(Container container, long now) {
 		for (int slot = 0; slot < container.getContainerSize(); slot++) {
 			ItemStack stack = container.getItem(slot);
+			if (stack.isEmpty()) continue;
+
+			// Dough starts rising; hot food that has cooled loses its "Hot" tag so it stacks again.
+			if (Proofing.stamp(stack, now)) {
+				container.setChanged();
+			}
+			Long hot = stack.get(ModComponents.HOT_UNTIL);
+			if (hot != null && now >= hot) {
+				stack.remove(ModComponents.HOT_UNTIL);
+				container.setChanged();
+			}
+
 			Perishable p = get(stack);
 			if (p == null) continue;
 

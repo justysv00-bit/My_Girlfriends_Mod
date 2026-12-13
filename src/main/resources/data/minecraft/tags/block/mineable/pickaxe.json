@@ -1,5 +1,9 @@
 {
   "values": [
-    "my_girlfriends_mod:oven"
+    "my_girlfriends_mod:oven",
+    "my_girlfriends_mod:stove",
+    "my_girlfriends_mod:cooking_pot",
+    "my_girlfriends_mod:frying_pan",
+    "my_girlfriends_mod:cooling_rack"
   ]
 }

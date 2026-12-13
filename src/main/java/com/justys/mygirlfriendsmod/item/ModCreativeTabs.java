@@ -28,6 +28,10 @@ public final class ModCreativeTabs {
 				output.accept(ModBlocks.COUNTER);
 				output.accept(ModBlocks.CUTTING_BOARD);
 				output.accept(ModBlocks.BUTTER_CHURN);
+				output.accept(ModBlocks.STOVE);
+				output.accept(ModBlocks.COOKING_POT);
+				output.accept(ModBlocks.FRYING_PAN);
+				output.accept(ModBlocks.COOLING_RACK);
 				output.accept(ModItems.MIXING_BOWL);
 				output.accept(ModItems.ROLLING_PIN);
 				output.accept(ModItems.FLOUR);
@@ -63,6 +67,7 @@ public final class ModCreativeTabs {
 				BakeryItems.DESSERTS.forEach(output::accept);
 				BakeryItems.PIES.forEach(output::accept);
 				BakeryItems.DRINKS.forEach(output::accept);
+				KitchenItems.ALL.forEach(output::accept);
 				BakeryItems.RAW.forEach(output::accept);
 				BakeryItems.SPOILED.forEach(output::accept);
 			})

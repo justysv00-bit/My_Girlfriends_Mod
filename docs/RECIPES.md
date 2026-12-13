@@ -195,6 +195,55 @@ Cupcakes no longer bake in a furnace or smoker. Use the oven.
 
 Vanilla Cupcake restores 5 hunger (same as bread) with a little more saturation.
 
+## Kitchen extras (0.3.0)
+
+### Proofing (yeast doughs rise)
+Dough, Baguette Dough, Pretzel Dough, Dinner Roll Dough, Sticky Buns, Brioche Dough, Croissants and Sourdough Dough
+start rising as soon as they're in your inventory (the tooltip shows "Rising: 40%").
+
+| Dough | Proof time |
+|---|---|
+| Pretzel Dough | 30 s |
+| Dough, Baguette, Dinner Rolls, Sticky Buns | 50 s |
+| Brioche, Croissants | 75 s |
+| Sourdough Dough | 3 min 20 s |
+
+- Bake it **Proofed** for a "Well risen" loaf (+1 hunger).
+- Bake it too early and it's "Dense" (75% hunger). Leave it 4x the proof time and it's "Flat" (half the saturation).
+- A cold icebox slows rising 4x, like a real fridge.
+
+### Sourdough starter
+- **Sourdough Starter**: Mixing Bowl + 2 Flour + Water Bucket + Apple (wild yeast from the fruit).
+- It's alive: **right-click with Flour in your inventory to feed it.** Unfed for 3 days (12 in the icebox) it goes **dormant**. Feeding wakes it up.
+- **Sourdough Dough**: Starter + 2 Flour + Salt + Water Bucket. You get the starter back.
+- Bake at **High 220°** for about 38 s. **Sourdough Loaf** = 7 hunger, keeps 5 days (7 in a cupboard, only 3 in the icebox).
+
+### Hot food and the Cooling Rack
+Food straight out of the oven or pan is **Hot** for a minute and can't be eaten yet.
+**Cooling Rack** (`B` iron bars, `S` stick): `BBB` / `S S`. It has 9 slots, and food cools 4x faster on it.
+
+### Stove, Cooking Pot and Frying Pan
+- **Stove**: `III` / `IFI` / `CCC` (`I` iron ingot, `F` furnace, `C` cobblestone). Right-click it with fuel to light it. It heats whatever is on top. A lit campfire, fire or magma also works.
+- **Cooking Pot**: `S S` / `I I` / `III` (`S` stick, `I` iron ingot). Fill it with a **Water Bucket**, add the ingredients, and it cooks for 20 s (ding!). Serve with **bowls** (3 servings). Sneak + empty hand takes raw ingredients back out.
+- **Frying Pan**: 2 Iron Ingots + Stick. Right-click with one food, wait for the ding, and take it off with an empty hand. If you leave it for 2.5x the cook time, it burns.
+
+| Pot recipe (+ water) | Result (3 bowls) | Hunger |
+|---|---|---|
+| Carrot + Potato + Beetroot + Salt | Vegetable Stew | 8 |
+| Raw Beef + Carrot + Potato + Salt | Beef Stew | 10 |
+| Raw Chicken + Carrot + Salt | Chicken Soup | 8 |
+| Raw Cod or Salmon + Potato + Cream | Fish Chowder | 9 |
+| Pumpkin + Cream + Salt | Pumpkin Soup | 7 |
+| Brown Mushroom + Red Mushroom + Cream | Creamy Mushroom Soup | 8 |
+
+| Pan | Result | Time |
+|---|---|---|
+| Egg (any colour) | Fried Egg | 8 s |
+| Potato | Hash Browns | 10 s |
+| Raw Porkchop | 3 Bacon | 10 s |
+| Cupcake Batter | 3 Pancakes | 10 s |
+| Raw beef, chicken, mutton, rabbit, cod, salmon | Cooked version | 10-12 s |
+
 ## Baker villager
 Place an **Oven** near a villager with no job and they become a **Baker**. Bakers sell flour, dough,
 butter, cupcakes, kitchen tools and kitchen blocks for emeralds, and buy flour, eggs, sugar, butter,

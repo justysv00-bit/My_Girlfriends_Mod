@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "contents=0": {
+      "model": "my_girlfriends_mod:block/cooking_pot_empty"
+    },
+    "contents=1": {
+      "model": "my_girlfriends_mod:block/cooking_pot_water"
+    },
+    "contents=2": {
+      "model": "my_girlfriends_mod:block/cooking_pot_stew"
+    }
+  }
+}
