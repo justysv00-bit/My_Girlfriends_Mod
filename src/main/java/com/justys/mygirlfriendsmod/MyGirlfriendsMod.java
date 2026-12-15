@@ -19,6 +19,7 @@ import com.justys.mygirlfriendsmod.food.HotFood;
 import com.justys.mygirlfriendsmod.food.Proofing;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import com.justys.mygirlfriendsmod.tree.TreeFeller;
+import com.justys.mygirlfriendsmod.smithing.Smithing;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -45,6 +46,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModTools.initialize(); // hammers and excavators (3x3 mining)
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
+		Smithing.initialize(); // blacksmithing: forge, bellows, tongs, hot iron
 		ModVillagers.initialize(); // Baker villager, needs the oven
 		ModMenuTypes.initialize();
 		ModCreativeTabs.initialize();

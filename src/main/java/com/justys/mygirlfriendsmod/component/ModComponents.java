@@ -48,6 +48,27 @@ public final class ModComponents {
 			MyGirlfriendsMod.id("hot_until"),
 			DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
 
+	// ---------- Blacksmithing ----------
+
+	/** How hot a workpiece was (degrees C) at HEAT_TIME. Its heat now is worked out in smithing/Workpiece. */
+	public static final DataComponentType<Integer> HEAT = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			MyGirlfriendsMod.id("heat"),
+			DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+	/** When HEAT was measured, in world game time (ticks). */
+	public static final DataComponentType<Long> HEAT_TIME = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			MyGirlfriendsMod.id("heat_time"),
+			DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
+
+	/** Seconds a workpiece spent too hot (sparking). Burnt iron makes a worse item. */
+	public static final DataComponentType<Integer> BURN = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			MyGirlfriendsMod.id("burn"),
+			DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+
 	public static void initialize() {
 		MyGirlfriendsMod.LOGGER.info("Registered data components");
 	}
