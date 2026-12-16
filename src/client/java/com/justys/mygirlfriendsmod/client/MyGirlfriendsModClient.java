@@ -23,5 +23,6 @@ public class MyGirlfriendsModClient implements ClientModInitializer {
 		DonenessTooltip.initialize();
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
 				ModMenuTypes.OVEN, OvenScreen::new);
+		GunClient.initialize();
 	}
 }

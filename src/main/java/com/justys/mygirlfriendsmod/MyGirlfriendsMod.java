@@ -8,6 +8,7 @@ import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.food.BakingRecipes;
 import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.menu.ModMenuTypes;
+import com.justys.mygirlfriendsmod.gun.GunShooting;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
 import com.justys.mygirlfriendsmod.item.ModTools;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
@@ -48,6 +49,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModVillagers.initialize(); // Baker villager, needs the oven
 		ModMenuTypes.initialize();
 		ModCreativeTabs.initialize();
+		GunShooting.initialize();
 
 		// Food spoilage (0.3.0)
 		Freshness.initialize();

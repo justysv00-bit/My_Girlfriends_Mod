@@ -3,6 +3,7 @@ package com.justys.mygirlfriendsmod.item;
 import com.justys.mygirlfriendsmod.MyGirlfriendsMod;
 import com.justys.mygirlfriendsmod.backpack.BackpackItem;
 import com.justys.mygirlfriendsmod.backpack.BackpackTier;
+import com.justys.mygirlfriendsmod.gun.GunSounds;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -96,6 +97,37 @@ public final class ModItems {
 	}
 	/** What you get if you leave food in the oven far too long. */
 	public static final Item BURNT_LUMP = register("burnt_lump", Item::new, new Item.Properties());
+	// ---------- Firearms (0.4.0) ----------
+	// each gun says which first person viewmodel it uses (assets/.../viewmodels/<name>.json)
+	// i animate those in blender, look in tools/viewmodel/ and client/viewmodel/
+
+	// the numbers are: shots it holds, shots per reload, pellets, damage per pellet (2 = 1 heart), spread in degrees, range in blocks, smoke
+	// then the gunshot sound and its pitch (lower = deeper)
+	// then how many ticks the shot comes after the trigger pull (the flintlocks hammer has to drop first)
+	// and last how much the bullet can punch through (1 block of planks takes 2, dirt 0.75, stone always stops it)
+	// damage: a player has 20 health and a headshot does double (gun/GunShooting), so the pistol and
+	// musket are 1 shot in the head and 2 in the chest. the shotguns do that with all their pellets
+	// together up close, less the further away u are cause the pellets spread out
+	// the ranges are about what the real ones can hit stuff at, 1 block = 1 meter: a flintlock pistol
+	// is a close up gun, a musket reaches way out, a blunderbuss is only good across a room, and a
+	// shotgun is in the middle. past half the range the bullets start hitting softer
+	public static final Item FLINTLOCK_PISTOL = register("flintlock_pistol",
+			p -> new GunItem(p, "flintlock_pistol", new GunItem.Stats(1, 1, 1, 12F, 1.2F, 35, 12, GunSounds.PISTOL_FIRE, 0.9F, 3, 2.4F)), new Item.Properties().stacksTo(1));
+	public static final Item MUSKET = register("musket",
+			p -> new GunItem(p, "musket", new GunItem.Stats(1, 1, 1, 19F, 0.3F, 120, 16, GunSounds.RIFLE_FIRE, 0.85F, 3, 4.2F)), new Item.Properties().stacksTo(1));
+	public static final Item BLUNDERBUSS = register("blunderbuss",
+			p -> new GunItem(p, "blunderbuss", new GunItem.Stats(1, 1, 10, 1.8F, 8F, 18, 22, GunSounds.SHOTGUN_FIRE, 0.75F, 3, 1.2F)), new Item.Properties().stacksTo(1));
+	public static final Item LEVER_SHOTGUN = register("lever_shotgun",
+			p -> new GunItem(p, "lever_shotgun", new GunItem.Stats(5, 1, 8, 2.3F, 5F, 40, 9, GunSounds.SHOTGUN_FIRE, 1.0F, 0, 1.0F)), new Item.Properties().stacksTo(1));
+	// the grenade launcher (a flintlock hand mortar): 1 grenade at a time, it lobs it in an arc and it blows up
+	// where it lands. the numbers that are 0 arent used for it, look in item/GrenadeLauncherItem
+	public static final Item GRENADE_LAUNCHER = register("grenade_launcher",
+			p -> new GrenadeLauncherItem(p, "grenade_launcher", new GunItem.Stats(1, 1, 0, 0F, 1.5F, 0, 16, GunSounds.SHOTGUN_FIRE, 0.6F, 3, 0F)), new Item.Properties().stacksTo(1));
+	// what the grenade looks like flying thru the air. its not ammo, u dont need any to reload
+	public static final Item GRENADE = register("grenade", Item::new, new Item.Properties());
+
+	// Mu$hin disclaimer (for the guns part above)
+	// I made this mod with my friend if you do not own the mod do not steal the assets and animations
 
 	// ---------- Registration helper ----------
 
