@@ -8,6 +8,7 @@ import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.food.BakingRecipes;
 import com.justys.mygirlfriendsmod.food.Freshness;
 import com.justys.mygirlfriendsmod.menu.ModMenuTypes;
+import com.justys.mygirlfriendsmod.gun.GunShooting;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
 import com.justys.mygirlfriendsmod.item.ModTools;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
@@ -21,6 +22,7 @@ import com.justys.mygirlfriendsmod.item.ModItems;
 import com.justys.mygirlfriendsmod.tree.TreeFeller;
 import com.justys.mygirlfriendsmod.farming.ModCrops;   // new
 import com.justys.mygirlfriendsmod.farming.SeedDrops;  // new
+import com.justys.mygirlfriendsmod.smithing.Smithing;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -48,9 +50,11 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModTools.initialize(); // hammers and excavators (3x3 mining)
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
+		Smithing.initialize(); // blacksmithing: forge, bellows, tongs, hot iron
 		ModVillagers.initialize(); // Baker villager, needs the oven
 		ModMenuTypes.initialize();
 		ModCreativeTabs.initialize();
+		GunShooting.initialize();
 
 		// Food spoilage (0.3.0)
 		Freshness.initialize();

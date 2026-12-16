@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:stone_bricks",
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:charcoal"
+  },
+  "pattern": [
+    "BIB",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "id": "my_girlfriends_mod:forge"
+  }
+}

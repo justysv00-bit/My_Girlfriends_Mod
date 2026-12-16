@@ -21,7 +21,9 @@ public class MyGirlfriendsModClient implements ClientModInitializer {
 		BackpackKey.initialize();
 		LineMiningKey.initialize();
 		DonenessTooltip.initialize();
+		HeatTooltip.initialize();
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
 				ModMenuTypes.OVEN, OvenScreen::new);
+		GunClient.initialize();
 	}
 }

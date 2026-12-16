@@ -1,0 +1,83 @@
+{
+	"gun.shotgun_fire": {
+		"subtitle": "subtitles.my_girlfriends_mod.gun.shotgun_fire",
+		"sounds": [
+			"my_girlfriends_mod:gun/shotgun_fire_0",
+			"my_girlfriends_mod:gun/shotgun_fire_1",
+			"my_girlfriends_mod:gun/shotgun_fire_2",
+			"my_girlfriends_mod:gun/shotgun_fire_3"
+		]
+	},
+	"gun.rifle_fire": {
+		"subtitle": "subtitles.my_girlfriends_mod.gun.rifle_fire",
+		"sounds": [
+			"my_girlfriends_mod:gun/rifle_fire_0",
+			"my_girlfriends_mod:gun/rifle_fire_1",
+			"my_girlfriends_mod:gun/rifle_fire_2",
+			"my_girlfriends_mod:gun/rifle_fire_3"
+		]
+	},
+	"gun.pistol_fire": {
+		"subtitle": "subtitles.my_girlfriends_mod.gun.pistol_fire",
+		"sounds": [
+			"my_girlfriends_mod:gun/pistol_fire_0",
+			"my_girlfriends_mod:gun/pistol_fire_1",
+			"my_girlfriends_mod:gun/pistol_fire_2",
+			"my_girlfriends_mod:gun/pistol_fire_3"
+		]
+	},
+	"gun.dry_fire": {
+		"subtitle": "subtitles.my_girlfriends_mod.gun.dry_fire",
+		"sounds": [
+			"my_girlfriends_mod:gun/dry_fire_0",
+			"my_girlfriends_mod:gun/dry_fire_1"
+		]
+	},
+	"gun.shell_load": {
+		"subtitle": "subtitles.my_girlfriends_mod.gun.shell_load",
+		"sounds": [
+			"my_girlfriends_mod:gun/shell_load_0",
+			"my_girlfriends_mod:gun/shell_load_1",
+			"my_girlfriends_mod:gun/shell_load_2",
+			"my_girlfriends_mod:gun/shell_load_3",
+			"my_girlfriends_mod:gun/shell_load_4"
+		]
+	},
+	"gun.lever": {
+		"subtitle": "subtitles.my_girlfriends_mod.gun.lever",
+		"sounds": [
+			"my_girlfriends_mod:gun/lever_0",
+			"my_girlfriends_mod:gun/lever_1",
+			"my_girlfriends_mod:gun/lever_2",
+			"my_girlfriends_mod:gun/lever_3",
+			"my_girlfriends_mod:gun/lever_4",
+			"my_girlfriends_mod:gun/lever_5"
+		]
+	},
+	"gun.hit_wall": {
+		"subtitle": "subtitles.my_girlfriends_mod.gun.hit_wall",
+		"sounds": [
+			"my_girlfriends_mod:gun/hit_wall_0",
+			"my_girlfriends_mod:gun/hit_wall_1",
+			"my_girlfriends_mod:gun/hit_wall_2",
+			"my_girlfriends_mod:gun/hit_wall_3",
+			"my_girlfriends_mod:gun/hit_wall_4",
+			"my_girlfriends_mod:gun/hit_wall_5",
+			"my_girlfriends_mod:gun/hit_wall_6",
+			"my_girlfriends_mod:gun/hit_wall_7"
+		]
+	},
+	"gun.hit_metal": {
+		"subtitle": "subtitles.my_girlfriends_mod.gun.hit_metal",
+		"sounds": [
+			"my_girlfriends_mod:gun/hit_metal_0",
+			"my_girlfriends_mod:gun/hit_metal_1",
+			"my_girlfriends_mod:gun/hit_metal_2",
+			"my_girlfriends_mod:gun/hit_metal_3",
+			"my_girlfriends_mod:gun/hit_metal_4",
+			"my_girlfriends_mod:gun/hit_metal_5",
+			"my_girlfriends_mod:gun/hit_metal_6",
+			"my_girlfriends_mod:gun/hit_metal_7"
+		]
+	}
+}
