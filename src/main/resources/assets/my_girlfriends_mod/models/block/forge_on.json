@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "my_girlfriends_mod:block/forge_front_on",
+    "side": "my_girlfriends_mod:block/forge_side",
+    "top": "my_girlfriends_mod:block/forge_top_on"
+  }
+}
