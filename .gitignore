@@ -44,3 +44,7 @@ replay_*.log
 .env*
 secrets/
 config/*secret*
+
+# Python cache from the asset scripts
+__pycache__/
+*.pyc
