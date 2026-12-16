@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "my_girlfriends_mod:block/corn_stalks_stage1"
+  }
+}

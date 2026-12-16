@@ -4,6 +4,7 @@ import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.item.BakeryItems;
 import com.justys.mygirlfriendsmod.item.KitchenItems;
 import com.justys.mygirlfriendsmod.item.ModItems;
+import com.justys.mygirlfriendsmod.farming.ModCrops;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.world.Container;
@@ -54,6 +55,7 @@ public final class Freshness {
 		// Everything from the bakery (breads, cookies, desserts, pies, drinks, doughs)
 		BakeryItems.registerFreshness();
 		KitchenItems.registerFreshness();
+		ModCrops.registerFreshness();
 	}
 
 	/** Adds a food to the spoilage table (used by BakeryItems). */

@@ -3,6 +3,7 @@ package com.justys.mygirlfriendsmod.food;
 import com.justys.mygirlfriendsmod.item.BakeryItems;
 import com.justys.mygirlfriendsmod.item.KitchenItems;
 import com.justys.mygirlfriendsmod.item.ModItems;
+import com.justys.mygirlfriendsmod.farming.ModCrops;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.Item;
@@ -33,7 +34,12 @@ public final class StoveRecipes {
 					new Pot(List.of(Items.COD, Items.POTATO, BakeryItems.CREAM), KitchenItems.FISH_CHOWDER, 3),
 					new Pot(List.of(Items.SALMON, Items.POTATO, BakeryItems.CREAM), KitchenItems.FISH_CHOWDER, 3),
 					new Pot(List.of(Items.PUMPKIN, BakeryItems.CREAM, BakeryItems.SALT), KitchenItems.PUMPKIN_SOUP, 3),
-					new Pot(List.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, BakeryItems.CREAM), KitchenItems.CREAMY_MUSHROOM_SOUP, 3));
+					new Pot(List.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, BakeryItems.CREAM), KitchenItems.CREAMY_MUSHROOM_SOUP, 3),
+					// Vegetable garden
+					new Pot(List.of(ModCrops.TOMATO, ModCrops.TOMATO, BakeryItems.SALT), ModCrops.TOMATO_SOUP, 3),
+					new Pot(List.of(ModCrops.ONION, ModCrops.ONION, Items.BREAD, ModItems.BUTTER), ModCrops.FRENCH_ONION_SOUP, 3),
+					new Pot(List.of(ModCrops.CORN, Items.POTATO, BakeryItems.CREAM), ModCrops.CORN_CHOWDER, 3),
+					new Pot(List.of(ModCrops.TOMATO, ModCrops.ONION, ModCrops.CABBAGE, BakeryItems.SALT), ModCrops.GARDEN_VEGETABLE_SOUP, 3));
 		}
 		return pots;
 	}
@@ -52,7 +58,11 @@ public final class StoveRecipes {
 					new Pan(Items.COD, Items.COOKED_COD, 1, 200),
 					new Pan(Items.SALMON, Items.COOKED_SALMON, 1, 200),
 					new Pan(Items.MUTTON, Items.COOKED_MUTTON, 1, 240),
-					new Pan(Items.RABBIT, Items.COOKED_RABBIT, 1, 240));
+					new Pan(Items.RABBIT, Items.COOKED_RABBIT, 1, 240),
+					// Vegetable garden
+					new Pan(ModCrops.CORN, ModCrops.POPCORN, 3, 160),
+					new Pan(ModCrops.ONION, ModCrops.FRIED_ONIONS, 1, 160),
+					new Pan(ModCrops.BELL_PEPPER, ModCrops.ROASTED_BELL_PEPPER, 1, 200));
 		}
 		return pans;
 	}

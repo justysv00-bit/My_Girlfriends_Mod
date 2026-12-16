@@ -2,6 +2,7 @@ package com.justys.mygirlfriendsmod.item;
 
 import com.justys.mygirlfriendsmod.MyGirlfriendsMod;
 import com.justys.mygirlfriendsmod.block.ModBlocks;
+import com.justys.mygirlfriendsmod.farming.ModCrops;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -72,30 +73,22 @@ public final class ModCreativeTabs {
 				BakeryItems.SPOILED.forEach(output::accept);
 			})
 			.build();
+	public static final ResourceKey<CreativeModeTab> GARDEN_TAB_KEY = ResourceKey.create(
+			BuiltInRegistries.CREATIVE_MODE_TAB.key(), MyGirlfriendsMod.id("garden"));
 
-	// the guns get their own tab called Weapons so theyre not mixed in with the food stuff
-	public static final ResourceKey<CreativeModeTab> WEAPONS_TAB_KEY = ResourceKey.create(
-			BuiltInRegistries.CREATIVE_MODE_TAB.key(), MyGirlfriendsMod.id("weapons"));
-
-	public static final CreativeModeTab WEAPONS_TAB = FabricCreativeModeTab.builder()
-			.icon(() -> new ItemStack(ModItems.LEVER_SHOTGUN))
-			.title(Component.translatable("itemGroup.my_girlfriends_mod.weapons"))
+	/** The vegetable garden: seeds and onion/garlic first, then vegetables, then dishes. */
+	public static final CreativeModeTab GARDEN_TAB = FabricCreativeModeTab.builder()
+			.icon(() -> new ItemStack(ModCrops.TOMATO))
+			.title(Component.translatable("itemGroup.my_girlfriends_mod.garden"))
 			.displayItems((params, output) -> {
-				output.accept(ModItems.FLINTLOCK_PISTOL);
-				output.accept(ModItems.MUSKET);
-				output.accept(ModItems.BLUNDERBUSS);
-				output.accept(ModItems.LEVER_SHOTGUN);
-				output.accept(ModItems.GRENADE_LAUNCHER);
-				output.accept(ModBlocks.BULLETPROOF_GLASS);
+				ModCrops.PLANTABLES.forEach(output::accept);
+				ModCrops.VEGETABLES.forEach(output::accept);
+				ModCrops.DISHES.forEach(output::accept);
 			})
 			.build();
-
-	// Mu$hin disclaimer (for the weapons tab above)
-	// I made this mod with my friend if you do not own the mod do not steal the assets and animations
-
 	public static void initialize() {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, MAIN_TAB_KEY, MAIN_TAB);
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BAKERY_TAB_KEY, BAKERY_TAB);
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, WEAPONS_TAB_KEY, WEAPONS_TAB);
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, GARDEN_TAB_KEY, GARDEN_TAB);
 	}
 }

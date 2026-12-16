@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "my_girlfriends_mod:corn",
+  "result": {
+    "id": "my_girlfriends_mod:roasted_corn"
+  }
+}

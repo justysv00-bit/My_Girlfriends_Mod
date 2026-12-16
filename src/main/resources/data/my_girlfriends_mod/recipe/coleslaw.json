@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "my_girlfriends_mod:cabbage",
+    "minecraft:carrot",
+    "my_girlfriends_mod:cream"
+  ],
+  "result": {
+    "id": "my_girlfriends_mod:coleslaw",
+    "count": 1
+  }
+}

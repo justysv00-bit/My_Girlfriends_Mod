@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:lettuce"
+  ],
+  "result": {
+    "id": "my_girlfriends_mod:lettuce_seeds",
+    "count": 2
+  }
+}
