@@ -4,7 +4,18 @@
 	"compatibilityLevel": "JAVA_21",
 	"client": [
 		"CreativeSlotWrapperMixin",
-		"InventoryScreenMixin"
+		"InventoryScreenMixin",
+		"AnimationUtilsMixin",
+		"CubeMixin",
+		"CameraMixin",
+		"FirstPersonHandsAndItemsRendererMixin",
+		"GameRendererMixin",
+		"HudMixin",
+		"HumanoidModelMixin",
+		"ItemInHandLayerMixin",
+		"LivingEntityRendererMixin",
+		"ModelFeatureRendererMixin",
+		"MinecraftMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
