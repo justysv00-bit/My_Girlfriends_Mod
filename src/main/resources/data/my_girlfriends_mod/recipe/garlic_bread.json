@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bread",
+    "my_girlfriends_mod:garlic",
+    "my_girlfriends_mod:butter"
+  ],
+  "result": {
+    "id": "my_girlfriends_mod:garlic_bread",
+    "count": 1
+  }
+}

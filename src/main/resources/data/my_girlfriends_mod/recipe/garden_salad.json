@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "my_girlfriends_mod:lettuce",
+    "my_girlfriends_mod:tomato",
+    "my_girlfriends_mod:cucumber"
+  ],
+  "result": {
+    "id": "my_girlfriends_mod:garden_salad",
+    "count": 1
+  }
+}

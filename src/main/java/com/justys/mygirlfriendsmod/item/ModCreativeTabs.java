@@ -2,6 +2,7 @@ package com.justys.mygirlfriendsmod.item;
 
 import com.justys.mygirlfriendsmod.MyGirlfriendsMod;
 import com.justys.mygirlfriendsmod.block.ModBlocks;
+import com.justys.mygirlfriendsmod.farming.ModCrops;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -72,9 +73,22 @@ public final class ModCreativeTabs {
 				BakeryItems.SPOILED.forEach(output::accept);
 			})
 			.build();
+	public static final ResourceKey<CreativeModeTab> GARDEN_TAB_KEY = ResourceKey.create(
+			BuiltInRegistries.CREATIVE_MODE_TAB.key(), MyGirlfriendsMod.id("garden"));
 
+	/** The vegetable garden: seeds and onion/garlic first, then vegetables, then dishes. */
+	public static final CreativeModeTab GARDEN_TAB = FabricCreativeModeTab.builder()
+			.icon(() -> new ItemStack(ModCrops.TOMATO))
+			.title(Component.translatable("itemGroup.my_girlfriends_mod.garden"))
+			.displayItems((params, output) -> {
+				ModCrops.PLANTABLES.forEach(output::accept);
+				ModCrops.VEGETABLES.forEach(output::accept);
+				ModCrops.DISHES.forEach(output::accept);
+			})
+			.build();
 	public static void initialize() {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, MAIN_TAB_KEY, MAIN_TAB);
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BAKERY_TAB_KEY, BAKERY_TAB);
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, GARDEN_TAB_KEY, GARDEN_TAB);
 	}
 }

@@ -19,6 +19,8 @@ import com.justys.mygirlfriendsmod.food.HotFood;
 import com.justys.mygirlfriendsmod.food.Proofing;
 import com.justys.mygirlfriendsmod.item.ModItems;
 import com.justys.mygirlfriendsmod.tree.TreeFeller;
+import com.justys.mygirlfriendsmod.farming.ModCrops;   // new
+import com.justys.mygirlfriendsmod.farming.SeedDrops;  // new
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -42,6 +44,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModItems.initialize();
 		BakeryItems.initialize();
 		KitchenItems.initialize();
+		ModCrops.initialize();
 		ModTools.initialize(); // hammers and excavators (3x3 mining)
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
@@ -64,6 +67,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		BakingRecipes.initialize();
 		Proofing.initialize();
 		HotFood.initialize();
+		SeedDrops.initialize(); // Grass drops seeds for the new crops
 	}
 
 	/** Builds an ID in our namespace, e.g. id("flour") -> my_girlfriends_mod:flour */

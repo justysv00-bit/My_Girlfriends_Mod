@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "my_girlfriends_mod:tomato"
+  ],
+  "result": {
+    "id": "my_girlfriends_mod:tomato_seeds",
+    "count": 2
+  }
+}
