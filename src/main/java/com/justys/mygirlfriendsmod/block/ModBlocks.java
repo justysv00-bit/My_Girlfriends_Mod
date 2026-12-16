@@ -9,6 +9,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
@@ -54,6 +56,22 @@ public final class ModBlocks {
 					.mapColor(MapColor.WOOD)
 					.strength(0.5f)
 					.noOcclusion());
+
+	// ---------- Weapons (0.4.0) ----------
+
+	// glass that bullets cant break. looks like normal glass but the edge is greyer
+	// its tougher than glass and it drops itself when u mine it. the bullets part is in gun/GunShooting
+	public static final Block BULLETPROOF_GLASS = register("bulletproof_glass", TransparentBlock::new,
+			BlockBehaviour.Properties.of()
+					.strength(3.0f, 30.0f)
+					.sound(BlockSoundSets.GLASS)
+					.noOcclusion()
+					.isValidSpawn((state, level, pos, entity) -> false)
+					.isRedstoneConductor((state, level, pos) -> false)
+					.isSuffocating((state, level, pos) -> false));
+
+	// Mu$hin disclaimer (for the weapons part above)
+	// I made this mod with my friend if you do not own the mod do not steal the assets and animations
 
 	// ---------- Registration helper ----------
 

@@ -42,7 +42,28 @@ public final class ModCreativeTabs {
 			})
 			.build();
 
+	// the guns get their own tab called Weapons so theyre not mixed in with the food stuff
+	public static final ResourceKey<CreativeModeTab> WEAPONS_TAB_KEY = ResourceKey.create(
+			BuiltInRegistries.CREATIVE_MODE_TAB.key(), MyGirlfriendsMod.id("weapons"));
+
+	public static final CreativeModeTab WEAPONS_TAB = FabricCreativeModeTab.builder()
+			.icon(() -> new ItemStack(ModItems.LEVER_SHOTGUN))
+			.title(Component.translatable("itemGroup.my_girlfriends_mod.weapons"))
+			.displayItems((params, output) -> {
+				output.accept(ModItems.FLINTLOCK_PISTOL);
+				output.accept(ModItems.MUSKET);
+				output.accept(ModItems.BLUNDERBUSS);
+				output.accept(ModItems.LEVER_SHOTGUN);
+				output.accept(ModItems.GRENADE_LAUNCHER);
+				output.accept(ModBlocks.BULLETPROOF_GLASS);
+			})
+			.build();
+
+	// Mu$hin disclaimer (for the weapons tab above)
+	// I made this mod with my friend if you do not own the mod do not steal the assets and animations
+
 	public static void initialize() {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, MAIN_TAB_KEY, MAIN_TAB);
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, WEAPONS_TAB_KEY, WEAPONS_TAB);
 	}
 }

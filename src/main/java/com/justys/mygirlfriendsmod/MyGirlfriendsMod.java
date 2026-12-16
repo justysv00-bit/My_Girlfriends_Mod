@@ -4,6 +4,7 @@ import com.justys.mygirlfriendsmod.block.ModBlocks;
 import com.justys.mygirlfriendsmod.block.entity.ModBlockEntities;
 import com.justys.mygirlfriendsmod.component.ModComponents;
 import com.justys.mygirlfriendsmod.food.Freshness;
+import com.justys.mygirlfriendsmod.gun.GunShooting;
 import com.justys.mygirlfriendsmod.food.SpoilageTicker;
 import com.justys.mygirlfriendsmod.item.ModCreativeTabs;
 import com.justys.mygirlfriendsmod.item.ModItems;
@@ -31,6 +32,7 @@ public class MyGirlfriendsMod implements ModInitializer {
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
 		ModCreativeTabs.initialize();
+		GunShooting.initialize();
 
 		// Food spoilage (0.3.0)
 		Freshness.initialize();

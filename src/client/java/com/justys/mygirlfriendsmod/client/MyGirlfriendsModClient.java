@@ -12,5 +12,6 @@ public class MyGirlfriendsModClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		MyGirlfriendsMod.LOGGER.info("My Girlfriend's Mod client is loading!");
 		FreshnessTooltip.initialize();
+		GunClient.initialize();
 	}
 }

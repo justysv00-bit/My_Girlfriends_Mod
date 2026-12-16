@@ -1,0 +1,21 @@
+{
+	"required": true,
+	"package": "com.justys.mygirlfriendsmod.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AnimationUtilsMixin",
+		"CubeMixin",
+		"CameraMixin",
+		"FirstPersonHandsAndItemsRendererMixin",
+		"GameRendererMixin",
+		"HudMixin",
+		"HumanoidModelMixin",
+		"ItemInHandLayerMixin",
+		"LivingEntityRendererMixin",
+		"ModelFeatureRendererMixin",
+		"MinecraftMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
